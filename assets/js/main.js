@@ -11,6 +11,7 @@
     // 1. Single-Page Smooth Navigation & Scroll-Spy Active Pill Highlighting (Bottom Nav)
     var sectionIds = ['#top', '#schedule', '#songs', '#feedback'];
     var navAnchorLinks = document.querySelectorAll('.wcp-navbar .nav-link[href^="#"]');
+    var navClickLockUntil = 0;
 
     function setActiveNavHref(targetHref) {
       navAnchorLinks.forEach(function (link) {
@@ -31,36 +32,74 @@
 
         e.preventDefault();
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (sectionIds.indexOf(href) !== -1) {
+          navClickLockUntil = prefersReduced ? 0 : Date.now() + 750;
+          setActiveNavHref(href);
+        }
+
         if (href === '#top') {
           window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
         } else {
           targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         }
-
-        if (sectionIds.indexOf(href) !== -1) {
-          setActiveNavHref(href);
-        }
       });
     });
 
     function syncActiveNavOnScroll() {
-      var scrollPos = window.scrollY + 180;
-      var currentId = '#top';
-      sectionIds.forEach(function (id) {
-        if (id === '#top') return;
-        var el = document.querySelector(id);
-        if (el) {
-          var elTop = el.getBoundingClientRect().top + window.scrollY;
-          if (scrollPos >= elTop) {
-            currentId = id;
-          }
+      if (Date.now() < navClickLockUntil) return;
+
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var viewportH = window.innerHeight || document.documentElement.clientHeight || 0;
+      var docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+
+      if (scrollY <= 72) {
+        setActiveNavHref('#top');
+        return;
+      }
+
+      if (viewportH + scrollY >= docHeight - 24) {
+        setActiveNavHref('#feedback');
+        return;
+      }
+
+      var navEl = document.querySelector('.wcp-navbar.xmas-bottom-nav');
+      var navHeight = navEl ? navEl.getBoundingClientRect().height : 72;
+      var viewTop = 0;
+      var viewBottom = Math.max(120, viewportH - navHeight);
+
+      var bestId = '#top';
+      var bestOverlap = -1;
+
+      var headerEl = document.querySelector('header');
+      var scheduleEl = document.querySelector('#schedule');
+      var songsEl = document.querySelector('#songs');
+      var feedbackEl = document.querySelector('#feedback');
+
+      var sectionPairs = [
+        { id: '#top', el: headerEl },
+        { id: '#schedule', el: scheduleEl },
+        { id: '#songs', el: songsEl },
+        { id: '#feedback', el: feedbackEl }
+      ];
+
+      sectionPairs.forEach(function (pair) {
+        if (!pair.el) return;
+        var rect = pair.el.getBoundingClientRect();
+        var visibleTop = Math.max(rect.top, viewTop);
+        var visibleBottom = Math.min(rect.bottom, viewBottom);
+        var overlap = Math.max(0, visibleBottom - visibleTop);
+        if (overlap > bestOverlap) {
+          bestOverlap = overlap;
+          bestId = pair.id;
         }
       });
-      setActiveNavHref(currentId);
+
+      setActiveNavHref(bestId);
     }
 
     syncActiveNavOnScroll();
     window.addEventListener('scroll', syncActiveNavOnScroll, { passive: true });
+    window.addEventListener('resize', syncActiveNavOnScroll, { passive: true });
 
     // 4. Anonymous Feedback Form Handler (Connected to Google Sheets Web App)
     var feedbackForm = document.getElementById('anonymous-feedback-form');
@@ -412,6 +451,8 @@
           item.el.style.strokeDasharray = item.len;
           item.el.style.strokeDashoffset = '0';
         });
+        var fullRevealRect = document.getElementById('xmas-scriptina-full-reveal');
+        if (fullRevealRect) fullRevealRect.setAttribute('opacity', '1');
         if (spark) spark.setAttribute('opacity', '0');
         wrap.classList.add('is-ready', 'is-complete');
       }

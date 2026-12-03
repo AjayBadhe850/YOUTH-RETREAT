@@ -122,8 +122,8 @@ svg {
   }
 
   .xmas-scriptina-wrap {
-    width: 96vw;
-    max-width: 420px;
+    width: min(94vw, 440px);
+    max-width: 100%;
   }
 
   .xmas-bells-flourish {
@@ -148,26 +148,31 @@ svg {
     justify-content: center;
     white-space: normal;
     text-align: center;
+    overflow-wrap: anywhere;
   }
 
-  .xmas-songs-nav-row {
+  #songs.xmas-section-surface {
+    padding-top: 22px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .xmas-songs-heading-row {
     gap: 8px;
   }
 
-  .xmas-santa-point-art {
-    width: 56px;
+  .xmas-santa-heading-art {
+    width: 48px;
   }
 
   .song-numbers-bar {
-    gap: 6px;
-    padding: 10px 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px;
   }
 
   .song-num-btn {
-    min-width: 42px;
     height: 34px;
     font-size: 0.78rem;
-    padding: 0 8px;
   }
 
   .song-swipe-slide {
@@ -177,13 +182,26 @@ svg {
   }
 
   .song-card {
-    padding: 18px 16px;
+    padding: 16px;
+  }
+
+  .song-card-title {
+    font-size: 1.06rem;
+  }
+
+  .song-card-alt {
+    font-size: 0.82rem;
+    margin-bottom: 10px;
   }
 
   .song-lyrics-container {
-    font-size: 0.95rem;
-    padding: 14px;
-    line-height: 1.75;
+    font-size: 0.96rem;
+    padding: 13px 14px;
+    line-height: 1.78;
+  }
+
+  .song-lyrics-container.collapsed {
+    max-height: 136px;
   }
 
   .wcp-countdown-wrap {
@@ -278,8 +296,20 @@ svg {
 
   .xmas-hero-title-svg,
   .xmas-scriptina-wrap {
-    width: 97vw;
-    max-width: 97vw;
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .xmas-bottom-nav .nav-link.wcp-nav-link,
+  .xmas-bottom-nav .xmas-nav-reg-pill {
+    font-size: 0.59rem !important;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .song-numbers-bar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
   }
 }
 
@@ -288,7 +318,7 @@ svg {
    -------------------------------------------------------------------------- */
 @media (max-width: 991.98px) {
   body {
-    padding-bottom: 78px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
 
   .wcp-navbar.xmas-bottom-nav {
@@ -302,36 +332,59 @@ svg {
     border-left: none !important;
     border-right: none !important;
     border-bottom: none !important;
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
   }
 
   .xmas-bottom-nav-list {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: 100%;
-    gap: 2px;
+    gap: 4px;
+    align-items: stretch;
   }
 
   .xmas-bottom-nav .nav-item {
     min-width: 0;
+    display: flex;
   }
 
   .xmas-bottom-nav .nav-link.wcp-nav-link,
   .xmas-bottom-nav .xmas-nav-reg-pill {
+    display: flex;
     flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
     width: 100%;
+    min-height: 50px;
     padding: 6px 2px !important;
-    font-size: 0.64rem !important;
+    border: 1.5px solid transparent;
+    font-size: 0.65rem !important;
+    font-weight: 600;
     letter-spacing: 0.1px;
     border-radius: 12px;
-    line-height: 1.1;
+    line-height: 1.15;
+    text-align: center;
   }
 
   .xmas-bottom-nav .nav-link.wcp-nav-link i,
   .xmas-bottom-nav .xmas-nav-reg-pill i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 18px;
     font-size: 1.05rem;
     line-height: 1;
+  }
+
+  .xmas-bottom-nav .nav-link.wcp-nav-link span,
+  .xmas-bottom-nav .xmas-nav-reg-pill span {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
@@ -344,8 +397,13 @@ svg {
   }
 
   .xmas-scriptina-wrap {
-    width: min(86vw, 560px);
-    max-width: 560px;
+    width: min(86vw, 520px);
+    max-width: 520px;
+  }
+
+  .song-numbers-bar {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .song-swipe-slide {
@@ -368,8 +426,8 @@ svg {
   }
 
   .xmas-scriptina-wrap {
-    width: min(82vw, 620px);
-    max-width: 620px;
+    width: min(82vw, 540px);
+    max-width: 540px;
   }
 }
 

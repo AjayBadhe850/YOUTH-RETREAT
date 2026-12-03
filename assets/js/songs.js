@@ -140,26 +140,28 @@
     var card = document.createElement('div');
     card.className = 'song-card h-100 d-flex flex-column shadow-sm border border-light';
 
-    var numberBadge = '<span class="badge bg-warning-subtle text-dark border border-warning me-1">#' + escapeHTML(song.number || song.id) + '</span>';
+    var numberBadge = '<span class="badge bg-warning-subtle text-dark border border-warning">#' + escapeHTML(song.number || song.id) + '</span>';
     var langBadge = '<span class="badge bg-secondary-subtle text-dark">' + escapeHTML(song.language || 'Song') + '</span>';
 
     var alternateTitleHtml = song.alternateTitle
-      ? '<div class="small text-secondary fst-italic mb-2" style="font-size: 0.82rem;"><i class="bi bi-music-note me-1 text-gold"></i>' + escapeHTML(song.alternateTitle) + '</div>'
+      ? '<div class="song-card-alt"><i class="bi bi-music-note text-gold flex-shrink-0" aria-hidden="true"></i><span>' + escapeHTML(song.alternateTitle) + '</span></div>'
       : '';
 
+    var formattedLyrics = String(song.lyrics || '').trim().replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n');
+
     card.innerHTML =
-      '<div class="d-flex justify-content-between align-items-start gap-2 mb-2">' +
-        '<div class="d-flex flex-wrap gap-1 align-items-center">' + numberBadge + langBadge + '</div>' +
-        '<button type="button" class="btn btn-sm btn-outline-secondary rounded-pill btn-copy-lyrics flex-shrink-0" data-copy-id="' + escapeHTML(lyricsDomId) + '" title="Copy lyrics to clipboard">' +
-          '<i class="bi bi-clipboard me-1"></i> Copy' +
+      '<div class="song-card-header">' +
+        '<div class="song-card-badges">' + numberBadge + langBadge + '</div>' +
+        '<button type="button" class="btn-copy-lyrics flex-shrink-0" data-copy-id="' + escapeHTML(lyricsDomId) + '" title="Copy lyrics to clipboard">' +
+          '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span>' +
         '</button>' +
       '</div>' +
-      '<h4 class="fw-bold text-forest mb-1" style="font-size: 1.12rem; line-height: 1.35;">' + escapeHTML(song.title) + '</h4>' +
+      '<h4 class="song-card-title">' + escapeHTML(song.title) + '</h4>' +
       alternateTitleHtml +
       '<div class="song-lyrics-container collapsed flex-grow-1" id="' + escapeHTML(lyricsDomId) + '">' +
-        escapeHTML(song.lyrics || '') +
+        escapeHTML(formattedLyrics) +
       '</div>' +
-      '<div class="mt-3 d-flex justify-content-end">' +
+      '<div class="song-card-footer">' +
         '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill btn-toggle-lyrics" data-target-id="' + escapeHTML(lyricsDomId) + '">' +
           '<i class="bi bi-chevron-down me-1"></i> Read Full Song' +
         '</button>' +
@@ -203,6 +205,17 @@
       lyricsEl.classList.remove('collapsed');
       lyricsEl.classList.add('expanded');
       toggleBtn.innerHTML = '<i class="bi bi-chevron-up me-1"></i> Show Less';
+      var cardEl = lyricsEl.closest('.song-card');
+      if (cardEl && window.innerWidth < 992) {
+        setTimeout(function () {
+          var rect = cardEl.getBoundingClientRect();
+          var navEl = document.querySelector('.wcp-navbar.xmas-bottom-nav');
+          var navTop = navEl ? navEl.getBoundingClientRect().top : (window.innerHeight - 84);
+          if (rect.bottom > navTop - 12) {
+            window.scrollBy({ top: rect.bottom - navTop + 16, behavior: 'smooth' });
+          }
+        }, 60);
+      }
     } else {
       lyricsEl.classList.remove('expanded');
       lyricsEl.classList.add('collapsed');
@@ -255,7 +268,7 @@
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(textToCopy).then(function () {
-            buttonEl.innerHTML = '<i class="bi bi-check2 text-success me-1"></i> Copied!';
+            buttonEl.innerHTML = '<i class="bi bi-check2 text-success" aria-hidden="true"></i><span>Copied!</span>';
             setTimeout(function () { buttonEl.innerHTML = originalHTML; }, 2000);
           }).catch(function () {
             fallbackCopy(textToCopy, buttonEl, originalHTML);
@@ -277,7 +290,7 @@
     textArea.select();
     try {
       document.execCommand('copy');
-      btn.innerHTML = '<i class="bi bi-check2 text-success me-1"></i> Copied!';
+      btn.innerHTML = '<i class="bi bi-check2 text-success" aria-hidden="true"></i><span>Copied!</span>';
       setTimeout(function () { btn.innerHTML = originalHTML; }, 2000);
     } catch (err) {
       console.warn('Fallback copy failed', err);

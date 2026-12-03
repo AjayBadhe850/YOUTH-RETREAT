@@ -64,6 +64,10 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 14px;
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html,
@@ -71,25 +75,34 @@ body {
   margin: 0;
   padding: 0;
   background-color: #4A060B;
-  background-image:
-    radial-gradient(ellipse at 50% 18%, rgba(176, 22, 32, 0.48) 0%, rgba(112, 8, 15, 0.25) 56%, transparent 100%),
-    linear-gradient(180deg, #4A060B 0%, #6D0B12 36%, #56070D 72%, #3D0408 100%);
-  background-attachment: fixed;
   color: var(--wcp-text-primary);
   font-family: 'Times New Roman', Times, serif;
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  padding-bottom: 84px;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
   position: relative;
 }
 
 body.xmas-intro-active {
   overflow: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #4A060B;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(176, 22, 32, 0.48) 0%, rgba(112, 8, 15, 0.25) 56%, transparent 100%),
+    linear-gradient(180deg, #4A060B 0%, #6D0B12 36%, #56070D 72%, #3D0408 100%);
 }
 
 body::before {
@@ -111,10 +124,12 @@ header,
 section {
   position: relative;
   z-index: 2;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 section[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 16px;
 }
 
 /* Enforce Times New Roman across text/controls without touching Bootstrap Icons or Hero/Intro SVGs */
@@ -287,7 +302,7 @@ h2.xmas-gold-heading,
 #xmas-scriptina-intro.xmas-scriptina-intro {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   z-index: 99999;
@@ -295,10 +310,10 @@ h2.xmas-gold-heading,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px 10px;
+  padding: 16px 12px;
   background-color: #4A060B;
   background-image:
-    radial-gradient(ellipse at 50% 44%, rgba(168, 22, 32, 0.85) 0%, rgba(112, 8, 15, 0.92) 56%, #2F0306 100%);
+    radial-gradient(ellipse at 50% 48%, rgba(168, 22, 32, 0.85) 0%, rgba(112, 8, 15, 0.92) 58%, #2F0306 100%);
   cursor: pointer;
   overflow: hidden;
   opacity: 1;
@@ -317,11 +332,12 @@ h2.xmas-gold-heading,
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 680px;
+  max-width: 600px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 }
 
 .xmas-intro-crest {
@@ -329,14 +345,14 @@ h2.xmas-gold-heading,
   align-items: center;
   justify-content: center;
   gap: 10px;
-  width: 170px;
-  margin-bottom: 4px;
-  opacity: 0.85;
+  width: 150px;
+  margin-bottom: 0;
+  opacity: 0.88;
 }
 
 .xmas-scriptina-wrap {
-  width: 96vw;
-  max-width: 420px;
+  width: min(92vw, 480px);
+  max-width: 100%;
   margin: 0 auto;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -344,12 +360,24 @@ h2.xmas-gold-heading,
 
 .xmas-scriptina-svg {
   width: 100%;
+  max-height: 54dvh;
   height: auto;
   display: block;
+  margin: 0 auto;
   overflow: visible;
   opacity: 0;
   transition: opacity 0.18s ease;
   filter: drop-shadow(0 6px 18px rgba(24, 0, 3, 0.65));
+}
+
+.xmas-intro-sub {
+  color: #FFE7A8;
+  font-size: clamp(0.68rem, 2.4vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(24, 0, 3, 0.85);
+  opacity: 0.92;
 }
 
 .xmas-scriptina-wrap.is-ready .xmas-scriptina-svg {
@@ -1060,46 +1088,49 @@ h2.xmas-gold-heading,
 /* --------------------------------------------------------------------------
    Swipeable Christmas Songs Directory
    -------------------------------------------------------------------------- */
-.song-numbers-bar {
-  flex: 1 1 auto;
-  min-width: 0;
+.xmas-songs-heading-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 14px;
+}
+
+.xmas-songs-heading-row .xmas-gold-heading {
+  padding: 4px 12px;
+  line-height: 1.3;
+}
+
+.xmas-santa-heading-art {
+  flex: 0 0 auto;
+  width: clamp(48px, 8vw, 66px);
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(15, 0, 2, 0.52));
+}
+
+.song-numbers-bar {
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: repeat(17, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px;
   background-color: rgba(255, 252, 245, 0.96);
   border: 1.5px solid rgba(212, 175, 55, 0.65);
   border-radius: var(--wcp-radius-md);
   box-shadow: 0 8px 26px rgba(30, 0, 4, 0.25);
 }
 
-.xmas-songs-nav-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  max-width: 920px;
-}
-
-.xmas-santa-point-art {
-  flex: 0 0 auto;
-  width: 78px;
-  height: auto;
-  display: block;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 14px rgba(15, 0, 2, 0.55));
-}
-
 .song-num-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
+  width: 100%;
+  min-width: 0;
   height: 36px;
-  padding: 0 10px;
-  font-size: 0.84rem;
+  padding: 0;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1;
   color: var(--wcp-text-primary);
   background-color: #FFFFFF;
   border: 1.5px solid var(--wcp-primary-gold);
@@ -1121,6 +1152,12 @@ h2.xmas-gold-heading,
   box-shadow: 0 3px 10px rgba(179, 27, 27, 0.28);
 }
 
+.song-swipe-wrapper {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .song-swipe-track {
   display: flex;
   flex-wrap: nowrap;
@@ -1129,7 +1166,7 @@ h2.xmas-gold-heading,
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  padding: 6px 2px 14px 2px;
+  padding: 6px 2px 18px 2px;
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: var(--wcp-primary-gold) var(--wcp-bg-secondary);
@@ -1164,11 +1201,12 @@ h2.xmas-gold-heading,
   border-radius: var(--wcp-radius-md);
   border: 1.5px solid rgba(212, 175, 55, 0.62);
   border-top: 3px solid #8E111B;
-  padding: 22px;
+  padding: 20px;
   box-shadow: 0 10px 26px rgba(24, 0, 3, 0.28);
   height: 100%;
   display: flex;
   flex-direction: column;
+  scroll-margin-bottom: calc(104px + env(safe-area-inset-bottom));
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
 }
 
@@ -1181,6 +1219,49 @@ h2.xmas-gold-heading,
 .song-card.song-card-highlight {
   animation: songCardSpotlight 1.4s ease-out;
   border-color: var(--xmas-crimson) !important;
+}
+
+.song-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.song-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.song-card-title {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--wcp-text-primary);
+  margin: 0 0 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.song-card-alt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.86rem;
+  line-height: 1.42;
+  color: #5C4B3B;
+  font-style: italic;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.song-card-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 @keyframes songCardSpotlight {
@@ -1201,20 +1282,21 @@ h2.xmas-gold-heading,
 }
 
 .song-lyrics-container {
-  background-color: var(--wcp-bg-secondary);
-  border: 1px solid var(--wcp-border);
+  background-color: #FAF6ED;
+  border: 1px solid rgba(212, 175, 55, 0.36);
   border-radius: var(--wcp-radius-sm);
-  padding: 18px 20px;
+  padding: 16px 18px;
   white-space: pre-line;
-  font-size: 1.05rem;
-  line-height: 1.85;
+  font-size: 1.02rem;
+  line-height: 1.82;
   color: var(--wcp-text-primary);
   overflow: hidden;
+  overflow-wrap: anywhere;
   transition: max-height 0.3s ease;
 }
 
 .song-lyrics-container.collapsed {
-  max-height: 160px;
+  max-height: 156px;
   position: relative;
 }
 
@@ -1224,8 +1306,8 @@ h2.xmas-gold-heading,
   bottom: 0;
   left: 0;
   right: 0;
-  height: 60px;
-  background: linear-gradient(to bottom, rgba(250, 250, 250, 0) 0%, rgba(250, 250, 250, 0.98) 100%);
+  height: 54px;
+  background: linear-gradient(to bottom, rgba(250, 246, 237, 0) 0%, rgba(250, 246, 237, 0.98) 100%);
   pointer-events: none;
 }
 
@@ -1235,12 +1317,21 @@ h2.xmas-gold-heading,
 }
 
 .btn-copy-lyrics {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
   color: var(--wcp-text-secondary);
   border: 1px solid var(--wcp-border);
   background: #FFFFFF;
-  padding: 4px 10px;
-  font-size: 0.82rem;
-  border-radius: var(--wcp-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 50px;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -1248,7 +1339,6 @@ h2.xmas-gold-heading,
   background-color: var(--wcp-bg-secondary);
   color: var(--wcp-text-primary);
   border-color: var(--wcp-primary-gold);
-  transform: scale(1.05);
 }
 
 /* --------------------------------------------------------------------------
