@@ -1,91 +1,66 @@
 /**
  * CSI • Diocese of Karimnagar • Aler Group
  * Youth Christmas Celebration 2026 — Main JavaScript
- * Handles Christmas Welcome Screen (3.8 seconds), Navigation, Form Submission, Countdown & Scroll Reveal
+ * Handles 3-Second Scriptina Intro, Bottom Navigation, Form Submission, Countdown & Scroll Reveal
  */
 
 (function () {
   'use strict';
 
-  // 1. Christmas Greeting Welcome Screen Controller — 3.8 Seconds Auto-Transition
-  var splash = document.getElementById('opening-screen');
-  if (splash) {
-    var SPLASH_SESSION_KEY = 'wcp_xmas_greeting_2026_v2';
-    var hasSeenSplash = sessionStorage.getItem(SPLASH_SESSION_KEY);
-
-    if (hasSeenSplash) {
-      splash.style.display = 'none';
-      splash.remove();
-    } else {
-      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var displayDuration = prefersReducedMotion ? 500 : 3800; // 3.8 seconds festive greeting
-      var isDismissed = false;
-
-      document.body.style.overflow = 'hidden';
-
-      var dismissSplash = function () {
-        if (isDismissed) return;
-        isDismissed = true;
-        splash.classList.add('fade-out');
-        document.body.style.overflow = '';
-        sessionStorage.setItem(SPLASH_SESSION_KEY, 'true');
-
-        setTimeout(function () {
-          if (splash && splash.parentNode) {
-            splash.parentNode.removeChild(splash);
-          }
-        }, 500);
-      };
-
-      var autoTimer = setTimeout(dismissSplash, displayDuration);
-
-      splash.addEventListener('click', function () {
-        clearTimeout(autoTimer);
-        dismissSplash();
-      });
-    }
-  }
-
-  // 2. Mobile Navbar Collapse on Click
   document.addEventListener('DOMContentLoaded', function () {
-    var navLinks = document.querySelectorAll('.wcp-navbar .nav-link');
-    var navCollapse = document.getElementById('wcpNav');
+    // 1. Single-Page Smooth Navigation & Scroll-Spy Active Pill Highlighting (Bottom Nav)
+    var sectionIds = ['#top', '#schedule', '#songs', '#feedback'];
+    var navAnchorLinks = document.querySelectorAll('.wcp-navbar .nav-link[href^="#"]');
 
-    if (navCollapse && window.bootstrap) {
-      var bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false });
-      navLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
-            bsCollapse.hide();
-          }
-        });
+    function setActiveNavHref(targetHref) {
+      navAnchorLinks.forEach(function (link) {
+        if (link.getAttribute('href') === targetHref) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
       });
     }
 
-    // Sticky Navbar Seamless Transition on Scroll
-    var navbarEl = document.querySelector('.wcp-navbar');
-    if (navbarEl) {
-      var updateNavScroll = function () {
-        if (window.scrollY > 40) {
-          navbarEl.classList.add('is-scrolled');
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        var targetEl = href === '#top' ? document.body : document.querySelector(href);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (href === '#top') {
+          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
         } else {
-          navbarEl.classList.remove('is-scrolled');
+          targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         }
-      };
-      updateNavScroll();
-      window.addEventListener('scroll', updateNavScroll, { passive: true });
+
+        if (sectionIds.indexOf(href) !== -1) {
+          setActiveNavHref(href);
+        }
+      });
+    });
+
+    function syncActiveNavOnScroll() {
+      var scrollPos = window.scrollY + 180;
+      var currentId = '#top';
+      sectionIds.forEach(function (id) {
+        if (id === '#top') return;
+        var el = document.querySelector(id);
+        if (el) {
+          var elTop = el.getBoundingClientRect().top + window.scrollY;
+          if (scrollPos >= elTop) {
+            currentId = id;
+          }
+        }
+      });
+      setActiveNavHref(currentId);
     }
 
-    // 3. Highlight Active Navigation Link
-    var currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    var activeLinks = document.querySelectorAll('.wcp-navbar .nav-link');
-    activeLinks.forEach(function (link) {
-      var href = link.getAttribute('href') || '';
-      var linkFile = href.split('/').pop();
-      if (linkFile === currentPath || (currentPath === '' && linkFile === 'index.html')) {
-        link.classList.add('active');
-      }
-    });
+    syncActiveNavOnScroll();
+    window.addEventListener('scroll', syncActiveNavOnScroll, { passive: true });
 
     // 4. Anonymous Feedback Form Handler (Connected to Google Sheets Web App)
     var feedbackForm = document.getElementById('anonymous-feedback-form');
@@ -316,6 +291,187 @@
 
     window.wcpTriggerScrollReveal = initScrollReveal;
     initScrollReveal();
+
+    // 7. 3-Second Handwritten Scriptina Intro Overlay ("Merry Christmas")
+    function initThreeSecondIntro() {
+      var intro = document.getElementById('xmas-scriptina-intro');
+      var wrap = document.getElementById('xmas-scriptina-greeting');
+      if (!intro || !wrap) {
+        document.body.classList.remove('xmas-intro-active');
+        return;
+      }
+
+      var strokes = Array.prototype.slice.call(wrap.querySelectorAll('.xmas-hw-stroke'));
+      var spark = document.getElementById('xmas-pen-spark');
+      var rafId = null;
+      var dismissTimer = null;
+      var dismissed = false;
+
+      function dismissIntro() {
+        if (dismissed) return;
+        dismissed = true;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (dismissTimer) {
+          clearTimeout(dismissTimer);
+          dismissTimer = null;
+        }
+        intro.classList.add('fade-out');
+        document.body.classList.remove('xmas-intro-active');
+        onIntroDismissed();
+      }
+
+      if (!strokes.length) {
+        wrap.classList.add('is-ready');
+        dismissTimer = setTimeout(dismissIntro, 3000);
+        intro.addEventListener('click', dismissIntro);
+        return;
+      }
+
+      var metrics = strokes.map(function (path) {
+        var len = path.getTotalLength();
+        var duration = parseInt(path.getAttribute('data-duration'), 10) || 450;
+        var pause = parseInt(path.getAttribute('data-pause'), 10) || 0;
+        return { el: path, len: len, duration: duration, pause: pause };
+      });
+
+      var totalMs = 0;
+      metrics.forEach(function (item) {
+        item.startMs = totalMs;
+        item.endMs = totalMs + item.duration;
+        totalMs = item.endMs + item.pause;
+      });
+
+      function revealAllImmediate() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        metrics.forEach(function (item) {
+          item.el.style.strokeDasharray = item.len;
+          item.el.style.strokeDashoffset = '0';
+        });
+        if (spark) spark.setAttribute('opacity', '0');
+        wrap.classList.add('is-ready', 'is-complete');
+        if (document.body) {
+          // Trigger engraved hero typography shimmer upon reveal
+          var heroSvg = document.getElementById('xmas-hero-title-svg');
+          if (heroSvg) heroSvg.classList.add('is-lit');
+        }
+      }
+
+      function onIntroDismissed() {
+        var heroSvg = document.getElementById('xmas-hero-title-svg');
+        if (heroSvg) {
+          heroSvg.classList.remove('is-lit');
+          void heroSvg.offsetWidth;
+          heroSvg.classList.add('is-lit');
+        }
+      }
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        revealAllImmediate();
+        dismissTimer = setTimeout(dismissIntro, 1800);
+        intro.addEventListener('click', dismissIntro);
+        return;
+      }
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function resetStrokes() {
+        metrics.forEach(function (item) {
+          item.el.style.strokeDasharray = item.len;
+          item.el.style.strokeDashoffset = String(item.len);
+        });
+        if (spark) spark.setAttribute('opacity', '0');
+        wrap.classList.remove('is-complete');
+      }
+
+      function startWriting() {
+        if (dismissed) return;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        resetStrokes();
+        wrap.classList.add('is-ready');
+
+        var startTime = null;
+        function frame(now) {
+          if (dismissed) return;
+          if (!startTime) startTime = now;
+          var elapsed = now - startTime;
+          var activePoint = null;
+
+          for (var i = 0; i < metrics.length; i++) {
+            var item = metrics[i];
+            if (elapsed >= item.endMs) {
+              item.el.style.strokeDashoffset = '0';
+            } else if (elapsed > item.startMs) {
+              var progress = (elapsed - item.startMs) / item.duration;
+              var eased = easeInOutSine(Math.min(1, Math.max(0, progress)));
+              item.el.style.strokeDashoffset = String(item.len * (1 - eased));
+              try {
+                activePoint = item.el.getPointAtLength(item.len * eased);
+              } catch (e) {}
+            } else {
+              item.el.style.strokeDashoffset = String(item.len);
+            }
+          }
+
+          if (spark) {
+            if (activePoint) {
+              spark.setAttribute('cx', activePoint.x.toFixed(1));
+              spark.setAttribute('cy', activePoint.y.toFixed(1));
+              spark.setAttribute('opacity', '0.92');
+            } else {
+              spark.setAttribute('opacity', '0');
+            }
+          }
+
+          if (elapsed < totalMs) {
+            rafId = requestAnimationFrame(frame);
+          } else {
+            revealAllImmediate();
+          }
+        }
+
+        rafId = requestAnimationFrame(frame);
+        dismissTimer = setTimeout(dismissIntro, 3000);
+      }
+
+      resetStrokes();
+
+      var started = false;
+      function launchOnceReady() {
+        if (started || dismissed) return;
+        started = true;
+        startWriting();
+      }
+
+      if (document.fonts && typeof document.fonts.load === 'function') {
+        Promise.race([
+          document.fonts.load('400 120px Scriptina'),
+          new Promise(function (resolve) { setTimeout(resolve, 350); })
+        ]).then(launchOnceReady).catch(launchOnceReady);
+      } else {
+        setTimeout(launchOnceReady, 80);
+      }
+
+      intro.addEventListener('click', dismissIntro);
+      document.addEventListener('keydown', function (e) {
+        if (!dismissed && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+          dismissIntro();
+        }
+      });
+    }
+
+    initThreeSecondIntro();
   });
 })();
 

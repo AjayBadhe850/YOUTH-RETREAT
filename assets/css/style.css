@@ -1,108 +1,129 @@
 /* ==========================================================================
    CSI • DIOCESE OF KARIMNAGAR • ALER GROUP — YOUTH CHRISTMAS CELEBRATION 2026
-   Identity: Merry Christmas & Praise The Lord
-   Theme: Master White & Premium Gold Redesign
-   
-   Colour Palette:
-   - Primary Background:   #FFFFFF
-   - Secondary Background: #FAFAFA
-   - Primary Gold:         #C5A253
-   - Dark Gold:            #A88332
-   - Primary Text:         #222222
-   - Secondary Text:       #555555
-   - Borders:              #E8E2D5
+   Cohesive Christmas Crimson, Emerald Holly & Champagne-Gold Theme
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Local & Custom Font Loading
-   -------------------------------------------------------------------------- */
+/* Local Fonts: Scriptina (3s Intro) & Cinzel Decorative (Hero Typography) */
 @font-face {
-  font-family: 'CS Aither Stitched';
-  src: local('CS Aither Stitched'),
-       local('CSAitherStitched'),
-       local('CS Aither'),
-       local('CSAither'),
-       url('../fonts/CS-Aither-Stitched.otf') format('opentype'),
-       url('../fonts/CS-Aither-Stitched.ttf') format('truetype'),
-       url('../fonts/CS-Aither.otf') format('opentype'),
-       url('../fonts/CS-Aither.ttf') format('truetype');
-  font-weight: normal;
+  font-family: 'Scriptina';
+  src: url('../fonts/scriptina.woff') format('woff'),
+       url('../fonts/scriptina.ttf') format('truetype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Trajan Pro';
-  src: local('Trajan Pro Bold'),
-       local('TrajanPro-Bold'),
-       local('Trajan Pro'),
-       local('TrajanPro-Regular');
-  font-weight: normal;
+  font-family: 'Cinzel Decorative';
+  src: url('../fonts/cinzel-decorative-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('../fonts/cinzel-decorative-900.woff2') format('woff2');
+  font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* Master Colour Tokens */
+  /* Core Palette Tokens */
   --wcp-bg-primary: #FFFFFF;
   --wcp-bg-secondary: #FAFAFA;
   --wcp-primary-gold: #C5A253;
   --wcp-dark-gold: #A88332;
-  --wcp-light-gold: #DFCA97;
-  --wcp-gold-gradient: linear-gradient(135deg, #8B6508 0%, #C5A253 45%, #E6C875 60%, #C5A253 75%, #A88332 100%);
   --wcp-text-primary: #222222;
   --wcp-text-secondary: #555555;
   --wcp-border: #E8E2D5;
-  --wcp-border-light: #F4EFE6;
 
-  /* Legacy mappings */
-  --wcp-forest-green: #222222;
-  --wcp-forest-dark: #FFFFFF;
-  --wcp-forest-light: #333333;
-  --wcp-muted-gold: #C5A253;
-  --wcp-gold-light: #A88332;
-  --wcp-gold-hover: #8B6508;
-  --wcp-warm-ivory: #FFFFFF;
-  --wcp-soft-white: #FFFFFF;
-  --wcp-light-sage: #FAFAFA;
-  --wcp-sage-border: #E8E2D5;
-  --wcp-dark-charcoal: #222222;
-  --wcp-text-muted: #555555;
+  --xmas-crimson: #B31B1B;
+  --xmas-dark-crimson: #8B0000;
+  --xmas-pine: #14532D;
+  --xmas-gold: #D4AF37;
 
-  /* Typography Stacks */
-  --wcp-font-cinzel: 'Cinzel', 'Trajan Pro', Georgia, serif;
-  --wcp-font-trajan: 'Trajan Pro', 'Cinzel', Georgia, serif;
-  --wcp-font-heading: 'Cinzel', 'Trajan Pro', Georgia, serif;
-  --wcp-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --wcp-font-aither: 'CS Aither Stitched', 'CS Aither', 'Cinzel', 'Trajan Pro', serif;
+  /* Typography Tokens (Times New Roman Body + Cinzel Decorative Hero) */
+  --bs-font-sans-serif: 'Times New Roman', Times, serif;
+  --bs-body-font-family: 'Times New Roman', Times, serif;
+  --bs-font-monospace: 'Times New Roman', Times, serif;
+  --wcp-font-times: 'Times New Roman', Times, serif;
+  --wcp-font-body: 'Times New Roman', Times, serif;
+  --wcp-font-hero-display: 'Cinzel Decorative', Georgia, serif;
 
-  /* Elevation & Radii */
+  /* Radii & Shadows */
   --wcp-radius-sm: 8px;
   --wcp-radius-md: 14px;
-  --wcp-radius-lg: 20px;
   --wcp-radius-pill: 50px;
   --wcp-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
   --wcp-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
-  --wcp-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.10);
 }
 
 /* --------------------------------------------------------------------------
-   Base Styles
+   Base Canvas & Whole-Website Christmas Starlight Theme
    -------------------------------------------------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html, body {
   margin: 0;
   padding: 0;
-  background-color: var(--wcp-bg-primary);
+  background-color: #4A060B;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(176, 22, 32, 0.48) 0%, rgba(112, 8, 15, 0.25) 56%, transparent 100%),
+    linear-gradient(180deg, #4A060B 0%, #6D0B12 36%, #56070D 72%, #3D0408 100%);
+  background-attachment: fixed;
   color: var(--wcp-text-primary);
-  font-family: var(--wcp-font-body);
+  font-family: 'Times New Roman', Times, serif;
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: 84px;
+  position: relative;
+}
+
+body.xmas-intro-active {
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 36px 40px, rgba(255, 255, 255, 0.38) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 130px 75px, rgba(255, 228, 143, 0.44) 50%, transparent 100%),
+    radial-gradient(2px 2px at 210px 30px, rgba(255, 255, 255, 0.32) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88px 155px, rgba(255, 228, 143, 0.36) 50%, transparent 100%),
+    radial-gradient(2px 2px at 178px 205px, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  background-size: 240px 240px;
+}
+
+header,
+section {
+  position: relative;
+  z-index: 2;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+/* Enforce Times New Roman across text/controls without touching Bootstrap Icons or Hero/Intro SVGs */
+body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, ul, ol, small, strong, em, blockquote, code, pre, select, option, table, thead, tbody, tr, th, td, label, input, textarea, button, .badge, .btn, .form-control {
+  font-family: 'Times New Roman', Times, serif !important;
 }
 
 a {
@@ -111,251 +132,19 @@ a {
   transition: all 0.25s ease;
 }
 
-a:hover {
-  color: var(--wcp-primary-gold);
-}
-
 /* --------------------------------------------------------------------------
-   Typography Scope: Beginning of Website to Immediately Before Feedback
-   Applies Cinzel Bold (primary) and Trajan Pro (secondary)
-   -------------------------------------------------------------------------- */
-#opening-screen,
-.wcp-navbar,
-.hero-section,
-#schedule,
-#songs,
-.wcp-page-header {
-  font-family: var(--wcp-font-cinzel);
-}
-
-#opening-screen p,
-.hero-section p,
-#schedule p,
-#songs p {
-  font-family: var(--wcp-font-trajan);
-  font-weight: 500;
-}
-
-/* Headings in the specified range */
-.wcp-brand-title,
-.section-title,
-.hero-theme,
-.timeline-item h4,
-.song-card h4,
-.song-card h5,
-.church-heading {
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  color: var(--wcp-text-primary);
-  letter-spacing: 0.5px;
-}
-
-/* Supporting text & badges in the specified range */
-.section-tag,
-.hero-pill-badge,
-.hero-meta-badge,
-.timeline-time,
-.nav-link.wcp-nav-link,
-.btn-nav-action,
-.btn-wcp-primary,
-.btn-wcp-outline,
-.btn-wcp-forest,
-.wcp-countdown-lbl,
-.wcp-brand-sub {
-  font-family: var(--wcp-font-trajan);
-}
-
-/* --------------------------------------------------------------------------
-   Dedicated Class: CS Aither Stitched Font
-   Applied exclusively to the target text elements for "ALER GROUP - YOUTH CHRISTMAS 2026"
-   -------------------------------------------------------------------------- */
-.cs-aither-stitched {
-  font-family: 'CS Aither Stitched', 'CS Aither', 'Cinzel', 'Trajan Pro', Georgia, serif !important;
-}
-
-/* Golden 3D CS Aither Stitched Heading Graphic */
-.hero-heading-img {
-  max-height: 170px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 4px 16px rgba(197, 162, 83, 0.32));
-  margin: 0 0 12px 0;
-  transition: transform 0.3s ease;
-}
-
-.hero-heading-img:hover {
-  transform: translateY(-2px) scale(1.01);
-}
-
-.subpage-heading-img {
-  max-height: 145px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 12px auto;
-  filter: drop-shadow(0 4px 14px rgba(197, 162, 83, 0.28));
-  transition: transform 0.3s ease;
-}
-
-.subpage-heading-img:hover {
-  transform: translateY(-2px) scale(1.01);
-}
-
-/* Golden CS Aither Event Title */
-.event-title-gold {
-  font-family: 'CS Aither Stitched', 'CS Aither', 'Cinzel', 'Trajan Pro', Georgia, serif !important;
-  color: var(--wcp-primary-gold) !important;
-  font-weight: 800 !important;
-  letter-spacing: 1.5px;
-  background: var(--wcp-gold-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 4px 18px rgba(197, 162, 83, 0.35);
-  display: inline-block;
-  text-transform: uppercase;
-}
-
-.hero-title.event-title-gold {
-  font-size: clamp(1.8rem, 4.2vw, 3.1rem);
-  line-height: 1.22;
-  margin-bottom: 8px;
-}
-
-.subpage-title.event-title-gold {
-  font-size: clamp(1.6rem, 3.8vw, 2.7rem);
-  line-height: 1.25;
-}
-
-/* Golden CS Aither Stitched Heading Styling for Programme Schedule */
-.schedule-heading-gold {
-  font-family: 'CS Aither Stitched', 'CS Aither', 'Cinzel', 'Trajan Pro', Georgia, serif !important;
-  color: var(--wcp-primary-gold) !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.8px;
-}
-
-@supports (-webkit-background-clip: text) {
-  .schedule-heading-gold {
-    background: var(--wcp-gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 2px 14px rgba(197, 162, 83, 0.22);
-  }
-}
-
-/* Golden Graphic Banner for Programme Schedule */
-.programme-schedule-img {
-  max-height: 95px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 3px 12px rgba(197, 162, 83, 0.28));
-  margin: 0 0 10px 0;
-  transition: transform 0.3s ease;
-}
-
-.programme-schedule-img:hover {
-  transform: translateY(-1px) scale(1.01);
-}
-
-/* Golden Graphic Banner for Worship Songs */
-.worship-songs-img {
-  max-height: 140px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 4px 14px rgba(197, 162, 83, 0.28));
-  margin: 0 auto 12px auto;
-  transition: transform 0.3s ease;
-}
-
-.worship-songs-img:hover {
-  transform: translateY(-1px) scale(1.01);
-}
-
-@media (max-width: 991.98px) {
-  .hero-heading-img {
-    margin: 0 auto 12px auto;
-    max-height: 135px;
-  }
-  .subpage-heading-img {
-    max-height: 115px;
-  }
-}
-
-@media (max-width: 767.98px) {
-  .programme-schedule-img {
-    max-height: 75px;
-  }
-  .worship-songs-img {
-    max-height: 110px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .hero-heading-img {
-    max-height: 95px;
-  }
-  .subpage-heading-img {
-    max-height: 85px;
-  }
-  .programme-schedule-img {
-    max-height: 55px;
-  }
-  .worship-songs-img {
-    max-height: 80px;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Hero Title Styling
-   -------------------------------------------------------------------------- */
-.hero-title {
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.18;
-  color: var(--wcp-primary-gold);
-  letter-spacing: 0.8px;
-  margin-bottom: 8px;
-  display: inline-block;
-}
-
-@supports (-webkit-background-clip: text) {
-  .hero-title {
-    background: var(--wcp-gold-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 2px 14px rgba(197, 162, 83, 0.2);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Utility Classes & Status Indicators
+   Shared Christmas Utilities & Ivory Cards
    -------------------------------------------------------------------------- */
 .text-forest {
   color: var(--wcp-text-primary) !important;
 }
 
-.border-forest {
-  border-color: var(--wcp-primary-gold) !important;
-}
-
-.bg-forest {
-  background-color: var(--wcp-text-primary) !important;
-  color: #FFFFFF !important;
-}
-
 .text-gold {
   color: var(--wcp-primary-gold) !important;
+}
+
+.text-xmas-red {
+  color: var(--xmas-crimson) !important;
 }
 
 .border-gold {
@@ -366,230 +155,380 @@ a:hover {
   background-color: rgba(197, 162, 83, 0.1) !important;
 }
 
-.hover-gold:hover {
-  color: var(--wcp-primary-gold) !important;
+.xmas-section-surface {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 12% 82%, rgba(20, 83, 45, 0.18) 0%, transparent 44%) !important;
+}
+
+.xmas-gold-heading {
+  color: #FFE9A3 !important;
+  text-shadow: 0 2px 12px rgba(28, 0, 3, 0.78);
+  letter-spacing: 0.6px;
+}
+
+.wcp-card {
+  background-color: rgba(255, 252, 245, 0.97) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: var(--wcp-radius-md);
+  box-shadow: 0 10px 28px rgba(24, 0, 3, 0.28);
+  padding: 24px;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.wcp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(197, 162, 83, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--wcp-primary-gold);
+}
+
+.xmas-card-accent {
+  border-top: 4px solid var(--xmas-crimson) !important;
+  background-image: linear-gradient(90deg, rgba(179, 27, 27, 0.03) 0%, rgba(255, 255, 255, 0) 50%, rgba(20, 83, 45, 0.03) 100%);
+}
+
+.xmas-glass-parchment {
+  background: rgba(255, 253, 248, 0.95) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(212, 175, 55, 0.65) !important;
+  box-shadow: 0 10px 30px rgba(58, 4, 8, 0.24) !important;
+}
+
+.btn-wcp-primary {
+  background: linear-gradient(180deg, #A3141D 0%, #6D080F 100%);
+  color: #FFF9E8 !important;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: var(--wcp-radius-pill);
+  border: 1.5px solid #E6C875;
+  box-shadow: 0 4px 14px rgba(40, 2, 5, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.btn-wcp-primary:hover {
+  background: linear-gradient(180deg, #B81924 0%, #820B13 100%);
+  border-color: #FFF0B8;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(45, 2, 6, 0.45);
+}
+
+.btn-wcp-outline {
+  background-color: #FFFFFF;
+  color: var(--wcp-text-primary) !important;
+  border: 1.5px solid var(--wcp-border);
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: var(--wcp-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-wcp-outline:hover {
+  background-color: var(--wcp-text-primary);
+  color: #FFFFFF !important;
+  border-color: var(--wcp-text-primary);
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   Opening Screen (Splash Screen) — Exactly 2 Seconds
+   3-Second Handwritten Scriptina Intro Overlay
    -------------------------------------------------------------------------- */
-#opening-screen {
+#xmas-scriptina-intro.xmas-scriptina-intro {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--wcp-bg-primary);
-  background-image: radial-gradient(circle at 50% 40%, rgba(197, 162, 83, 0.14) 0%, #FFFFFF 75%);
-  z-index: 999999;
+  height: 100dvh;
+  z-index: 99999;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 24px;
+  justify-content: center;
+  padding: 20px 10px;
+  background-color: #4A060B;
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(168, 22, 32, 0.85) 0%, rgba(112, 8, 15, 0.92) 56%, #2F0306 100%);
+  cursor: pointer;
+  overflow: hidden;
   opacity: 1;
+  visibility: visible;
   transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
 
-#opening-screen.fade-out {
+#xmas-scriptina-intro.fade-out {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.opening-cross-icon,
-.opening-logo-img {
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 22px;
-  border: 2px solid var(--wcp-primary-gold);
-  filter: drop-shadow(0 6px 20px rgba(197, 162, 83, 0.4));
-  animation: splashPulse 1.8s ease-in-out infinite;
-}
-
-.opening-praise-text {
-  font-family: var(--wcp-font-cinzel);
-  font-size: clamp(2rem, 5.5vw, 3.4rem);
-  font-weight: 800;
-  letter-spacing: 4px;
-  color: var(--wcp-text-primary);
-  text-transform: uppercase;
-  margin: 0 0 14px 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.opening-church-text {
-  font-family: var(--wcp-font-trajan);
-  font-size: clamp(0.95rem, 2.5vw, 1.35rem);
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: var(--wcp-primary-gold);
-  text-transform: uppercase;
-  margin: 0;
-  border-top: 1px solid var(--wcp-border);
-  padding-top: 14px;
-}
-
-@keyframes splashPulse {
-  0%, 100% { transform: scale(1); opacity: 0.95; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .opening-cross-icon {
-    animation: none;
-  }
-  #opening-screen {
-    transition: opacity 0.1s linear;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Navigation Bar
-   -------------------------------------------------------------------------- */
-.wcp-navbar {
-  background-color: var(--wcp-bg-primary) !important;
-  border-bottom: 2px solid var(--wcp-primary-gold);
-  padding: 12px 0;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-.wcp-brand {
+.xmas-intro-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  color: var(--wcp-text-primary) !important;
-  text-decoration: none;
+  justify-content: center;
 }
 
-.wcp-brand-icon {
-  width: 44px;
-  height: 44px;
-  background: rgba(197, 162, 83, 0.1);
-  border: 1.5px solid var(--wcp-primary-gold);
-  border-radius: 50%;
+.xmas-intro-crest {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--wcp-primary-gold);
-  font-size: 1.25rem;
+  gap: 10px;
+  width: 170px;
+  margin-bottom: 4px;
+  opacity: 0.85;
 }
 
-.wcp-brand-logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid var(--wcp-primary-gold);
-  box-shadow: 0 2px 8px rgba(197, 162, 83, 0.25);
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
+.xmas-scriptina-wrap {
+  width: 96vw;
+  max-width: 420px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.wcp-brand:hover .wcp-brand-logo {
-  transform: scale(1.08);
-}
-
-.wcp-footer-logo {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--wcp-primary-gold);
-  box-shadow: 0 2px 8px rgba(197, 162, 83, 0.2);
-  flex-shrink: 0;
-}
-
-.wcp-brand-title {
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  font-size: 1.12rem;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
-  color: var(--wcp-text-primary);
-}
-
-.wcp-brand-sub {
-  font-family: var(--wcp-font-trajan);
-  font-size: 0.72rem;
-  color: var(--wcp-dark-gold);
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.xmas-scriptina-svg {
+  width: 100%;
+  height: auto;
   display: block;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  filter: drop-shadow(0 6px 18px rgba(24, 0, 3, 0.65));
 }
 
-.nav-link.wcp-nav-link {
-  font-family: var(--wcp-font-trajan);
-  color: var(--wcp-text-secondary) !important;
-  font-weight: 600;
-  font-size: 0.92rem;
-  padding: 8px 14px !important;
-  border-radius: var(--wcp-radius-sm);
-  transition: all 0.2s ease;
+.xmas-scriptina-wrap.is-ready .xmas-scriptina-svg {
+  opacity: 1;
 }
 
-.nav-link.wcp-nav-link:hover, .nav-link.wcp-nav-link.active {
-  color: var(--wcp-dark-gold) !important;
-  background-color: rgba(197, 162, 83, 0.08);
+.xmas-scriptina-wrap.is-complete .xmas-scriptina-svg {
+  animation: xmasScriptinaShimmer 2.8s ease-in-out infinite;
 }
 
-.btn-nav-action {
-  background-color: var(--wcp-primary-gold);
-  color: #FFFFFF !important;
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  padding: 8px 20px !important;
-  border-radius: var(--wcp-radius-pill);
-  box-shadow: 0 4px 10px rgba(197, 162, 83, 0.25);
-  border: 1px solid var(--wcp-primary-gold);
+.xmas-scriptina-shadow,
+.xmas-scriptina-text {
+  font-family: 'Scriptina', cursive !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-rendering: geometricPrecision;
 }
 
-.btn-nav-action:hover {
-  background-color: var(--wcp-dark-gold);
-  color: #FFFFFF !important;
-  transform: translateY(-1px);
+.xmas-scriptina-shadow {
+  fill: #2A0205;
+  opacity: 0.78;
+}
+
+@keyframes xmasScriptinaShimmer {
+  0%, 100% {
+    filter: drop-shadow(0 6px 18px rgba(24, 0, 3, 0.65)) drop-shadow(0 0 12px rgba(255, 225, 130, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 6px 20px rgba(24, 0, 3, 0.72)) drop-shadow(0 0 26px rgba(255, 234, 158, 0.55));
+  }
+}
+
+.xmas-hero-snow {
+  position: absolute;
+  inset: 0 0 20% 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 30px 24px, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 120px 50px, rgba(255, 228, 143, 0.6) 50%, transparent 100%),
+    radial-gradient(2px 2px at 185px 18px, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72px 110px, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(2px 2px at 158px 135px, rgba(255, 228, 143, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 205px 195px, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+  background-size: 220px 220px;
+  animation: xmasGentleSnow 26s linear infinite;
+}
+
+@keyframes xmasGentleSnow {
+  from { background-position: 0 0; }
+  to { background-position: 45px 220px; }
 }
 
 /* --------------------------------------------------------------------------
-   Hero Section
+   Top Crest, Hero SVG Typography & Event Summary Cards
    -------------------------------------------------------------------------- */
-.hero-section {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 50%, #F5F7FA 100%);
-  color: var(--wcp-text-primary);
-  position: relative;
-  overflow: hidden;
-  padding: 32px 0 36px 0;
-  border-bottom: 2px solid var(--wcp-border);
+.xmas-top-crest .wcp-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
 }
 
-.hero-pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.xmas-top-crest .wcp-brand-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: contain;
   background-color: #FFFFFF;
-  border: 1px solid var(--wcp-primary-gold);
-  color: var(--wcp-dark-gold);
-  padding: 4px 14px;
-  border-radius: var(--wcp-radius-pill);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  padding: 2px;
+  border: 2px solid #E6C875;
+  box-shadow: 0 0 16px rgba(255, 224, 130, 0.45);
+  transition: transform 0.3s ease;
+}
+
+.xmas-top-crest .wcp-brand:hover .wcp-brand-logo {
+  transform: scale(1.06);
+}
+
+.xmas-top-crest .wcp-brand-title {
+  color: #FFFFFF !important;
+  font-weight: 800;
+  font-size: clamp(0.96rem, 2.2vw, 1.48rem);
+  letter-spacing: 1.4px;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(45, 0, 5, 0.85);
+}
+
+.xmas-top-crest .wcp-brand-sub {
+  color: #FFE7A8 !important;
+  font-size: clamp(0.62rem, 1.15vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-shadow: 0 1px 6px rgba(45, 0, 5, 0.85);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.xmas-sub-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #FFE48F, transparent);
+}
+
+.xmas-brand-ornament {
+  display: block;
+  color: #FFE48F;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  margin-top: 2px;
+  text-shadow: 0 0 8px rgba(255, 224, 130, 0.6);
+}
+
+.hero-section.xmas-seamless-hero {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  overflow: visible;
+}
+
+.xmas-hero-canvas-stage {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  padding: 20px 0 18px 0;
+}
+
+.xmas-hero-showcase {
+  position: relative;
+  z-index: 3;
+  padding: 8px 0 10px 0;
+  margin-bottom: 6px;
+}
+
+.xmas-hero-3d-title {
+  margin: 0 auto;
+  width: 100%;
+}
+
+.xmas-hero-3d-title,
+.xmas-hero-title-svg text {
+  font-family: var(--wcp-font-hero-display) !important;
+  font-weight: 900 !important;
+}
+
+.xmas-hero-title-svg {
+  width: min(94vw, 720px);
+  max-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 18px rgba(20, 0, 3, 0.72));
+}
+
+.xmas-hero-svg-extrude {
+  fill: #2E0205;
+  opacity: 0.92;
+}
+
+.xmas-hero-svg-sub {
+  letter-spacing: 4px;
+}
+
+.xmas-hero-svg-main {
+  letter-spacing: 1.5px;
+}
+
+.xmas-hero-svg-year {
+  letter-spacing: 8px;
+}
+
+.xmas-hero-svg-trim {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xmas-hero-title-svg.is-lit .xmas-hero-svg-trim {
+  stroke-dashoffset: 0;
+}
+
+.xmas-bells-flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 680px;
+  margin: 8px auto 18px auto;
+}
+
+.xmas-light-strand-line {
+  flex: 1 1 auto;
+  max-width: 180px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 228, 143, 0.85) 50%, transparent 100%);
+}
+
+.xmas-hero-details-band {
+  position: relative;
+  z-index: 3;
+  margin-top: 6px;
+}
+
+.xmas-hero-details-band .hero-theme-pill {
+  display: inline-block;
+  background: rgba(255, 252, 245, 0.96);
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 4px 16px rgba(58, 4, 8, 0.18);
 }
 
 .hero-theme {
-  font-family: var(--wcp-font-cinzel);
   font-size: clamp(0.95rem, 1.8vw, 1.25rem);
-  color: var(--wcp-dark-gold);
   font-weight: 700;
-  margin-bottom: 14px;
   letter-spacing: 0.5px;
 }
 
@@ -597,16 +536,13 @@ a:hover {
   background: #FFFFFF;
   border: 1px solid var(--wcp-border);
   border-left: 3px solid var(--wcp-primary-gold);
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-radius: 6px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .hero-verse-box p,
-.hero-verse-box .text-light,
 .hero-verse-box .text-dark {
-  font-family: var(--wcp-font-trajan);
   color: var(--wcp-text-secondary) !important;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -622,294 +558,151 @@ a:hover {
   border-radius: var(--wcp-radius-sm);
   font-size: 0.82rem;
   font-weight: 600;
-  margin-right: 6px;
-  margin-bottom: 8px;
   border: 1px solid var(--wcp-border);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
-/* --------------------------------------------------------------------------
-   Page Header Banner (Subpages: About, Guidelines, Schedule, Songs)
-   -------------------------------------------------------------------------- */
-.wcp-page-header {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%) !important;
-  color: var(--wcp-text-primary) !important;
-  border-bottom: 2px solid var(--wcp-border) !important;
-}
-
-.wcp-page-header h1,
-.wcp-page-header .font-heading {
-  font-family: var(--wcp-font-cinzel) !important;
-  color: var(--wcp-text-primary) !important;
-  font-weight: 700;
-}
-
-.wcp-page-header .lead {
-  font-family: var(--wcp-font-trajan) !important;
-  color: var(--wcp-dark-gold) !important;
-  font-weight: 600;
-}
-
-.wcp-page-header .badge {
-  background-color: #FFFFFF !important;
-  color: var(--wcp-dark-gold) !important;
-  border: 1px solid var(--wcp-primary-gold) !important;
-  font-family: var(--wcp-font-trajan);
-}
-
-/* --------------------------------------------------------------------------
-   Buttons
-   -------------------------------------------------------------------------- */
-.btn-wcp-primary {
-  background-color: var(--wcp-primary-gold);
-  color: #FFFFFF !important;
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  padding: 12px 28px;
-  border-radius: var(--wcp-radius-pill);
-  border: none;
-  box-shadow: 0 4px 14px rgba(197, 162, 83, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  transition: all 0.25s ease;
-}
-
-.btn-wcp-primary:hover {
-  background-color: var(--wcp-dark-gold);
-  color: #FFFFFF !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(168, 131, 50, 0.35);
-}
-
-.btn-wcp-outline {
-  background-color: #FFFFFF;
-  color: var(--wcp-text-primary) !important;
-  font-family: var(--wcp-font-cinzel);
-  border: 1.5px solid var(--wcp-border);
-  font-weight: 700;
-  padding: 11px 24px;
-  border-radius: var(--wcp-radius-pill);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* Countdown Timer */
+.wcp-countdown-wrap {
+  display: flex;
   gap: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
-  transition: all 0.25s ease;
-}
-
-.btn-wcp-outline:hover {
-  background-color: var(--wcp-text-primary);
-  color: #FFFFFF !important;
-  border-color: var(--wcp-text-primary);
-  transform: translateY(-2px);
-}
-
-.btn-wcp-forest {
-  background-color: var(--wcp-text-primary);
-  color: #FFFFFF !important;
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  padding: 10px 22px;
-  border-radius: var(--wcp-radius-pill);
-  border: none;
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.25s ease;
+  align-items: center;
+  margin: 10px 0;
 }
 
-.btn-wcp-forest:hover {
-  background-color: #3A3A3A;
-  color: #FFFFFF !important;
-  transform: translateY(-2px);
+.wcp-countdown-box {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+  color: var(--wcp-text-primary);
+  border-radius: var(--wcp-radius-sm);
+  padding: 6px 8px;
+  min-width: 54px;
+  text-align: center;
+  border: 1.5px solid rgba(197, 162, 83, 0.75);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
-/* --------------------------------------------------------------------------
-   Cards & Layout Components
-   -------------------------------------------------------------------------- */
-.wcp-card {
-  background-color: var(--wcp-bg-primary);
-  border: 1px solid var(--wcp-border);
-  border-radius: var(--wcp-radius-md);
-  box-shadow: var(--wcp-shadow-sm);
-  padding: 24px;
-  transition: all 0.25s ease;
+.wcp-countdown-box:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 18px rgba(27, 67, 50, 0.14);
 }
 
-.wcp-card:hover {
-  box-shadow: var(--wcp-shadow-md);
-  border-color: var(--wcp-primary-gold);
-}
-
-.section-tag {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--wcp-dark-gold);
-  margin-bottom: 8px;
+.wcp-countdown-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--xmas-dark-crimson);
+  line-height: 1.1;
   display: block;
 }
 
-.section-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-  color: var(--wcp-text-primary);
-  margin-bottom: 14px;
-}
-
-.section-desc {
-  font-size: 1rem;
-  color: var(--wcp-text-secondary);
-  max-width: 650px;
-  margin: 0 auto 36px auto;
-}
-
-/* --------------------------------------------------------------------------
-   Schedule Timeline
-   -------------------------------------------------------------------------- */
-.schedule-timeline {
-  position: relative;
-  padding-left: 28px;
-}
-
-.schedule-timeline::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 8px;
-  width: 3px;
-  background-color: var(--wcp-border);
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: 28px;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: -28px;
-  top: 6px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background-color: var(--wcp-primary-gold);
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 0 0 2px var(--wcp-primary-gold);
-}
-
-.timeline-card {
-  background-color: var(--wcp-bg-primary);
-  border: 1px solid var(--wcp-border);
-  border-radius: var(--wcp-radius-md);
-  padding: 20px 24px;
-  box-shadow: var(--wcp-shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.timeline-card:hover {
-  transform: translateX(4px);
-  border-color: var(--wcp-primary-gold);
-}
-
-.timeline-time {
-  font-size: 0.88rem;
+.wcp-countdown-lbl {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--xmas-pine);
   font-weight: 700;
-  color: var(--wcp-text-primary);
-  background-color: var(--wcp-bg-secondary);
-  border: 1px solid var(--wcp-border);
-  padding: 4px 10px;
-  border-radius: var(--wcp-radius-sm);
-  display: inline-block;
-  margin-bottom: 10px;
+  margin-top: 2px;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   Song Lyrics Reader & Cards
+   Schedule Table
    -------------------------------------------------------------------------- */
-.song-card {
-  background-color: var(--wcp-bg-primary);
-  border-radius: var(--wcp-radius-md);
-  border: 1px solid var(--wcp-border);
-  padding: 22px;
-  box-shadow: var(--wcp-shadow-sm);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  transition: all 0.25s ease;
+.xmas-schedule-table thead th {
+  background: linear-gradient(90deg, #5A060C 0%, #7C0D14 50%, #5A060C 100%);
+  color: #FFE48F;
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #D4AF37;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
-.song-card:hover {
-  border-color: var(--wcp-primary-gold);
-  box-shadow: var(--wcp-shadow-md);
+.xmas-schedule-table tbody tr {
+  border-bottom: 1px solid rgba(197, 162, 83, 0.24);
+  transition: background-color 0.2s ease;
 }
 
-.song-lyrics-container {
-  background-color: var(--wcp-bg-secondary);
-  border: 1px solid var(--wcp-border);
-  border-radius: var(--wcp-radius-sm);
-  padding: 18px 20px;
-  white-space: pre-line;
-  font-size: 1.05rem;
-  line-height: 1.85;
+.xmas-schedule-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.xmas-schedule-table tbody tr:nth-child(even) {
+  background-color: #FFFDF8;
+}
+
+.xmas-schedule-table tbody tr:hover {
+  background-color: rgba(255, 240, 184, 0.22);
+}
+
+.xmas-table-order-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF5C8 0%, #E5B942 100%);
+  color: #5A060C;
+  font-weight: 800;
+  font-size: 0.78rem;
+  border: 1px solid rgba(168, 131, 50, 0.65);
+}
+
+.xmas-table-session-title {
+  font-weight: 700;
+  font-size: 0.96rem;
   color: var(--wcp-text-primary);
-  font-family: var(--wcp-font-body) !important;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
+  line-height: 1.35;
 }
 
-.song-lyrics-container.collapsed {
-  max-height: 160px;
-  position: relative;
+.xmas-table-time-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
-.song-lyrics-container.collapsed::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(to bottom, rgba(250, 250, 250, 0) 0%, rgba(250, 250, 250, 0.98) 100%);
-  pointer-events: none;
+.xmas-table-time-pill.is-primary {
+  background: linear-gradient(180deg, #9E141D 0%, #6B080F 100%);
+  color: #FFF9E6;
+  border: 1px solid #E6C875;
 }
 
-.song-lyrics-container.expanded {
-  max-height: 2000px;
+.xmas-table-star-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 243, 200, 0.55);
+  border: 1px solid rgba(197, 162, 83, 0.45);
+  font-size: 0.72rem;
 }
 
-.btn-copy-lyrics {
-  color: var(--wcp-text-secondary);
-  border: 1px solid var(--wcp-border);
-  background: #FFFFFF;
-  padding: 4px 10px;
-  font-size: 0.82rem;
-  font-family: var(--wcp-font-trajan);
-  border-radius: var(--wcp-radius-sm);
-  transition: all 0.2s ease;
-}
-
-.btn-copy-lyrics:hover {
-  background-color: var(--wcp-bg-secondary);
-  color: var(--wcp-text-primary);
-  border-color: var(--wcp-primary-gold);
-}
-
-/* Song Numbers Quick-Swipe Bar & Horizontal Carousel */
+/* --------------------------------------------------------------------------
+   Swipeable Christmas Songs Directory
+   -------------------------------------------------------------------------- */
 .song-numbers-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 14px;
-  background-color: var(--wcp-bg-secondary);
-  border: 1px solid var(--wcp-border);
+  padding: 14px;
+  background-color: rgba(255, 252, 245, 0.96);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
   border-radius: var(--wcp-radius-md);
+  box-shadow: 0 8px 26px rgba(30, 0, 4, 0.25);
 }
 
 .song-num-btn {
@@ -919,7 +712,6 @@ a:hover {
   min-width: 48px;
   height: 36px;
   padding: 0 10px;
-  font-family: var(--wcp-font-trajan);
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--wcp-text-primary);
@@ -937,19 +729,10 @@ a:hover {
 }
 
 .song-num-btn.active {
-  background-color: var(--xmas-crimson, #B31B1B);
+  background-color: var(--xmas-crimson);
   color: #FFFFFF;
-  border-color: var(--xmas-crimson, #B31B1B);
+  border-color: var(--xmas-crimson);
   box-shadow: 0 3px 10px rgba(179, 27, 27, 0.28);
-}
-
-.song-swipe-arrow {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .song-swipe-track {
@@ -990,15 +773,34 @@ a:hover {
   scroll-snap-align: start;
 }
 
-.song-swipe-track .song-lyrics-container.expanded {
-  max-height: 360px;
-  overflow-y: auto;
+.song-card {
+  background-color: rgba(255, 252, 245, 0.97);
+  border-radius: var(--wcp-radius-md);
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+  border-top: 3px solid #8E111B;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(24, 0, 3, 0.28);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--wcp-primary-gold);
+  box-shadow: 0 12px 28px rgba(197, 162, 83, 0.2), 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+.song-card.song-card-highlight {
+  animation: songCardSpotlight 1.4s ease-out;
+  border-color: var(--xmas-crimson) !important;
 }
 
 @keyframes songCardSpotlight {
   0% {
     box-shadow: 0 0 0 0 rgba(179, 27, 27, 0.45), 0 8px 24px rgba(197, 162, 83, 0.35);
-    border-color: var(--xmas-crimson, #B31B1B);
+    border-color: var(--xmas-crimson);
   }
   70% {
     box-shadow: 0 0 0 8px rgba(179, 27, 27, 0), 0 8px 24px rgba(197, 162, 83, 0.28);
@@ -1010,195 +812,147 @@ a:hover {
   }
 }
 
-.song-card.song-card-highlight {
-  animation: songCardSpotlight 1.4s ease-out;
-  border-color: var(--xmas-crimson, #B31B1B) !important;
-}
-
-/* --------------------------------------------------------------------------
-   Countdown Timer Component
-   -------------------------------------------------------------------------- */
-.wcp-countdown-wrap {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  margin: 10px 0;
-}
-
-.wcp-countdown-box {
-  background: #FFFFFF;
-  color: var(--wcp-text-primary);
-  border-radius: var(--wcp-radius-sm);
-  padding: 6px 8px;
-  min-width: 54px;
-  text-align: center;
-  border: 1.5px solid var(--wcp-primary-gold);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-.wcp-countdown-val {
-  font-family: var(--wcp-font-cinzel);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--wcp-text-primary);
-  line-height: 1.1;
-  display: block;
-}
-
-.wcp-countdown-lbl {
-  font-family: var(--wcp-font-trajan);
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--wcp-dark-gold);
-  font-weight: 700;
-  margin-top: 2px;
-  display: block;
-}
-
-/* --------------------------------------------------------------------------
-   STRICT REQUIREMENT: FEEDBACK SECTION & SUBSEQUENT SECTIONS
-   Do NOT apply Cinzel / Trajan Pro to Feedback or sections after Feedback.
-   Preserve existing sans-serif font (Plus Jakarta Sans) and functionality.
-   -------------------------------------------------------------------------- */
-#feedback,
-#feedback *,
-.modal,
-.modal *,
-.wcp-footer,
-.wcp-footer * {
-  font-family: var(--wcp-font-body) !important;
-}
-
-#feedback {
-  background-color: var(--wcp-bg-secondary) !important;
-}
-
-.feedback-pill-chk input[type="checkbox"] {
-  display: none;
-}
-
-.feedback-pill-chk label {
-  display: inline-block;
-  padding: 6px 16px;
-  background-color: #FFFFFF;
+.song-lyrics-container {
+  background-color: var(--wcp-bg-secondary);
   border: 1px solid var(--wcp-border);
-  border-radius: var(--wcp-radius-pill);
-  font-size: 0.85rem;
-  font-weight: 500;
+  border-radius: var(--wcp-radius-sm);
+  padding: 18px 20px;
+  white-space: pre-line;
+  font-size: 1.05rem;
+  line-height: 1.85;
   color: var(--wcp-text-primary);
-  cursor: pointer;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.song-lyrics-container.collapsed {
+  max-height: 160px;
+  position: relative;
+}
+
+.song-lyrics-container.collapsed::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(250, 250, 250, 0) 0%, rgba(250, 250, 250, 0.98) 100%);
+  pointer-events: none;
+}
+
+.song-lyrics-container.expanded {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.btn-copy-lyrics {
+  color: var(--wcp-text-secondary);
+  border: 1px solid var(--wcp-border);
+  background: #FFFFFF;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  border-radius: var(--wcp-radius-sm);
   transition: all 0.2s ease;
 }
 
-.feedback-pill-chk label:hover {
-  border-color: var(--wcp-primary-gold);
-  color: var(--wcp-dark-gold);
-}
-
-.feedback-pill-chk input[type="checkbox"]:checked + label {
-  background-color: var(--wcp-text-primary);
-  color: #FFFFFF;
-  border-color: var(--wcp-text-primary);
-}
-
-/* Modal Window */
-.modal-content {
-  background-color: #FFFFFF;
-  border: 2px solid var(--wcp-border);
-}
-
-.modal-header {
-  background-color: #FFFFFF !important;
-  color: var(--wcp-text-primary) !important;
-  border-bottom: 1px solid var(--wcp-border);
-}
-
-.modal-header .modal-title {
-  color: var(--wcp-text-primary) !important;
-}
-
-.modal-header .btn-close {
-  filter: none !important;
-}
-
-/* Footer (White Format with Preserved Body Font) */
-.wcp-footer {
-  background-color: #FFFFFF;
-  color: var(--wcp-text-secondary);
-  border-top: 2px solid var(--wcp-border);
-  padding: 55px 0 25px 0;
-  font-size: 0.95rem;
-}
-
-.footer-heading {
+.btn-copy-lyrics:hover {
+  background-color: var(--wcp-bg-secondary);
   color: var(--wcp-text-primary);
-  font-size: 1.15rem;
+  border-color: var(--wcp-primary-gold);
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   Feedback Form Accents
+   -------------------------------------------------------------------------- */
+#feedback .btn-check:checked + .btn {
+  background: linear-gradient(180deg, #9E141D 0%, #6B080F 100%) !important;
+  color: #FFF9E8 !important;
+  border-color: #E6C875 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Docked Navigation Bar
+   -------------------------------------------------------------------------- */
+.wcp-navbar.xmas-bottom-nav {
+  position: fixed !important;
+  top: auto !important;
+  height: auto !important;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 96vw;
+  z-index: 1050;
+  background: linear-gradient(90deg, rgba(64, 5, 10, 0.96) 0%, rgba(108, 10, 17, 0.96) 50%, rgba(64, 5, 10, 0.96) 100%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(230, 200, 117, 0.65) !important;
+  border-radius: 50px;
+  padding: 6px 12px;
+  box-shadow: 0 10px 30px rgba(15, 0, 2, 0.55) !important;
+}
+
+.xmas-bottom-nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xmas-bottom-nav .nav-link.wcp-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #FFF8EC !important;
+  font-size: 0.86rem;
+  letter-spacing: 0.5px;
+  padding: 6px 14px !important;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.xmas-bottom-nav .nav-link.wcp-nav-link:hover,
+.xmas-bottom-nav .nav-link.wcp-nav-link.active {
+  color: #3D0408 !important;
+  background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 100%);
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.45);
+}
+
+.xmas-bottom-nav .xmas-nav-reg-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #B51722 0%, #7C0810 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #E6C875 !important;
+  border-radius: 50px;
   font-weight: 700;
-  margin-bottom: 18px;
+  font-size: 0.84rem;
+  letter-spacing: 0.6px;
+  padding: 6px 16px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  transition: all 0.25s ease;
 }
 
-.footer-praise {
-  color: var(--wcp-dark-gold);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 2px;
+.xmas-bottom-nav .xmas-nav-reg-pill:hover {
+  background: linear-gradient(180deg, #CC1C28 0%, #910B14 100%) !important;
+  border-color: #FFF5C8 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.45);
 }
 
-.wcp-footer a {
-  color: var(--wcp-text-secondary) !important;
-}
-
-.wcp-footer a:hover {
-  color: var(--wcp-primary-gold) !important;
-}
-
-.wcp-footer .text-light {
-  color: var(--wcp-text-secondary) !important;
-}
-
-.wcp-footer .border-secondary {
-  border-color: var(--wcp-border) !important;
-}
-
-.wcp-footer .rounded-2 {
-  background: var(--wcp-bg-secondary) !important;
-  border: 1px solid var(--wcp-border) !important;
-  border-left: 3px solid var(--wcp-primary-gold) !important;
-}
-
-.wcp-footer .rounded-2 p {
-  color: var(--wcp-text-primary) !important;
-}
-
-/* ==========================================================================
-   Motion System, Scroll Reveal & Interactive Micro-Animations
-   ========================================================================== */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Ambient Golden Glow Pulse for Badges */
-@keyframes goldBadgePulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(197, 162, 83, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(197, 162, 83, 0);
-  }
-}
-
-.hero-pill-badge {
-  animation: goldBadgePulse 3.5s infinite ease-in-out;
-  transition: transform 0.3s ease;
-}
-
-.hero-pill-badge:hover {
-  transform: translateY(-2px);
-}
-
-/* Scroll-Driven Reveal System */
+/* --------------------------------------------------------------------------
+   Scroll Reveal & Reduced Motion
+   -------------------------------------------------------------------------- */
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(22px);
@@ -1211,911 +965,6 @@ html {
   transform: translateY(0);
 }
 
-.stagger-1 { transition-delay: 0.08s; }
-.stagger-2 { transition-delay: 0.16s; }
-.stagger-3 { transition-delay: 0.24s; }
-.stagger-4 { transition-delay: 0.32s; }
-
-/* Enhanced Card & Element Motion */
-.wcp-card,
-.song-card,
-.timeline-card {
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-}
-
-.wcp-card:hover,
-.song-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(197, 162, 83, 0.2), 0 3px 8px rgba(0, 0, 0, 0.04);
-}
-
-.timeline-card:hover {
-  transform: translateX(4px);
-  box-shadow: 0 8px 22px rgba(197, 162, 83, 0.18);
-}
-
-/* Countdown Box Micro-Interactions */
-.countdown-box {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
-}
-
-.countdown-box:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 18px rgba(27, 67, 50, 0.14);
-}
-
-/* Button Elevation & Shimmer on Hover */
-.btn-wcp-primary,
-.btn-wcp-forest {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-wcp-primary:hover,
-.btn-wcp-forest:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(27, 67, 50, 0.24);
-}
-
-.btn-copy-lyrics {
-  transition: all 0.2s ease;
-}
-
-.btn-copy-lyrics:hover {
-  transform: scale(1.05);
-}
-
-/* ==========================================================================
-   Skeleton Loaders & Shimmer Animation
-   ========================================================================== */
-@keyframes skeletonShimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    #ede8df 0%,
-    #faf7f2 35%,
-    #f3eee6 50%,
-    #faf7f2 65%,
-    #ede8df 100%
-  );
-  background-size: 200% 100%;
-  animation: skeletonShimmer 1.8s infinite ease-in-out;
-  border-radius: 6px;
-  display: block;
-}
-
-.skeleton-timeline-container {
-  padding-left: 28px;
-  position: relative;
-}
-
-.skeleton-timeline-item {
-  position: relative;
-  margin-bottom: 24px;
-}
-
-.skeleton-timeline-dot {
-  position: absolute;
-  left: -28px;
-  top: 18px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--wcp-muted-gold);
-  opacity: 0.65;
-}
-
-.skeleton-card {
-  background: #ffffff;
-  border: 1px solid rgba(197, 162, 83, 0.22);
-  border-radius: 12px;
-  padding: 22px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-}
-
-.skeleton-song-card {
-  min-height: 230px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.skeleton-line {
-  height: 13px;
-  margin-bottom: 12px;
-}
-
-.skeleton-line.title {
-  height: 22px;
-  width: 60%;
-  margin-bottom: 16px;
-}
-
-.skeleton-line.badge {
-  height: 20px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-}
-
-.skeleton-line.text-long {
-  width: 88%;
-}
-
-.skeleton-line.text-medium {
-  width: 65%;
-}
-
-.skeleton-line.text-short {
-  width: 40%;
-}
-
-/* ==========================================================================
-   YOUTH CHRISTMAS CELEBRATION 2026 — FESTIVE STYLING & DECORATIONS
-   ========================================================================== */
-
-/* Festive Color Variables */
-:root {
-  --xmas-crimson: #B31B1B;
-  --xmas-dark-crimson: #8B0000;
-  --xmas-emerald: #0F5132;
-  --xmas-pine: #14532D;
-  --xmas-gold: #D4AF37;
-  --xmas-gold-glow: rgba(212, 175, 55, 0.45);
-  --xmas-snow: #FFFFFF;
-}
-
-/* Christmas Badges & Accents */
-.xmas-badge {
-  background: linear-gradient(135deg, rgba(179, 27, 27, 0.12) 0%, rgba(212, 175, 55, 0.15) 100%);
-  color: var(--xmas-dark-crimson) !important;
-  border: 1px solid rgba(179, 27, 27, 0.25) !important;
-  padding: 6px 16px;
-  border-radius: 50px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  display: inline-flex;
-  align-items: center;
-}
-
-.xmas-badge i {
-  color: var(--xmas-crimson);
-}
-
-.text-xmas-red {
-  color: var(--xmas-crimson) !important;
-}
-
-.text-xmas-green {
-  color: var(--xmas-emerald) !important;
-}
-
-.bg-xmas-red {
-  background-color: var(--xmas-crimson) !important;
-  color: #FFFFFF !important;
-}
-
-.border-xmas-gold {
-  border-color: var(--wcp-primary-gold) !important;
-}
-
-.xmas-card-accent {
-  border-top: 4px solid var(--xmas-crimson) !important;
-  background-image: linear-gradient(90deg, rgba(179, 27, 27, 0.03) 0%, rgba(255, 255, 255, 0) 50%, rgba(20, 83, 45, 0.03) 100%);
-}
-
-.xmas-tree-icon {
-  color: var(--xmas-emerald);
-}
-
-.xmas-star-icon {
-  color: var(--xmas-gold);
-}
-
-/* --------------------------------------------------------------------------
-   1. Enhanced Christmas Greeting Welcome Screen (3.8 Seconds Auto-Transition)
-   -------------------------------------------------------------------------- */
-#opening-screen.xmas-greeting-screen {
-  background-color: #4A060B;
-  background-image:
-    radial-gradient(circle at 50% 42%, rgba(168, 22, 32, 0.85) 0%, rgba(74, 6, 11, 0.94) 55%, #2B0306 100%);
-  cursor: pointer;
-  overflow: hidden;
-  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
-}
-
-.xmas-greeting-ornaments {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.xmas-star-twinkle {
-  position: absolute;
-  color: #FFE48F;
-  opacity: 0.65;
-  animation: xmasTwinkle 2.8s ease-in-out infinite;
-}
-
-.xmas-star-twinkle.star-1 { top: 8%; left: 10%; font-size: 1.5rem; color: #FFE48F; animation-delay: 0s; }
-.xmas-star-twinkle.star-2 { top: 14%; right: 12%; font-size: 2rem; color: #FFFFFF; opacity: 0.45; animation-delay: 0.5s; }
-.xmas-star-twinkle.star-3 { bottom: 16%; left: 12%; font-size: 1.4rem; color: #DFCA97; opacity: 0.55; animation-delay: 1.0s; }
-.xmas-star-twinkle.star-4 { bottom: 12%; right: 10%; font-size: 1.9rem; color: #FFE48F; animation-delay: 1.4s; }
-.xmas-star-twinkle.star-5 { top: 44%; left: 6%; font-size: 1.3rem; color: #FFD1D4; opacity: 0.45; animation-delay: 0.8s; }
-.xmas-star-twinkle.star-6 { top: 48%; right: 7%; font-size: 1.6rem; color: #FFE48F; opacity: 0.5; animation-delay: 1.8s; }
-
-@keyframes xmasTwinkle {
-  0%, 100% { transform: scale(0.92); opacity: 0.35; }
-  50% { transform: scale(1.14); opacity: 0.85; }
-}
-
-.xmas-greeting-card {
-  position: relative;
-  z-index: 2;
-  max-width: 680px;
-  width: 100%;
-  background: linear-gradient(180deg, rgba(255, 252, 245, 0.97) 0%, rgba(255, 248, 232, 0.96) 100%);
-  border: 2px solid #DFCA97;
-  border-top: 5px solid #C5A253;
-  border-bottom: 5px solid #14532D;
-  border-radius: 22px;
-  padding: 36px 28px 28px 28px;
-  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.45), 0 0 35px rgba(212, 175, 55, 0.25);
-  animation: xmasGreetingEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes xmasGreetingEnter {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.xmas-greeting-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: linear-gradient(135deg, rgba(179, 27, 27, 0.10) 0%, rgba(212, 175, 55, 0.18) 100%);
-  color: var(--xmas-dark-crimson);
-  border: 1px solid rgba(197, 162, 83, 0.6);
-  border-radius: 50px;
-  padding: 5px 16px;
-  font-family: var(--wcp-font-trajan);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
-
-.xmas-greeting-center-star {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(20, 83, 45, 0.08);
-  border: 1px solid rgba(20, 83, 45, 0.25);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#opening-screen.xmas-greeting-screen .opening-logo-img {
-  width: 78px;
-  height: 78px;
-  margin-bottom: 0;
-  border: 2px solid var(--wcp-primary-gold);
-  box-shadow: 0 0 0 4px rgba(179, 27, 27, 0.08), 0 6px 20px rgba(197, 162, 83, 0.35);
-}
-
-#opening-screen.xmas-greeting-screen .opening-praise-text {
-  font-size: clamp(1.5rem, 4.4vw, 2.55rem);
-  letter-spacing: 2.5px;
-  margin: 4px 0 10px 0;
-  background: linear-gradient(135deg, #8B0000 0%, #B31B1B 35%, #C5A253 72%, #8B6508 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-#opening-screen.xmas-greeting-screen .opening-church-text {
-  font-size: clamp(0.86rem, 2.1vw, 1.12rem);
-  letter-spacing: 2px;
-  padding-top: 10px;
-  color: var(--wcp-dark-gold);
-}
-
-.xmas-greeting-progress-wrap {
-  width: 220px;
-  max-width: 80%;
-  height: 5px;
-  background: rgba(197, 162, 83, 0.20);
-  border-radius: 50px;
-  overflow: hidden;
-}
-
-.xmas-greeting-progress-bar {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #B31B1B 0%, #C5A253 55%, #14532D 100%);
-  border-radius: 50px;
-  animation: xmasGreetingProgress 3.8s linear forwards;
-}
-
-@keyframes xmasGreetingProgress {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-
-.xmas-greeting-hint {
-  font-family: var(--wcp-font-body);
-  font-size: 0.78rem;
-  color: var(--wcp-text-secondary);
-}
-
-/* --------------------------------------------------------------------------
-   2. Seamless Christmas Header & Hero Composition (Matches Reference Design)
-   -------------------------------------------------------------------------- */
-.wcp-navbar.xmas-seamless-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1040;
-  background: transparent !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
-  padding: 12px 0 8px 0;
-  transition: background-color 0.32s ease, padding 0.28s ease, box-shadow 0.32s ease, border-color 0.32s ease;
-}
-
-.wcp-navbar.xmas-seamless-nav.is-scrolled {
-  background: linear-gradient(90deg, rgba(64, 5, 10, 0.96) 0%, rgba(108, 10, 17, 0.96) 50%, rgba(64, 5, 10, 0.96) 100%) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid rgba(223, 202, 151, 0.55) !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32) !important;
-  padding: 8px 0;
-}
-
-.wcp-navbar.xmas-seamless-nav > .container {
-  flex-wrap: wrap !important;
-}
-
-.wcp-navbar.xmas-seamless-nav .wcp-brand {
-  gap: 14px;
-}
-
-.wcp-navbar.xmas-seamless-nav .wcp-brand-logo {
-  width: 50px;
-  height: 50px;
-  background-color: #FFFFFF;
-  padding: 2px;
-  border: 2px solid #E6C875;
-  box-shadow: 0 0 14px rgba(255, 224, 130, 0.45);
-}
-
-.wcp-navbar.xmas-seamless-nav .wcp-brand-title {
-  color: #FFFFFF !important;
-  font-size: clamp(0.95rem, 2.2vw, 1.48rem);
-  letter-spacing: 1.4px;
-  text-shadow: 0 2px 10px rgba(45, 0, 5, 0.85);
-}
-
-.wcp-navbar.xmas-seamless-nav .wcp-brand-sub {
-  color: #FFE7A8 !important;
-  font-size: clamp(0.62rem, 1.15vw, 0.84rem);
-  letter-spacing: 1.8px;
-  text-shadow: 0 1px 6px rgba(45, 0, 5, 0.85);
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.xmas-sub-line {
-  display: inline-block;
-  width: 28px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #FFE48F, transparent);
-}
-
-.xmas-brand-ornament {
-  display: block;
-  color: #FFE48F;
-  font-size: 0.65rem;
-  letter-spacing: 4px;
-  margin-top: 2px;
-  text-shadow: 0 0 8px rgba(255, 224, 130, 0.6);
-}
-
-.wcp-navbar.xmas-seamless-nav.is-scrolled .wcp-brand-ornament {
-  display: none;
-}
-
-.wcp-navbar.xmas-seamless-nav.is-scrolled .wcp-brand-logo {
-  width: 40px;
-  height: 40px;
-}
-
-.xmas-header-spacer {
-  width: 44px;
-}
-
-.xmas-header-actions {
-  min-width: 44px;
-}
-
-/* Circular Metallic Gold Hamburger Menu Toggle */
-.xmas-circle-toggler {
-  width: 42px;
-  height: 42px;
-  border-radius: 50% !important;
-  border: 1.8px solid #E6C875 !important;
-  background: rgba(66, 5, 10, 0.55) !important;
-  color: #FFE48F !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 !important;
-  font-size: 1.45rem;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35), inset 0 0 8px rgba(255, 224, 130, 0.2);
-  transition: all 0.25s ease;
-}
-
-.xmas-circle-toggler:hover,
-.xmas-circle-toggler:focus {
-  background: rgba(145, 14, 24, 0.85) !important;
-  border-color: #FFF2B2 !important;
-  box-shadow: 0 0 16px rgba(255, 224, 130, 0.5);
-}
-
-/* Sleek Transparent Festive Navigation Pills */
-.xmas-nav-pills {
-  background: rgba(58, 4, 8, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(230, 200, 117, 0.34);
-  border-radius: 50px;
-  padding: 4px 12px;
-}
-
-.wcp-navbar.xmas-seamless-nav.is-scrolled .xmas-nav-pills {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(230, 200, 117, 0.22);
-}
-
-.wcp-navbar.xmas-seamless-nav .nav-link.wcp-nav-link {
-  color: #FFF8EC !important;
-  font-size: 0.84rem;
-  letter-spacing: 0.6px;
-  padding: 5px 12px !important;
-  border-radius: 50px;
-}
-
-.wcp-navbar.xmas-seamless-nav .nav-link.wcp-nav-link:hover,
-.wcp-navbar.xmas-seamless-nav .nav-link.wcp-nav-link.active {
-  color: #3D0408 !important;
-  background: linear-gradient(135deg, #FFF0B8 0%, #D4AF37 100%);
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
-}
-
-.xmas-nav-reg-pill {
-  background: linear-gradient(180deg, #B51722 0%, #7C0810 100%) !important;
-  color: #FFFFFF !important;
-  border: 1.5px solid #E6C875 !important;
-  border-radius: 50px;
-  font-family: var(--wcp-font-cinzel);
-  font-weight: 700;
-  font-size: 0.80rem;
-  letter-spacing: 0.7px;
-  padding: 5px 14px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-  transition: all 0.25s ease;
-}
-
-.xmas-nav-reg-pill:hover {
-  background: linear-gradient(180deg, #CC1C28 0%, #910B14 100%) !important;
-  border-color: #FFF5C8 !important;
-  color: #FFFFFF !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.45);
-}
-
-/* Seamless Unified Hero Canvas (Mobile-First 9:16 + Desktop 16:9 Stage) */
-.hero-section.xmas-seamless-hero,
-.wcp-page-header.xmas-seamless-hero {
-  background: #FCF9F2 !important;
-  border-bottom: none !important;
-  padding: 0 !important;
-  margin-top: 0 !important;
-  overflow: visible;
-}
-
-.xmas-hero-canvas-stage {
-  position: relative;
-  overflow: hidden;
-  background-color: #5C060C;
-  background-image:
-    radial-gradient(ellipse at 50% 56%, rgba(74, 6, 11, 0.66) 0%, rgba(74, 6, 11, 0.22) 55%, transparent 100%),
-    linear-gradient(180deg, rgba(45, 3, 7, 0.25) 0%, rgba(74, 6, 11, 0.05) 38%, rgba(252, 249, 242, 0.0) 80%, rgba(252, 249, 242, 0.90) 94%, #FCF9F2 100%),
-    url('../images/xmas-hero-backdrop-mobile.jpg?v=2.3.1');
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
-  min-height: 118vw;
-  padding: 132px 0 24px 0;
-}
-
-.xmas-hero-canvas-stage.xmas-subpage-stage {
-  min-height: 295px;
-  padding: 126px 0 26px 0;
-  background-position: center 48%;
-}
-
-/* Remove old pseudo corner overlays inside seamless hero since painted artwork already frames it cleanly */
-.hero-section.xmas-seamless-hero::before,
-.hero-section.xmas-seamless-hero::after,
-.wcp-page-header.xmas-seamless-hero::before,
-.wcp-page-header.xmas-seamless-hero::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* Gentle Atmospheric Snowfall Strictly Inside Seamless Hero Sky */
-.xmas-hero-snow {
-  position: absolute;
-  inset: 0 0 28% 0;
-  pointer-events: none;
-  z-index: 1;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Ccircle cx='30' cy='24' r='2' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='120' cy='50' r='1.4' fill='%23FFE48F' opacity='0.6'/%3E%3Ccircle cx='185' cy='18' r='2.2' fill='%23FFFFFF' opacity='0.45'/%3E%3Ccircle cx='72' cy='110' r='1.6' fill='%23FFFFFF' opacity='0.5'/%3E%3Ccircle cx='158' cy='135' r='2.4' fill='%23FFE48F' opacity='0.45'/%3E%3Ccircle cx='28' cy='175' r='1.5' fill='%23FFFFFF' opacity='0.4'/%3E%3Ccircle cx='205' cy='195' r='1.8' fill='%23FFFFFF' opacity='0.5'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
-  animation: xmasGentleSnow 26s linear infinite;
-}
-
-@keyframes xmasGentleSnow {
-  from { background-position: 0 0; }
-  to { background-position: 45px 220px; }
-}
-
-.xmas-hero-showcase {
-  position: relative;
-  z-index: 3;
-  padding: 12px 0 10px 0;
-  margin-bottom: 6px;
-}
-
-.xmas-hero-artwork-heading {
-  margin: 0 auto 12px auto;
-  text-align: center;
-}
-
-.xmas-hero-title-art {
-  width: 100%;
-  max-width: 680px;
-  height: auto;
-  filter: drop-shadow(0 6px 18px rgba(20, 0, 2, 0.72)) drop-shadow(0 0 22px rgba(255, 210, 100, 0.26));
-}
-
-/* Crisp 3D Metallic Gold Typography */
-.xmas-hero-3d-title {
-  margin: 0;
-  font-family: var(--wcp-font-cinzel) !important;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.xmas-gold-stack {
-  position: relative;
-  display: inline-block;
-}
-
-.xmas-gold-extrude {
-  position: absolute;
-  inset: 0;
-  color: #3A0307;
-  text-shadow:
-    0 2px 0 #5C080E,
-    0 4px 1px #2E0205,
-    0 6px 14px rgba(18, 0, 2, 0.72),
-    0 0 24px rgba(255, 215, 110, 0.35);
-  z-index: 1;
-  user-select: none;
-}
-
-.xmas-gold-face {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(180deg, #FFFDF2 0%, #FFE693 30%, #DF9F1F 56%, #FFF1AF 76%, #996507 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(45, 5, 5, 0.55));
-}
-
-.xmas-hero-3d-title .xmas-gold-extrude,
-.xmas-hero-3d-title .xmas-gold-face {
-  font-size: clamp(1.45rem, 3.8vw, 3.05rem);
-  letter-spacing: 1.6px;
-}
-
-.xmas-year-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-}
-
-.xmas-year-num .xmas-gold-extrude,
-.xmas-year-num .xmas-gold-face {
-  font-size: clamp(2.35rem, 5.6vw, 4.35rem);
-  letter-spacing: 4px;
-  line-height: 1;
-}
-
-.xmas-holly-accent {
-  width: clamp(58px, 9vw, 112px);
-  height: auto;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
-}
-
-/* Twin Golden Bells & Glowing Fairy-Light Centerpiece Divider */
-.xmas-bells-flourish {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  max-width: 680px;
-  margin: 8px auto 18px auto;
-}
-
-.xmas-light-strand-line {
-  flex: 1 1 auto;
-  height: 16px;
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: 110px 16px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='16' viewBox='0 0 110 16'%3E%3Cpath d='M0,8 Q27.5,12 55,8 T110,8' fill='none' stroke='%23FFE48F' stroke-width='1.1' opacity='0.75'/%3E%3Ccircle cx='18' cy='9' r='2.8' fill='%23FFF5C0'/%3E%3Ccircle cx='55' cy='8' r='3' fill='%23FFD55A'/%3E%3Ccircle cx='92' cy='9' r='2.8' fill='%23FFF5C0'/%3E%3C/svg%3E");
-}
-
-.xmas-bells-svg {
-  width: 56px;
-  height: auto;
-  flex-shrink: 0;
-  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
-}
-
-/* Signature Action Duo: Warm Cream "5 DEC 2026" Pill + Red & Gold "REGISTRATION" Pill */
-.xmas-hero-action-duo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.xmas-date-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: linear-gradient(180deg, #FFFDF7 0%, #FBF0DA 100%);
-  color: #6B080F;
-  border: 2.5px solid #D9B45A;
-  outline: 2px solid rgba(255, 245, 205, 0.72);
-  outline-offset: -6px;
-  border-radius: 50px;
-  padding: 11px 30px;
-  font-family: var(--wcp-font-cinzel);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  box-shadow: 0 8px 22px rgba(25, 0, 2, 0.35), 0 0 16px rgba(255, 224, 130, 0.35);
-}
-
-.xmas-reg-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: linear-gradient(180deg, #B5121B 0%, #86070F 55%, #5C0308 100%);
-  color: #FFFFFF !important;
-  border: 2.5px solid #E6C875;
-  outline: 1.5px solid rgba(255, 242, 178, 0.5);
-  outline-offset: -5px;
-  border-radius: 50px;
-  padding: 11px 36px;
-  font-family: var(--wcp-font-cinzel);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  box-shadow: 0 8px 24px rgba(25, 0, 2, 0.42), 0 0 20px rgba(212, 175, 55, 0.4);
-  transition: all 0.28s ease;
-}
-
-.xmas-reg-pill-btn:hover {
-  background: linear-gradient(180deg, #CE1823 0%, #9A0912 60%, #6D040A 100%);
-  color: #FFF9E6 !important;
-  border-color: #FFF2B2;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 12px 28px rgba(25, 0, 2, 0.5), 0 0 26px rgba(255, 224, 130, 0.65);
-}
-
-/* Mobile-First Quick Action Row Styling */
-.xmas-mobile-action-row {
-  gap: 8px;
-}
-
-.xmas-date-pill-sm {
-  padding: 7px 14px;
-  font-size: 0.78rem;
-  letter-spacing: 0.6px;
-  outline-offset: -4px;
-  box-shadow: 0 4px 12px rgba(20, 0, 2, 0.35);
-  white-space: nowrap;
-}
-
-.xmas-reg-pill-btn-sm {
-  padding: 7px 18px;
-  font-size: 0.78rem;
-  letter-spacing: 0.8px;
-  outline-offset: -4px;
-  box-shadow: 0 4px 14px rgba(20, 0, 2, 0.42), 0 0 12px rgba(212, 175, 55, 0.35);
-  white-space: nowrap;
-}
-
-.xmas-menu-bars {
-  border: none !important;
-  background: transparent !important;
-  color: #FFE693 !important;
-  padding: 4px 6px !important;
-  font-size: 1.95rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 2px 6px rgba(30, 0, 3, 0.75));
-}
-
-.xmas-menu-bars:focus {
-  box-shadow: 0 0 0 2px rgba(255, 228, 143, 0.5) !important;
-}
-
-/* Preserved Details Band Sitting Softly On Snowy Transition */
-.xmas-hero-details-band {
-  position: relative;
-  z-index: 3;
-  margin-top: -12px;
-}
-
-.xmas-glass-parchment {
-  background: rgba(255, 253, 248, 0.95) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(212, 175, 55, 0.65) !important;
-  box-shadow: 0 10px 30px rgba(58, 4, 8, 0.14) !important;
-}
-
-.xmas-hero-details-band .hero-theme-pill {
-  display: inline-block;
-  background: rgba(255, 252, 245, 0.94);
-  padding: 8px 18px;
-  border-radius: 50px;
-  border: 1px solid rgba(197, 162, 83, 0.55);
-  box-shadow: 0 4px 16px rgba(58, 4, 8, 0.14);
-}
-
-/* Subpage 3D Gold Header Styling */
-.xmas-subpage-3d-title .xmas-gold-extrude,
-.xmas-subpage-3d-title .xmas-gold-face {
-  font-size: clamp(1.75rem, 4.2vw, 2.95rem);
-  letter-spacing: 2px;
-}
-
-.wcp-page-header.xmas-seamless-hero .lead {
-  color: #FFE7A8 !important;
-  text-shadow: 0 2px 8px rgba(35, 2, 4, 0.85);
-}
-
-.wcp-page-header.xmas-seamless-hero .xmas-theme-sub {
-  color: #FFFFFF !important;
-  text-shadow: 0 2px 8px rgba(35, 2, 4, 0.9);
-}
-
-/* Festive Snowflake Watermark & Warm Cream Surfaces Across Schedule & Main Pages */
-#schedule,
-main {
-  background-color: #FCF9F2 !important;
-  background-image:
-    radial-gradient(circle at 92% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 35%),
-    radial-gradient(circle at 8% 85%, rgba(20, 83, 45, 0.05) 0%, transparent 35%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%23C5A253' stroke-width='1' opacity='0.10' fill='none'%3E%3Cline x1='60' y1='42' x2='60' y2='78'/%3E%3Cline x1='42' y1='60' x2='78' y2='60'/%3E%3Cline x1='47' y1='47' x2='73' y2='73'/%3E%3Cline x1='73' y1='47' x2='47' y2='73'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-
-#songs {
-  background-color: #FFFFFF !important;
-  background-image:
-    radial-gradient(circle at 8% 12%, rgba(20, 83, 45, 0.04) 0%, transparent 35%),
-    radial-gradient(circle at 92% 88%, rgba(179, 27, 27, 0.04) 0%, transparent 35%) !important;
-}
-
-#feedback {
-  background-color: #F7FAF8 !important;
-  background-image: linear-gradient(180deg, #F6FAF7 0%, #FFFFFF 100%) !important;
-}
-
-/* Christmas Timeline Alternating Crimson & Pine Dots */
-.timeline-item:nth-child(odd) .timeline-dot {
-  background-color: var(--xmas-crimson);
-  box-shadow: 0 0 0 2px var(--wcp-primary-gold);
-}
-
-.timeline-item:nth-child(even) .timeline-dot {
-  background-color: var(--xmas-pine);
-  box-shadow: 0 0 0 2px var(--wcp-primary-gold);
-}
-
-/* Festive Countdown Contrast */
-.wcp-countdown-box {
-  border-color: rgba(197, 162, 83, 0.75);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
-}
-
-.wcp-countdown-val {
-  color: var(--xmas-dark-crimson);
-}
-
-.wcp-countdown-lbl {
-  color: var(--xmas-pine);
-}
-
-/* Rich Crimson & Gold Christmas Footer Matching Header */
-.wcp-footer {
-  background: linear-gradient(180deg, #5A060C 0%, #3D0408 65%, #290205 100%) !important;
-  color: #FBF4E4 !important;
-  border-top: 3px solid #D4AF37 !important;
-}
-
-.wcp-footer .footer-praise {
-  color: #FFE48F !important;
-}
-
-.wcp-footer .footer-heading {
-  color: #FFFFFF !important;
-}
-
-.wcp-footer .text-light,
-.wcp-footer .text-secondary {
-  color: rgba(255, 248, 236, 0.85) !important;
-}
-
-.wcp-footer a {
-  color: rgba(255, 248, 236, 0.85) !important;
-}
-
-.wcp-footer a:hover {
-  color: #FFE48F !important;
-}
-
-.wcp-footer .rounded-2 {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(230, 200, 117, 0.35) !important;
-  border-left: 3px solid #E6C875 !important;
-}
-
-.wcp-footer .rounded-2 p {
-  color: #FFFDF8 !important;
-}
-
-/* Accessible Reduced Motion Rules */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -2125,28 +974,18 @@ main {
     transform: none !important;
     transition: none !important;
   }
-  .skeleton-shimmer {
-    animation: none !important;
-    background: #ede8df !important;
-  }
-  .hero-pill-badge,
-  .xmas-star-twinkle,
   .xmas-hero-snow,
-  .xmas-greeting-card,
-  .xmas-greeting-progress-bar {
+  .xmas-scriptina-wrap.is-complete .xmas-scriptina-svg {
     animation: none !important;
   }
-  .xmas-greeting-progress-bar {
-    width: 100% !important;
+  .xmas-scriptina-svg {
+    opacity: 1 !important;
   }
   .wcp-card:hover,
   .song-card:hover,
-  .timeline-card:hover,
-  .countdown-box:hover,
+  .wcp-countdown-box:hover,
   .btn-wcp-primary:hover,
-  .btn-wcp-forest:hover,
-  .btn-copy-lyrics:hover,
-  .xmas-reg-pill-btn:hover {
+  .btn-copy-lyrics:hover {
     transform: none !important;
   }
 }

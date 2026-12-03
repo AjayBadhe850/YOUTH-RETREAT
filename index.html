@@ -11,21 +11,20 @@
     content="Youth Christmas Celebration 2026, Aler Group Youth Christmas 2026, CSI, Diocese of Karimnagar, Aler Group Church Council, Christmas Songs, Nativity, Praise The Lord">
   <meta name="theme-color" content="#FFFFFF">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <!-- Typography: Times New Roman Only -->
 
   <!-- Bootstrap 5 & Bootstrap Icons CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+  <!-- Preload Local Scriptina (3s Intro) & Cinzel Decorative (Hero Typography) Fonts -->
+  <link rel="preload" href="assets/fonts/scriptina.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-decorative-900.woff2" as="font" type="font/woff2" crossorigin>
+
   <!-- Custom Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.3.2">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=2.3.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.2.0">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.2.0">
 
   <!-- Favicon (Using Official CSI Logo) -->
   <link rel="icon" type="image/png" href="assets/images/csi-logo.png">
@@ -35,154 +34,157 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="bcd11a4f-b857-4849-9e9f-181934b8754f"></script>
 </head>
 
-<body id="top">
+<body id="top" class="xmas-intro-active">
 
   <!-- ======================================================================
-       CHRISTMAS GREETING WELCOME SCREEN (3.8 Seconds Auto-Transition)
-       Displays on initial visit, auto-fades smoothly and respects session storage
+       3-SECOND HANDWRITTEN SCRIPTINA INTRO (MOBILE-FIRST WELCOME SPLASH)
        ====================================================================== -->
-  <div id="opening-screen" class="xmas-greeting-screen" role="dialog" aria-label="Christmas Welcome Screen">
-    <div class="xmas-greeting-ornaments" aria-hidden="true">
-      <span class="xmas-star-twinkle star-1"><i class="bi bi-star-fill"></i></span>
-      <span class="xmas-star-twinkle star-2"><i class="bi bi-snow2"></i></span>
-      <span class="xmas-star-twinkle star-3"><i class="bi bi-star-fill"></i></span>
-      <span class="xmas-star-twinkle star-4"><i class="bi bi-snow2"></i></span>
-      <span class="xmas-star-twinkle star-5"><i class="bi bi-stars"></i></span>
-      <span class="xmas-star-twinkle star-6"><i class="bi bi-tree-fill"></i></span>
-    </div>
-
-    <div class="xmas-greeting-card">
-      <div class="xmas-greeting-pill mb-3">
-        <i class="bi bi-star-fill text-gold me-1"></i>
-        <span>Season of Joy, Peace &amp; Hope &bull; 5 Dec 2026</span>
-        <i class="bi bi-star-fill text-gold ms-1"></i>
+  <div id="xmas-scriptina-intro" class="xmas-scriptina-intro" role="dialog" aria-modal="true"
+    aria-label="Merry Christmas Opening Animation — tap anywhere to continue">
+    <div class="xmas-hero-snow" aria-hidden="true"></div>
+    <div class="xmas-intro-inner text-center">
+      <div class="xmas-intro-crest" aria-hidden="true">
+        <span class="xmas-light-strand-line"></span>
+        <i class="bi bi-star-fill text-warning"></i>
+        <span class="xmas-light-strand-line"></span>
       </div>
 
-      <div class="d-flex align-items-center justify-content-center gap-3 mb-3">
-        <img src="assets/images/csi-logo.png" alt="CSI Emblem" class="opening-logo-img" width="76" height="76">
-        <div class="xmas-greeting-center-star text-xmas-red" aria-hidden="true">
-          <i class="bi bi-tree-fill fs-3 text-xmas-green"></i>
-        </div>
-        <img src="assets/images/csi-karimnagar-logo.png" alt="Diocese of Karimnagar Emblem" class="opening-logo-img"
-          width="76" height="76">
-      </div>
-
-      <h1 class="opening-praise-text">MERRY CHRISTMAS &bull; PRAISE THE LORD</h1>
-      <p class="opening-church-text mb-1">CSI &bull; DIOCESE OF KARIMNAGAR &bull; ALER GROUP</p>
-      <div class="small fw-bold text-uppercase mb-2" style="color: var(--xmas-emerald); letter-spacing: 2px;">
-        Youth Christmas Celebration 2026
-      </div>
-      <div class="small fst-italic text-secondary mb-3" style="font-size: 0.85rem;">
-        &ldquo;For unto us a child is born, unto us a son is given&rdquo; &mdash; Isaiah 9:6
-      </div>
-
-      <div class="xmas-greeting-progress-wrap mx-auto" aria-hidden="true">
-        <div class="xmas-greeting-progress-bar"></div>
-      </div>
-      <div class="xmas-greeting-hint mt-2">
-        <i class="bi bi-stars text-gold me-1"></i> Entering Celebration&hellip; <span class="opacity-75">(Tap anywhere
-          to continue)</span>
+      <div class="xmas-scriptina-wrap" id="xmas-scriptina-greeting">
+        <svg class="xmas-scriptina-svg" viewBox="0 0 820 284" width="820" height="284"
+          xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="merry-xmas-svg-title">
+          <title id="merry-xmas-svg-title">Merry Christmas</title>
+          <defs>
+            <linearGradient id="xmas-scriptina-ink" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF5" />
+              <stop offset="35%" stop-color="#FFEBA0" />
+              <stop offset="70%" stop-color="#F6CE62" />
+              <stop offset="100%" stop-color="#FFF4C4" />
+            </linearGradient>
+            <radialGradient id="xmas-pen-nib-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="40%" stop-color="#FFE680" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#FFD040" stop-opacity="0" />
+            </radialGradient>
+            <mask id="xmas-scriptina-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="284">
+              <rect width="820" height="284" fill="#000000" />
+              <path class="xmas-hw-stroke" data-duration="760" data-pause="50" fill="none" stroke="#FFFFFF"
+                stroke-width="28" stroke-linecap="round" stroke-linejoin="round"
+                d="M 42,118 C 34,98 62,62 96,64 C 106,72 60,152 60,156 C 78,134 108,90 124,90 C 122,114 104,152 106,156 C 128,128 158,82 170,86 C 168,108 144,152 148,158 C 162,162 178,140 192,120 C 212,110 184,116 182,144 C 184,160 206,154 216,118 C 224,112 234,118 228,128 C 220,140 212,156 224,154 C 236,150 246,124 252,118 C 262,114 266,124 258,134 C 250,144 246,156 258,154 C 272,150 282,124 288,118 C 282,138 278,156 292,154 C 304,150 318,120 322,116 C 304,164 282,216 248,248 C 216,274 176,262 178,224 C 182,188 238,164 316,156 C 330,155 344,157 346,164" />
+              <path class="xmas-hw-stroke" data-duration="280" data-pause="15" fill="none" stroke="#FFFFFF"
+                stroke-width="26" stroke-linecap="round" stroke-linejoin="round"
+                d="M 446,112 C 460,94 466,68 438,72 C 398,78 366,118 368,148 C 374,172 432,164 476,128" />
+              <path class="xmas-hw-stroke" data-duration="580" data-pause="15" fill="none" stroke="#FFFFFF"
+                stroke-width="24" stroke-linecap="round" stroke-linejoin="round"
+                d="M 476,128 C 504,92 514,48 552,32 C 588,18 622,34 610,60 C 594,88 514,106 472,100 C 492,76 526,64 522,72 C 504,102 478,148 480,156 C 488,160 504,124 516,122 C 522,124 500,154 510,156 C 520,156 530,130 536,122 C 546,120 550,128 542,138 C 534,148 532,156 544,156 C 554,154 562,132 564,122 C 558,140 554,156 566,156 C 576,154 584,132 590,122 C 600,120 602,130 590,144 C 578,156 592,158 612,138" />
+              <path class="xmas-hw-stroke" data-duration="650" data-pause="45" fill="none" stroke="#FFFFFF"
+                stroke-width="28" stroke-linecap="round" stroke-linejoin="round"
+                d="M 612,138 C 636,112 652,72 670,52 C 652,78 628,122 606,166 C 588,202 600,232 624,224 C 654,214 678,176 676,158 C 668,148 640,144 646,122 C 650,118 634,146 634,154 C 646,140 660,120 668,122 C 670,128 654,148 656,154 C 666,144 682,120 690,122 C 694,128 676,148 686,154 C 698,154 714,126 722,122 C 728,118 742,110 734,116 C 722,124 696,136 696,150 C 700,158 720,140 726,126 C 722,148 730,150 746,132 C 760,116 786,104 776,116 C 756,136 720,162 712,178 C 704,196 742,190 766,164 C 780,148 740,146 726,152 C 748,144 776,134 802,126" />
+              <path class="xmas-hw-stroke" data-duration="95" data-pause="35" fill="none" stroke="#FFFFFF"
+                stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M 552,106 L 584,104" />
+              <path class="xmas-hw-stroke" data-duration="175" data-pause="0" fill="none" stroke="#FFFFFF"
+                stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="M 596,100 Q 644,96 692,94" />
+            </mask>
+          </defs>
+          <text x="38" y="160" class="xmas-scriptina-shadow" font-size="120" mask="url(#xmas-scriptina-mask)"
+            aria-hidden="true">Merry Christmas</text>
+          <text x="36" y="156" class="xmas-scriptina-text" font-size="120" fill="url(#xmas-scriptina-ink)"
+            mask="url(#xmas-scriptina-mask)">Merry Christmas</text>
+          <circle class="xmas-pen-spark" id="xmas-pen-spark" cx="-50" cy="-50" r="16" fill="url(#xmas-pen-nib-glow)"
+            opacity="0" aria-hidden="true" />
+        </svg>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================
-       SEAMLESS UNIFIED TOP NAVIGATION (MERGES INTO CHRISTMAS HERO CANVAS)
-       ====================================================================== -->
-  <nav class="navbar navbar-expand-lg wcp-navbar xmas-seamless-nav fixed-top" aria-label="Main Navigation">
-    <div class="container flex-lg-column">
-      <!-- Row 1: Dual Logos & Centered Church Crest -->
-      <div class="xmas-header-row d-flex align-items-center justify-content-center w-100">
-        <a class="navbar-brand wcp-brand mx-auto" href="index.html">
-          <img src="assets/images/csi-logo.png" alt="Church of South India Official Emblem" class="wcp-brand-logo"
-            width="50" height="50">
-          <div class="wcp-brand-text text-center">
-            <span class="wcp-brand-title d-block">CSI &bull; DIOCESE OF KARIMNAGAR</span>
-            <span class="wcp-brand-sub d-block">
-              <span class="xmas-sub-line" aria-hidden="true"></span>ALER GROUP &bull; YOUTH CHRISTMAS 2026<span
-                class="xmas-sub-line" aria-hidden="true"></span>
-            </span>
-            <span class="xmas-brand-ornament" aria-hidden="true"><i class="bi bi-star-fill"></i></span>
-          </div>
-          <img src="assets/images/csi-karimnagar-logo.png" alt="Diocese of Karimnagar Official Emblem"
-            class="wcp-brand-logo" width="50" height="50">
-        </a>
-      </div>
-
-      <!-- Row 2 (Mobile-First 9:16 Reference): Date Pill | Registration | Hamburger Menu -->
-      <div class="xmas-mobile-action-row d-flex d-lg-none align-items-center justify-content-between w-100 mt-2">
-        <span class="xmas-date-pill xmas-date-pill-sm">
-          <i class="bi bi-calendar3 text-xmas-red"></i> 5 DEC 2026
-        </span>
-        <a href="https://forms.gle/79noMHha5RFQeh2i8" target="_blank" rel="noopener noreferrer" class="btn xmas-reg-pill-btn xmas-reg-pill-btn-sm">
-          <i class="bi bi-pencil-square"></i> REGISTRATION
-        </a>
-        <button class="navbar-toggler xmas-menu-bars" type="button" data-bs-toggle="collapse"
-          data-bs-target="#wcpNav" aria-controls="wcpNav" aria-expanded="false" aria-label="Toggle navigation">
-          <i class="bi bi-list"></i>
-        </button>
-      </div>
-
-      <div class="collapse navbar-collapse justify-content-center mt-lg-2 w-100" id="wcpNav">
-        <ul class="navbar-nav align-items-center gap-1 gap-lg-2 xmas-nav-pills">
-          <li class="nav-item">
-            <a class="nav-link wcp-nav-link active" href="#top"><i class="bi bi-house-door me-1"></i> Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link wcp-nav-link" href="#schedule"><i class="bi bi-calendar-check me-1"></i> Schedule</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link wcp-nav-link" href="pages/songs.html"><i class="bi bi-music-note-beamed me-1"></i>
-              Songs</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link wcp-nav-link" href="#feedback"><i class="bi bi-chat-heart me-1"></i> Feedback</a>
-          </li>
-          <li class="nav-item ms-lg-1">
-            <a href="https://forms.gle/79noMHha5RFQeh2i8" target="_blank" rel="noopener noreferrer"
-              class="btn btn-sm xmas-nav-reg-pill">
-              <i class="bi bi-pencil-square me-1"></i> Registration
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ======================================================================
-       1. SEAMLESS CHRISTMAS HERO SECTION (9:16 MOBILE-FIRST + WIDESCREEN DESKTOP)
+       1. SEAMLESS CHRISTMAS HERO SECTION (MOBILE-FIRST + WIDESCREEN DESKTOP)
        ====================================================================== -->
   <header class="hero-section xmas-seamless-hero text-center position-relative p-0">
     <div class="xmas-hero-canvas-stage position-relative d-flex flex-column justify-content-center">
       <div class="xmas-hero-snow" aria-hidden="true"></div>
       <div class="container position-relative" style="z-index: 2;">
 
-        <!-- Hero Centerpiece Artwork (Transparent Cutout: Nativity, Title 2026, Holly & Bells) -->
-        <div class="xmas-hero-showcase">
-          <h1 class="xmas-hero-artwork-heading mb-2" aria-label="ALER GROUP - YOUTH CHRISTMAS 2026">
-            <img src="assets/images/aler-group-youth-christmas-2026.png"
-              alt="ALER GROUP - YOUTH CHRISTMAS 2026"
-              class="xmas-hero-title-art img-fluid mx-auto d-block"
-              width="942" height="341">
-            <span class="visually-hidden" data-retreat="title">ALER GROUP - YOUTH CHRISTMAS 2026</span>
-          </h1>
-
-        <!-- Desktop Primary Date Pill & Red-and-Gold Registration Pill (Mobile shows in Row 2 above) -->
-        <div class="xmas-hero-action-duo d-none d-lg-flex">
-          <span class="xmas-date-pill">
-            <i class="bi bi-calendar3 text-xmas-red"></i> 5 DEC 2026
-          </span>
-          <a href="https://forms.gle/79noMHha5RFQeh2i8" target="_blank" rel="noopener noreferrer"
-            class="btn xmas-reg-pill-btn">
-            <i class="bi bi-pencil-square"></i> REGISTRATION
+        <!-- Top Centered Church Crest & Logos -->
+        <div class="xmas-top-crest d-flex align-items-center justify-content-center w-100 mb-3">
+          <a class="navbar-brand wcp-brand mx-auto" href="#top">
+            <img src="assets/images/csi-logo.png" alt="Church of South India Official Emblem" class="wcp-brand-logo"
+              width="50" height="50">
+            <div class="wcp-brand-text text-center">
+              <span class="wcp-brand-title d-block">CSI &bull; DIOCESE OF KARIMNAGAR</span>
+              <span class="wcp-brand-sub d-block">
+                <span class="xmas-sub-line" aria-hidden="true"></span>ALER GROUP &bull; YOUTH CHRISTMAS 2026<span
+                  class="xmas-sub-line" aria-hidden="true"></span>
+              </span>
+              <span class="xmas-brand-ornament" aria-hidden="true"><i class="bi bi-star-fill"></i></span>
+            </div>
+            <img src="assets/images/csi-karimnagar-logo.png" alt="Diocese of Karimnagar Official Emblem"
+              class="wcp-brand-logo" width="50" height="50">
           </a>
         </div>
+
+        <!-- Hero Centerpiece Sculpted SVG Gold Typography ("ALER GROUP - YOUTH CHRISTMAS 2026") -->
+        <div class="xmas-hero-showcase">
+          <h1 class="xmas-hero-3d-title mb-2" aria-label="ALER GROUP - YOUTH CHRISTMAS 2026">
+            <span class="visually-hidden" data-retreat="title">ALER GROUP - YOUTH CHRISTMAS 2026</span>
+            <svg class="xmas-hero-title-svg" id="xmas-hero-title-svg" viewBox="0 0 820 228" width="820" height="228"
+              xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="xmas-hero-gold-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDF4" />
+                  <stop offset="28%" stop-color="#FFE796" />
+                  <stop offset="56%" stop-color="#DF9F1F" />
+                  <stop offset="78%" stop-color="#FFF1B2" />
+                  <stop offset="100%" stop-color="#9A6608" />
+                </linearGradient>
+                <linearGradient id="xmas-hero-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFE48F" />
+                  <stop offset="50%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#FFE48F" />
+                </linearGradient>
+              </defs>
+              <!-- 3D Extrude Depth Layer -->
+              <text x="410" y="54" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-sub"
+                font-size="38">ALER GROUP &ndash;</text>
+              <text x="410" y="116" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-main"
+                font-size="52">YOUTH CHRISTMAS</text>
+              <text x="410" y="196" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-year"
+                font-size="74">2026</text>
+
+              <!-- Metallic Champagne-Gold Primary Faces -->
+              <text x="410" y="50" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-sub"
+                font-size="38" fill="url(#xmas-hero-gold-grad)">ALER GROUP &ndash;</text>
+              <text x="410" y="112" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-main"
+                font-size="52" fill="url(#xmas-hero-gold-grad)">YOUTH CHRISTMAS</text>
+
+              <!-- Flanking Gold Wing Hairlines & Monumental 2026 -->
+              <line x1="150" y1="170" x2="278" y2="170" stroke="url(#xmas-hero-gold-grad)" stroke-width="2"
+                opacity="0.85" />
+              <text x="410" y="192" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-year"
+                font-size="74" fill="url(#xmas-hero-gold-grad)">2026</text>
+              <line x1="542" y1="170" x2="670" y2="170" stroke="url(#xmas-hero-gold-grad)" stroke-width="2"
+                opacity="0.85" />
+
+              <!-- Engraved Gold Outline Trim Sweep -->
+              <text x="410" y="50" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-sub"
+                font-size="38" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="0.9">ALER GROUP &ndash;</text>
+              <text x="410" y="112" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-main"
+                font-size="52" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.15">YOUTH CHRISTMAS</text>
+              <text x="410" y="192" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-year"
+                font-size="74" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.3">2026</text>
+            </svg>
+          </h1>
+
+          <div class="xmas-bells-flourish mb-0" aria-hidden="true">
+            <span class="xmas-light-strand-line"></span>
+            <i class="bi bi-star-fill text-warning fs-5"></i>
+            <span class="xmas-light-strand-line"></span>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Preserved Event Details, Scripture & Countdown Card Seamlessly Integrated Below -->
-    <div class="xmas-hero-details-band text-center text-lg-start pb-4">
+    <div id="about" class="xmas-hero-details-band text-center text-lg-start pb-4">
       <div class="container">
         <div class="row align-items-center g-3 g-lg-4">
           <div class="col-lg-8">
@@ -197,27 +199,17 @@
                 his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of
                 Peace." — Isaiah 9:6
               </p>
-              <div class="small fw-bold text-uppercase mt-1"
-                style="color: var(--wcp-gold-light); font-size: 0.78rem; letter-spacing: 1.2px;">
-                <i class="bi bi-bookmark-star-fill text-gold me-1"></i> Motto: <span data-retreat="motto">CELEBRATING
-                  CHRIST • SHARING JOY • WALKING IN LIGHT</span>
-              </div>
-            </div>
 
-            <div class="hero-meta-badges d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-2">
-              <span class="hero-meta-badge">
-                <i class="bi bi-geo-alt-fill text-gold"></i> <span data-retreat="venue">CSI Aler Group Church Council,
-                  Diocese of Karimnagar</span>
-              </span>
-              <span class="hero-meta-badge">
-                <i class="bi bi-calendar-event text-gold"></i> <span data-retreat="date">5 December 2026
-                  (Saturday)</span>
-              </span>
-              <span class="hero-meta-badge">
-                <i class="bi bi-clock-history text-gold"></i> <span data-retreat="timings">Starting 9:30 AM</span>
-                &bull;
-                <i class="bi bi-cup-hot text-gold ms-1"></i> <span data-retreat="lunch">Christmas Lunch Follows</span>
-              </span>
+              <div class="hero-meta-badges d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-2">
+                <span class="hero-meta-badge">
+                  <i class="bi bi-geo-alt-fill text-gold"></i> <span data-retreat="venue">CSI Aler Group Church Council,
+                    Diocese of Karimnagar</span>
+                </span>
+                <span class="hero-meta-badge">
+                  <i class="bi bi-calendar-event text-gold"></i> <span data-retreat="date">5 December 2026
+                    (Saturday)</span>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -257,16 +249,25 @@
                 <div class="fw-bold text-uppercase text-xmas-red mb-1"
                   style="font-size: 0.72rem; letter-spacing: 0.6px;">Invited By</div>
                 <div id="countdown-invited-by-list" class="d-flex flex-column gap-1">
-                  <div><strong>Rev. P. Amrutha Rao</strong> <span class="text-muted">&ndash; AGCC Group Chairman</span></div>
-                  <div><strong>Rev. A. Uday Kumar</strong> <span class="text-muted">&ndash; Diocese Youth Convenor</span></div>
-                  <div><strong>Dr. B. Kalakumar</strong> <span class="text-muted">&ndash; Guest Speaker &ndash; Hyderabad</span></div>
+                  <div><strong>Rev. P. Amrutha Rao</strong> <span class="text-muted">&ndash; AGCC Group
+                      Chairman</span>
+                  </div>
+                  <div><strong>Rev. A. Uday Kumar</strong> <span class="text-muted">&ndash; Diocese Youth
+                      Convenor</span></div>
+                  <div><strong>Dr. B. Kalakumar</strong> <span class="text-muted">&ndash; Guest Speaker &ndash;
+                      Hyderabad</span></div>
                   <div><strong>Ch. Dayakar</strong> <span class="text-muted">&ndash; AGCC Group Secretary</span></div>
-                  <div><strong>J. Gnanananda Keerthy</strong> <span class="text-muted">&ndash; AGCC Group Youth Secretary</span></div>
-                  <div><strong>Rev. Ch. Raja Rathnam</strong> <span class="text-muted">&ndash; Mothkur Pastorate Chairman</span></div>
+                  <div><strong>J. Gnanananda Keerthy</strong> <span class="text-muted">&ndash; AGCC Group Youth
+                      Secretary</span></div>
+                  <div><strong>Rev. Ch. Raja Rathnam</strong> <span class="text-muted">&ndash; Mothkur Pastorate
+                      Chairman</span></div>
                 </div>
                 <div class="border-top mt-2 pt-2">
-                  <div><strong>Organising Church:</strong> <span data-church="organising_church_name">CSI Wesley Church, PalliWada</span></div>
-                  <div><strong>Organised By:</strong> <span data-retreat="organisers_short">Committee Members, Youth, Congregation</span></div>
+                  <div><strong>Organising Church:</strong> <span data-church="organising_church_name">CSI Wesley
+                      Church,
+                      PalliWada</span></div>
+                  <div><strong>Organised By:</strong> <span data-retreat="organisers_short">Committee Members, Youth,
+                      Congregation</span></div>
                 </div>
               </div>
             </div>
@@ -278,59 +279,44 @@
 
 
   <!-- ======================================================================
-       2. SCHEDULE (PROGRAMME SCHEDULE PREVIEW)
+       2. SCHEDULE (COMPLETE 8-SESSION TABLE)
        ====================================================================== -->
-  <section id="schedule" class="py-5" style="background-color: var(--wcp-warm-ivory);">
+  <section id="schedule" class="py-5 xmas-section-surface">
     <div class="container py-lg-3">
       <div class="text-center mb-4">
-        <span class="section-tag xmas-badge mb-1"><i class="bi bi-clock-history me-1"></i> Celebration Itinerary</span>
-        <h2 class="mb-1">
-          <img src="assets/images/programme-schedule-transparent.png" alt="Programme Schedule"
-            class="programme-schedule-img mx-auto" width="1011" height="198">
-          <span class="visually-hidden">Programme Schedule</span>
-        </h2>
-        <p class="text-secondary small mb-0 mt-1">Order of service starting at 9:30 AM through the grand Christmas
-          fellowship lunch.</p>
+        <h2 class="h3 fw-bold xmas-gold-heading mb-1">Schedule</h2>
       </div>
 
-      <!-- Live Schedule Preview Container populated by schedule.js -->
-      <div id="preview-schedule-container" class="row g-3 mb-4">
-        <!-- Rendered by schedule.js -->
-      </div>
-
-      <div class="text-center mt-3">
-        <a href="pages/schedule.html" class="btn btn-wcp-primary btn-sm rounded-pill px-4">
-          <i class="bi bi-calendar3 me-1"></i> See Complete 8-Session Programme Schedule
-        </a>
+      <!-- Complete 8-Session Schedule Table populated by schedule.js -->
+      <div id="schedule-table-container"
+        class="wcp-card bg-white p-0 shadow-sm border-2 border-gold xmas-card-accent overflow-hidden mx-auto"
+        style="max-width: 920px;">
+        <div class="table-responsive schedule-table-wrap mb-0">
+          <table class="table table-hover align-middle mb-0 xmas-schedule-table"
+            aria-label="Youth Christmas Celebration 2026 Schedule">
+            <thead>
+              <tr>
+                <th scope="col" class="ps-3 ps-md-4 text-center" style="width: 68px;">No.</th>
+                <th scope="col">Session</th>
+                <th scope="col" class="pe-3 pe-md-4 text-end">Time</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body">
+              <!-- Rendered dynamically from data/schedule.json by schedule.js -->
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       3. CHRISTMAS SONGS & WORSHIP (SWIPEABLE DIRECTORY)
+       3. CHRISTMAS SONGS & WORSHIP (SWIPEABLE SINGLE-PAGE DIRECTORY)
        ====================================================================== -->
-  <section id="songs" class="py-5 bg-white border-top border-light">
+  <section id="songs" class="py-5 xmas-section-surface">
     <div class="container py-lg-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-3">
-        <div>
-          <span class="section-tag xmas-badge mb-1"><i class="bi bi-music-note-beamed me-1"></i> Festive Hymns &amp;
-            Praises</span>
-          <h2 class="h3 fw-bold text-forest mb-1">Christmas Songs &amp; Worship</h2>
-          <p class="text-secondary small mb-0">Tap any song number below to swipe directly to that song among all 17
-            Telugu &amp; Hindi songs.</p>
-        </div>
-        <div class="d-flex align-items-center gap-2 song-swipe-controls">
-          <button type="button" class="btn btn-sm btn-wcp-outline rounded-circle song-swipe-arrow" id="song-swipe-prev"
-            aria-label="Previous song" title="Previous song">
-            <i class="bi bi-chevron-left"></i>
-          </button>
-          <span class="badge bg-gold-subtle text-dark border border-warning px-3 py-2 font-monospace"
-            id="song-active-indicator" style="font-size: 0.78rem;">001 / 017</span>
-          <button type="button" class="btn btn-sm btn-wcp-outline rounded-circle song-swipe-arrow" id="song-swipe-next"
-            aria-label="Next song" title="Next song">
-            <i class="bi bi-chevron-right"></i>
-          </button>
-        </div>
+      <div class="text-center mb-3">
+        <h2 class="h3 fw-bold xmas-gold-heading mb-1">Songs</h2>
       </div>
 
       <!-- Clickable Song Numbers Quick-Swipe Bar (001 - 017) -->
@@ -339,14 +325,8 @@
       </div>
 
       <!-- Live Swipeable Songs Track populated by songs.js -->
-      <div id="preview-songs-container" class="song-swipe-wrapper mb-4">
+      <div id="preview-songs-container" class="song-swipe-wrapper mb-2">
         <!-- Rendered by songs.js -->
-      </div>
-
-      <div class="text-center mt-3">
-        <a href="pages/songs.html" class="btn btn-wcp-primary btn-sm rounded-pill px-4">
-          <i class="bi bi-music-note-beamed me-1"></i> Explore Complete 17 Christmas Songs &amp; Lyrics
-        </a>
       </div>
     </div>
   </section>
@@ -354,13 +334,10 @@
   <!-- ======================================================================
        4. FEEDBACK & CHRISTMAS GREETINGS (ANONYMOUS)
        ====================================================================== -->
-  <section id="feedback" class="py-5 bg-white">
+  <section id="feedback" class="py-5 xmas-section-surface">
     <div class="container py-lg-3">
       <div class="text-center mb-4">
-        <span class="section-tag xmas-badge mb-2"><i class="bi bi-chat-heart me-1"></i> Heartfelt Fellowship</span>
-        <h2 class="h3 fw-bold text-forest mb-2">Share Your Christmas Greetings &amp; Feedback</h2>
-        <p class="section-desc mb-0">Your prayers, greetings, and suggestions help our youth ministry grow in love,
-          service, and fellowship.</p>
+        <h2 class="h3 fw-bold xmas-gold-heading mb-1">Feedback</h2>
       </div>
 
       <div class="row justify-content-center">
@@ -456,61 +433,31 @@
     </div>
   </section>
 
-
   <!-- ======================================================================
-       FOOTER WITH DUAL CORNER LOGOS
+       BOTTOM DOCKED NAVIGATION BAR (MOBILE-FIRST + FLOATING DESKTOP DOCK)
        ====================================================================== -->
-  <footer class="wcp-footer">
-    <div class="container">
-      <div class="row g-4 mb-4 align-items-center">
-        <div class="col-lg-6">
-          <div class="footer-brand mb-3">
-            <div class="footer-praise mb-1">MERRY CHRISTMAS &bull; PRAISE THE LORD</div>
-            <h5 class="footer-heading mb-0">CSI &bull; DIOCESE OF KARIMNAGAR &bull; ALER GROUP</h5>
-            <div class="small text-gold fw-bold text-uppercase mt-1">Youth Christmas Celebration 2026</div>
-          </div>
-          <p class="small text-light opacity-75 mb-1" data-retreat="verse">
-            "For unto us a child is born, unto us a son is given..." — Isaiah 9:6
-          </p>
-        </div>
-
-        <div class="col-sm-6 col-lg-3">
-          <h6 class="fw-bold text-gold text-uppercase mb-3" style="letter-spacing: 1px;">Quick Links</h6>
-          <ul class="list-unstyled small mb-0 d-flex flex-column gap-2">
-            <li><a href="#top" class="text-light opacity-75 hover-gold"><i class="bi bi-chevron-right me-1"></i>
-                Home</a></li>
-            <li><a href="#schedule" class="text-light opacity-75 hover-gold"><i class="bi bi-chevron-right me-1"></i>
-                Programme Schedule</a></li>
-            <li><a href="pages/songs.html" class="text-light opacity-75 hover-gold"><i
-                  class="bi bi-chevron-right me-1"></i> Christmas Songs (17)</a></li>
-            <li><a href="#feedback" class="text-light opacity-75 hover-gold"><i class="bi bi-chevron-right me-1"></i>
-                Greetings &amp; Feedback</a></li>
-            <li><a href="https://forms.gle/79noMHha5RFQeh2i8" target="_blank" rel="noopener noreferrer"
-                class="text-light opacity-75 hover-gold"><i class="bi bi-chevron-right me-1"></i> Registration</a></li>
-          </ul>
-        </div>
-
-        <div class="col-sm-6 col-lg-3">
-          <h6 class="fw-bold text-gold text-uppercase mb-3" style="letter-spacing: 1px;">Christmas Scripture</h6>
-          <div class="p-3 rounded-2"
-            style="background: rgba(255, 255, 255, 0.05); border-left: 3px solid var(--wcp-primary-gold);">
-            <p class="small fst-italic text-light opacity-90 mb-1">
-              "Glory to God in the highest, and on earth peace, good will toward men."
-            </p>
-            <span class="small text-gold fw-bold">Luke 2:14</span>
-          </div>
-        </div>
-      </div>
-
-      <hr class="border-secondary opacity-25 my-4">
-
-      <div class="d-flex flex-wrap justify-content-between align-items-center small text-light opacity-75 gap-2">
-        <div>&copy; 2026 CSI &bull; Diocese of Karimnagar &bull; Aler Group. All rights reserved. Merry Christmas &amp;
-          Praise The Lord.</div>
-        <div>Date: 5 December 2026 &bull; Aler Group Church Council</div>
-      </div>
-    </div>
-  </footer>
+  <nav class="navbar wcp-navbar xmas-bottom-nav" aria-label="Main Navigation">
+    <ul class="navbar-nav xmas-bottom-nav-list">
+      <li class="nav-item">
+        <a class="nav-link wcp-nav-link active" href="#top"><i class="bi bi-house-door"></i><span>Home</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link wcp-nav-link" href="#schedule"><i class="bi bi-calendar-check"></i><span>Schedule</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link wcp-nav-link" href="#songs"><i class="bi bi-music-note-beamed"></i><span>Songs</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link wcp-nav-link" href="#feedback"><i class="bi bi-chat-heart"></i><span>Feedback</span></a>
+      </li>
+      <li class="nav-item">
+        <a href="https://forms.gle/dRWg68dCh5Z3pyYj7" target="_blank" rel="noopener noreferrer"
+          class="nav-link xmas-nav-reg-pill">
+          <i class="bi bi-pencil-square"></i><span>Registration</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -518,10 +465,10 @@
     crossorigin="anonymous"></script>
 
   <!-- Application Static JavaScript Modules -->
-  <script src="assets/js/main.js?v=2.3.0"></script>
-  <script src="assets/js/content.js"></script>
-  <script src="assets/js/schedule.js"></script>
-  <script src="assets/js/songs.js"></script>
+  <script src="assets/js/main.js?v=3.2.0"></script>
+  <script src="assets/js/content.js?v=3.2.0"></script>
+  <script src="assets/js/schedule.js?v=3.2.0"></script>
+  <script src="assets/js/songs.js?v=3.2.0"></script>
 </body>
 
 </html>

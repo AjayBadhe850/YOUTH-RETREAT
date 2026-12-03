@@ -1,20 +1,13 @@
 {
   "title": "ALER GROUP - YOUTH CHRISTMAS 2026",
   "theme": "\"FOR UNTO US A CHILD IS BORN, UNTO US A SON IS GIVEN\"",
-  "motto": "CELEBRATING CHRIST • SHARING JOY • WALKING IN LIGHT",
   "bible_verse": "Isaiah 9:6",
   "scripture_verse": "\"For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.\" — Isaiah 9:6",
   "date": "5 December 2026 (Saturday)",
-  "timings": "Starting 9:30 AM",
-  "lunch": "Christmas Lunch Follows",
   "venue": "CSI Aler Group Church Council, Diocese of Karimnagar",
   "organisation": "Church of South India (CSI)",
   "diocese": "Diocese of Karimnagar",
   "group": "Aler Group Church Council",
-  "chief_guest": {
-    "name": "Rev. P. Amrutha Rao",
-    "designation": "AGCC Group Chairman"
-  },
   "guest_speaker": {
     "name": "Dr. B. Kalakumar",
     "designation": "Guest Speaker – Hyderabad"
@@ -54,30 +47,5 @@
       "Congregation"
     ]
   },
-  "organisers": "Committee Members, Youth, Congregation — CSI Wesley Church, PalliWada",
-  "countdown_target": "2026-12-05T09:30:00+05:30",
-  "introduction": "The Aler Group Youth Christmas Celebration 2026 is a joyous spiritual festival organised under the Church of South India (CSI), Diocese of Karimnagar, Aler Group Church Council. Grounded in the glorious promise of Isaiah 9:6, this Christmas celebration brings young people together from across the diocese for inspiring Christmas songs, uplifting messages of hope, youth talent presentations, gift distributions, and festive fellowship.",
-  "programme_overview": "A heart-warming Christmas celebration starting with registration at 9:30 AM, joyful Christmas adoration & praise songs, pastoral Christmas greetings, inspiring Christmas message, youth musical choreography, vote of thanks & Christmas gift distributions, closing prayer & benediction, commemorative group photo, and a grand Christmas fellowship lunch.",
-  "highlights": [
-    {
-      "icon": "bi-music-note-beamed",
-      "title": "Joyful Songs & Worship",
-      "description": "Inspiring Christmas songs and praise exalting our newborn King and Saviour Jesus Christ."
-    },
-    {
-      "icon": "bi-book-half",
-      "title": "Christmas Gospel Message",
-      "description": "Powerful Bible teaching on God's greatest gift of love, peace, and hope (Isaiah 9:6)."
-    },
-    {
-      "icon": "bi-stars",
-      "title": "Youth Skits & Presentations",
-      "description": "Creative youth choreography, skits, and musical performances celebrating the nativity story."
-    },
-    {
-      "icon": "bi-gift-fill",
-      "title": "Christmas Gifts & Grand Feast",
-      "description": "Exciting Christmas gift distributions followed by a delicious fellowship lunch for all attendees."
-    }
-  ]
+  "countdown_target": "2026-12-05T09:30:00+05:30"
 }

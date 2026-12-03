@@ -1,11 +1,9 @@
 /* ==========================================================================
    CSI • DIOCESE OF KARIMNAGAR • ALER GROUP — RESPONSIVE STYLESHEET
-   Youth Christmas Celebration 2026
-   Mobile-First Layout Rules (Smartphones, Tablets, Laptops, Desktops)
    ========================================================================== */
 
-/* Universal Responsive Base Guard */
-img, svg, picture, video {
+img,
+svg {
   max-width: 100%;
   height: auto;
 }
@@ -14,22 +12,12 @@ img, svg, picture, video {
    Mobile Phones & Phablets (under 768px)
    -------------------------------------------------------------------------- */
 @media (max-width: 767.98px) {
-  /* Layout & Containers */
   .container {
     padding-left: 14px;
     padding-right: 14px;
   }
 
-  /* Symmetrical Dual Emblem Top Navigation Header (Compact Mobile-First 9:16 Reference) */
-  .wcp-navbar.xmas-seamless-nav {
-    padding: 12px 0 6px 0;
-  }
-
-  .wcp-navbar.xmas-seamless-nav.is-scrolled {
-    padding: 8px 0 8px 0;
-  }
-
-  .wcp-navbar.xmas-seamless-nav .wcp-brand {
+  .xmas-top-crest .wcp-brand {
     flex: 1 1 100%;
     gap: 10px;
     width: 100%;
@@ -39,13 +27,10 @@ img, svg, picture, video {
     text-align: center;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-logo {
+  .xmas-top-crest .wcp-brand-logo {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    object-fit: contain;
     flex-shrink: 0;
-    align-self: center;
   }
 
   .wcp-brand-text {
@@ -54,7 +39,7 @@ img, svg, picture, video {
     min-width: 0;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-title {
+  .xmas-top-crest .wcp-brand-title {
     font-size: 0.92rem;
     line-height: 1.18;
     white-space: normal;
@@ -62,7 +47,7 @@ img, svg, picture, video {
     letter-spacing: 0.5px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-sub {
+  .xmas-top-crest .wcp-brand-sub {
     font-size: 0.62rem;
     letter-spacing: 0.7px;
     line-height: 1.25;
@@ -75,137 +60,56 @@ img, svg, picture, video {
     width: 16px;
   }
 
-  /* Compact Mobile Hero Canvas Proportions */
   .xmas-hero-canvas-stage {
-    min-height: 116vw;
-    padding: 132px 0 22px 0;
+    padding: 14px 0 16px 0;
   }
 
-  .xmas-hero-canvas-stage.xmas-subpage-stage {
-    min-height: 265px;
-    padding: 128px 0 22px 0;
+  .xmas-hero-canvas-stage > .container {
+    max-width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   .xmas-hero-showcase {
-    padding: 10px 0 6px 0;
+    padding: 6px 0 4px 0;
     margin-bottom: 0;
   }
 
-  .xmas-hero-title-art {
+  .xmas-hero-title-svg {
+    width: 96vw;
     max-width: 96vw;
   }
 
-  .xmas-hero-3d-title .xmas-gold-extrude,
-  .xmas-hero-3d-title .xmas-gold-face {
-    font-size: clamp(1.30rem, 5.2vw, 1.85rem);
-    letter-spacing: 0.8px;
-    line-height: 1.14;
-  }
-
-  .xmas-year-num .xmas-gold-extrude,
-  .xmas-year-num .xmas-gold-face {
-    font-size: clamp(2.10rem, 8.8vw, 2.85rem);
-    letter-spacing: 2.5px;
-  }
-
-  .xmas-holly-accent {
-    width: 48px;
+  .xmas-scriptina-wrap {
+    width: 96vw;
+    max-width: 420px;
   }
 
   .xmas-bells-flourish {
     margin: 4px auto 2px auto;
   }
 
-  .xmas-bells-svg {
-    width: 42px;
-  }
-
-  .hero-pill-badge.xmas-badge {
-    font-size: 0.72rem;
-    padding: 5px 12px;
-    letter-spacing: 0.8px;
-    line-height: 1.35;
-    white-space: normal;
-    max-width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-heading-img {
-    max-height: 85px;
-    max-width: 100%;
-    margin: 0 auto 10px auto;
-  }
-
   .hero-theme {
-    font-size: 1.15rem;
+    font-size: 1.0rem;
     line-height: 1.38;
-    text-align: center;
-    margin-bottom: 12px;
   }
 
   .hero-verse-box {
     padding: 12px 14px;
-    margin-bottom: 16px;
-    border-radius: var(--wcp-radius-md);
-    text-align: center;
-  }
-
-  .hero-meta-badges {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px !important;
-    margin-bottom: 16px;
-    width: 100%;
+    margin-bottom: 12px;
+    text-align: center !important;
   }
 
   .hero-meta-badge {
-    margin: 0 !important;
-    width: 100%;
-    max-width: 380px;
-    justify-content: center;
-    text-align: center;
     font-size: 0.78rem;
-    padding: 6px 12px;
-  }
-
-  /* Single Hero Action Button (Prominent & Balanced) */
-  .hero-action-wrap {
+    padding: 6px 10px;
     width: 100%;
-    display: flex;
-    justify-content: center !important;
-    margin: 14px 0 20px 0 !important;
-  }
-
-  .hero-action-wrap .btn {
-    width: 100%;
-    max-width: 320px;
-    font-size: 1rem;
-    font-weight: 700;
-    padding: 12px 24px;
-    letter-spacing: 0.8px;
-    box-shadow: 0 4px 15px rgba(184, 134, 11, 0.35);
-  }
-
-  .hero-section .d-flex.flex-wrap.gap-2 {
-    justify-content: center !important;
-    gap: 8px !important;
-  }
-
-  .hero-section .btn {
-    flex: 1 1 auto;
-    min-width: 130px;
-    max-width: 100%;
-    font-size: 0.84rem;
-    padding: 8px 12px;
+    justify-content: center;
+    white-space: normal;
     text-align: center;
   }
 
-  /* Song Numbers Bar & Swipeable Carousel on Mobile */
   .song-numbers-bar {
-    justify-content: center;
     gap: 6px;
     padding: 10px 8px;
   }
@@ -217,43 +121,24 @@ img, svg, picture, video {
     padding: 0 8px;
   }
 
-  .song-swipe-controls {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
   .song-swipe-slide {
     flex: 0 0 88%;
     min-width: 88%;
     scroll-snap-align: center;
   }
 
-  /* Song Cards Spacing & Hierarchy */
   .song-card {
     padding: 18px 16px;
-    border-radius: var(--wcp-radius-md);
-  }
-
-  .song-card h4 {
-    font-size: 1.10rem;
-    line-height: 1.35;
   }
 
   .song-lyrics-container {
     font-size: 0.95rem;
-    padding: 14px 14px;
+    padding: 14px;
     line-height: 1.75;
-  }
-
-  /* Christmas Countdown Card */
-  .wcp-card {
-    border-radius: var(--wcp-radius-md);
   }
 
   .wcp-countdown-wrap {
     gap: 6px;
-    justify-content: center;
-    align-items: center;
     margin: 8px 0;
   }
 
@@ -273,138 +158,58 @@ img, svg, picture, video {
     letter-spacing: 0.5px;
   }
 
-  /* Schedule Timeline Alignment */
-  .programme-schedule-img {
-    max-height: 60px;
-    max-width: 100%;
-    margin: 0 auto;
+  .xmas-schedule-table thead th {
+    font-size: 0.68rem;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 
-  .schedule-timeline {
-    padding-left: 20px;
+  .xmas-schedule-table td,
+  .xmas-schedule-table th {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
 
-  .schedule-timeline::before {
-    left: 6px;
-    width: 3px;
+  .xmas-table-order-pill {
+    min-width: 26px;
+    height: 26px;
+    font-size: 0.70rem;
   }
 
-  .timeline-dot {
-    left: -20px;
-    width: 15px;
-    height: 15px;
-    top: 12px;
+  .xmas-table-session-title {
+    font-size: 0.84rem;
   }
 
-  .timeline-card {
-    padding: 14px 16px;
-    border-radius: var(--wcp-radius-md);
+  .xmas-table-time-pill {
+    font-size: 0.68rem;
+    padding: 4px 9px;
   }
 
-  .timeline-card h4 {
-    font-size: 1.05rem;
-    line-height: 1.35;
-  }
-
-  .timeline-time {
-    font-size: 0.82rem;
-  }
-
-  /* Schedule Table View Horizontal Scroll Container */
-  .schedule-table-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    width: 100%;
-  }
-
-  /* Feedback Form */
-  #feedback .wcp-card {
-    padding: 20px 16px !important;
-  }
-
-  .btn-check + .btn {
-    font-size: 0.78rem;
-    padding: 4px 10px;
-  }
-
-  #feedback-submit-btn {
-    width: 100%;
-    padding: 12px 16px;
-    font-size: 0.95rem;
-  }
-
-  /* Organisation Details Section */
-  .col-md-4.text-md-end {
-    text-align: center !important;
-    margin-top: 10px;
-  }
-
-  .col-md-4.text-md-end .btn {
-    width: 100%;
-    max-width: 260px;
-  }
-
-  /* Footer */
-  .footer-brand {
-    text-align: center;
-    margin-bottom: 14px;
-  }
-
-  .footer-heading {
-    font-size: 1rem;
-    text-align: center;
-  }
-
-  .footer-praise {
-    font-size: 0.78rem;
-    text-align: center;
-  }
-
-  /* Christmas Decorations Mobile Polish */
-  .hero-section::before,
-  .hero-section::after,
-  .wcp-page-header::before,
-  .wcp-page-header::after {
-    width: 96px;
-    height: 96px;
-    opacity: 0.25;
-  }
-
-  .xmas-greeting-card {
-    padding: 28px 20px 22px 20px;
-  }
-
-  .xmas-star-twinkle {
-    font-size: 1.15rem !important;
+  .form-control {
+    font-size: 16px !important;
+    padding: 10px 14px;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Small Mobile Screens (under 420px)
-   -------------------------------------------------------------------------- */
-/* --------------------------------------------------------------------------
-   Small Mobile Screens (under 400px: 360px, 375px Android & iPhone)
+   Very Small Mobile Screens (under 400px)
    -------------------------------------------------------------------------- */
 @media (max-width: 400px) {
-  .wcp-navbar.xmas-seamless-nav {
-    padding: 10px 0 5px 0;
-  }
-
-  .wcp-navbar.xmas-seamless-nav .wcp-brand {
+  .xmas-top-crest .wcp-brand {
     gap: 6px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-logo {
+  .xmas-top-crest .wcp-brand-logo {
     width: 36px;
     height: 36px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-title {
+  .xmas-top-crest .wcp-brand-title {
     font-size: 0.80rem;
     letter-spacing: 0.3px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .wcp-brand-sub {
+  .xmas-top-crest .wcp-brand-sub {
     font-size: 0.54rem;
     letter-spacing: 0.4px;
   }
@@ -413,128 +218,66 @@ img, svg, picture, video {
     width: 10px;
   }
 
-  .xmas-mobile-action-row {
-    gap: 5px;
-  }
-
-  .xmas-date-pill-sm {
-    padding: 6px 11px;
-    font-size: 0.70rem;
-    letter-spacing: 0.3px;
-  }
-
-  .xmas-reg-pill-btn-sm {
-    padding: 6px 13px;
-    font-size: 0.70rem;
-    letter-spacing: 0.5px;
-  }
-
-  .xmas-menu-bars {
-    font-size: 1.7rem;
-    padding: 2px 4px !important;
-  }
-
   .xmas-hero-canvas-stage {
-    min-height: 118vw;
-    padding: 120px 0 20px 0;
+    padding: 12px 0 14px 0;
   }
 
-  .xmas-hero-canvas-stage.xmas-subpage-stage {
-    min-height: 250px;
-    padding: 118px 0 18px 0;
-  }
-
-  .xmas-hero-3d-title .xmas-gold-extrude,
-  .xmas-hero-3d-title .xmas-gold-face {
-    font-size: 1.20rem;
-  }
-
-  .xmas-year-num .xmas-gold-extrude,
-  .xmas-year-num .xmas-gold-face {
-    font-size: 1.98rem;
-  }
-
-  .xmas-holly-accent {
-    width: 40px;
-  }
-
-  .hero-heading-img {
-    max-height: 68px;
-  }
-
-  .hero-theme {
-    font-size: 1.02rem;
-  }
-
-  .hero-pill-badge.xmas-badge {
-    font-size: 0.65rem;
-    padding: 4px 8px;
-  }
-
-  .wcp-countdown-val {
-    font-size: 1.05rem;
-  }
-
-  .wcp-countdown-lbl {
-    font-size: 0.52rem;
-  }
-
-  .programme-schedule-img {
-    max-height: 50px;
-  }
-
-  .xmas-greeting-card {
-    padding: 24px 16px 20px 16px;
-  }
-
-  .hero-section::before,
-  .hero-section::after,
-  .wcp-page-header::before,
-  .wcp-page-header::after {
-    width: 78px;
-    height: 78px;
-    opacity: 0.20;
+  .xmas-hero-title-svg,
+  .xmas-scriptina-wrap {
+    width: 97vw;
+    max-width: 97vw;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Mobile & Tablet Collapsible Nav Drawer (under 992px)
+   Bottom App Navigation Dock Layout (under 992px)
    -------------------------------------------------------------------------- */
 @media (max-width: 991.98px) {
-  .wcp-navbar.xmas-seamless-nav .navbar-collapse {
-    background: linear-gradient(180deg, rgba(64, 5, 10, 0.97) 0%, rgba(45, 3, 7, 0.98) 100%) !important;
-    border: 1px solid rgba(230, 200, 117, 0.48) !important;
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-top: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  body {
+    padding-bottom: 78px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .xmas-nav-pills {
-    background: transparent;
-    border: none;
-    backdrop-filter: none;
-    padding: 0;
-    gap: 6px !important;
+  .wcp-navbar.xmas-bottom-nav {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
     width: 100%;
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   }
 
-  .wcp-navbar.xmas-seamless-nav .nav-item {
+  .xmas-bottom-nav-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     width: 100%;
-    text-align: center;
+    gap: 2px;
   }
 
-  .wcp-navbar.xmas-seamless-nav .nav-link.wcp-nav-link {
-    width: 100%;
-    padding: 9px 14px !important;
+  .xmas-bottom-nav .nav-item {
+    min-width: 0;
   }
 
-  .xmas-nav-reg-pill {
-    display: inline-flex;
+  .xmas-bottom-nav .nav-link.wcp-nav-link,
+  .xmas-bottom-nav .xmas-nav-reg-pill {
+    flex-direction: column;
+    gap: 2px;
     width: 100%;
-    justify-content: center;
-    margin-top: 6px;
-    padding: 9px 18px;
+    padding: 6px 2px !important;
+    font-size: 0.64rem !important;
+    letter-spacing: 0.1px;
+    border-radius: 12px;
+    line-height: 1.1;
+  }
+
+  .xmas-bottom-nav .nav-link.wcp-nav-link i,
+  .xmas-bottom-nav .xmas-nav-reg-pill i {
+    font-size: 1.05rem;
+    line-height: 1;
   }
 }
 
@@ -543,30 +286,12 @@ img, svg, picture, video {
    -------------------------------------------------------------------------- */
 @media (min-width: 768px) and (max-width: 991.98px) {
   .xmas-hero-canvas-stage {
-    background-image:
-      radial-gradient(ellipse at 50% 56%, rgba(74, 6, 11, 0.42) 0%, rgba(74, 6, 11, 0.08) 55%, transparent 100%),
-      linear-gradient(180deg, rgba(45, 3, 7, 0.30) 0%, rgba(74, 6, 11, 0.06) 42%, rgba(252, 249, 242, 0.0) 76%, rgba(252, 249, 242, 0.92) 93%, #FCF9F2 100%),
-      url('../images/xmas-hero-backdrop.jpg');
-    min-height: 430px;
-    padding: 138px 0 26px 0;
-    background-position: center top;
+    padding: 24px 0 22px 0;
   }
 
-  .xmas-hero-canvas-stage.xmas-subpage-stage {
-    min-height: 295px;
-    padding: 134px 0 24px 0;
-  }
-
-  .hero-heading-img {
-    max-height: 110px;
-  }
-
-  .programme-schedule-img {
-    max-height: 75px;
-  }
-
-  .timeline-card {
-    padding: 18px 22px;
+  .xmas-scriptina-wrap {
+    width: min(86vw, 560px);
+    max-width: 560px;
   }
 
   .song-swipe-slide {
@@ -576,48 +301,41 @@ img, svg, picture, video {
 }
 
 /* --------------------------------------------------------------------------
-   Desktops & Laptops (992px and up — Widescreen 16:9 Showcase)
+   Desktops & Laptops (992px and up)
    -------------------------------------------------------------------------- */
 @media (min-width: 992px) {
   .xmas-hero-canvas-stage {
-    background-image:
-      radial-gradient(ellipse at 50% 56%, rgba(74, 6, 11, 0.42) 0%, rgba(74, 6, 11, 0.08) 55%, transparent 100%),
-      linear-gradient(180deg, rgba(45, 3, 7, 0.30) 0%, rgba(74, 6, 11, 0.06) 42%, rgba(252, 249, 242, 0.0) 76%, rgba(252, 249, 242, 0.92) 93%, #FCF9F2 100%),
-      url('../images/xmas-hero-backdrop.jpg');
-    background-position: center top;
-    background-size: cover;
-    min-height: 455px;
-    padding: 134px 0 30px 0;
+    padding: 28px 0 24px 0;
   }
 
-  .xmas-hero-canvas-stage.xmas-subpage-stage {
-    min-height: 310px;
-    padding: 126px 0 26px 0;
+  .xmas-hero-title-svg {
+    width: min(82vw, 760px);
+    max-width: 760px;
   }
 
-  .timeline-card {
-    padding: 22px 26px;
+  .xmas-scriptina-wrap {
+    width: min(82vw, 620px);
+    max-width: 620px;
   }
 }
 
 /* --------------------------------------------------------------------------
-   Accessibility: Print View
+   Print View
    -------------------------------------------------------------------------- */
 @media print {
-  #opening-screen,
+  #xmas-scriptina-intro,
   .wcp-navbar,
-  .btn,
-  .no-print {
+  .btn {
     display: none !important;
   }
 
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
+    padding-bottom: 0 !important;
   }
 
-  .wcp-card,
-  .timeline-card {
+  .wcp-card {
     border: 1px solid #000000 !important;
     box-shadow: none !important;
     page-break-inside: avoid;
