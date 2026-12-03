@@ -23,9 +23,9 @@ svg {
   }
 
   .xmas-hero-corner-holly {
-    top: 62px;
-    left: -4px;
-    width: clamp(68px, 18vw, 102px);
+    top: 66px;
+    left: -6px;
+    width: clamp(54px, 14vw, 86px);
     opacity: 0.9;
   }
 
@@ -34,7 +34,7 @@ svg {
   }
 
   .xmas-ribbon-tree-art {
-    width: 62px;
+    width: 56px;
   }
 
   .xmas-countdown-card {
@@ -122,8 +122,8 @@ svg {
   }
 
   .xmas-scriptina-wrap {
-    width: min(94vw, 440px);
-    max-width: 100%;
+    width: 96vw;
+    max-width: 420px;
   }
 
   .xmas-bells-flourish {
@@ -290,14 +290,14 @@ svg {
   }
 
   .xmas-hero-corner-holly {
-    top: 56px;
-    width: 62px;
+    top: 58px;
+    width: 50px;
   }
 
   .xmas-hero-title-svg,
   .xmas-scriptina-wrap {
-    width: 96vw;
-    max-width: 96vw;
+    width: 97vw;
+    max-width: 97vw;
   }
 
   .xmas-bottom-nav .nav-link.wcp-nav-link,
@@ -396,9 +396,13 @@ svg {
     padding: 24px 0 22px 0;
   }
 
+  .xmas-hero-corner-holly {
+    width: clamp(88px, 12vw, 128px);
+  }
+
   .xmas-scriptina-wrap {
-    width: min(86vw, 520px);
-    max-width: 520px;
+    width: min(86vw, 560px);
+    max-width: 560px;
   }
 
   .song-numbers-bar {
@@ -426,8 +430,8 @@ svg {
   }
 
   .xmas-scriptina-wrap {
-    width: min(82vw, 540px);
-    max-width: 540px;
+    width: min(82vw, 620px);
+    max-width: 620px;
   }
 }
 

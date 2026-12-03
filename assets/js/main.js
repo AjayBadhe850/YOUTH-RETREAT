@@ -399,7 +399,8 @@
         return;
       }
 
-      var strokes = Array.prototype.slice.call(wrap.querySelectorAll('.xmas-hw-stroke'));
+      var maskStrokes = Array.prototype.slice.call(wrap.querySelectorAll('.xmas-hw-mask'));
+      var sparkPaths = Array.prototype.slice.call(wrap.querySelectorAll('.xmas-hw-spark'));
       var spark = document.getElementById('xmas-pen-spark');
       var rafId = null;
       var dismissTimer = null;
@@ -421,25 +422,32 @@
         replayHeroTypography();
       }
 
-      if (!strokes.length) {
+      if (!maskStrokes.length && !sparkPaths.length) {
         wrap.classList.add('is-ready');
         dismissTimer = setTimeout(dismissIntro, 3000);
         intro.addEventListener('click', dismissIntro);
         return;
       }
 
-      var metrics = strokes.map(function (path) {
-        var len = path.getTotalLength();
-        var duration = parseInt(path.getAttribute('data-duration'), 10) || 450;
-        var pause = parseInt(path.getAttribute('data-pause'), 10) || 0;
-        return { el: path, len: len, duration: duration, pause: pause };
-      });
+      function buildTimeline(paths) {
+        var elapsedAcc = 0;
+        return paths.map(function (path) {
+          var len = path.getTotalLength();
+          var duration = parseInt(path.getAttribute('data-duration'), 10) || 450;
+          var pause = parseInt(path.getAttribute('data-pause'), 10) || 0;
+          var startMs = elapsedAcc;
+          var endMs = startMs + duration;
+          elapsedAcc = endMs + pause;
+          return { el: path, len: len, duration: duration, startMs: startMs, endMs: endMs };
+        });
+      }
+
+      var maskMetrics = buildTimeline(maskStrokes);
+      var sparkMetrics = buildTimeline(sparkPaths);
 
       var totalMs = 0;
-      metrics.forEach(function (item) {
-        item.startMs = totalMs;
-        item.endMs = totalMs + item.duration;
-        totalMs = item.endMs + item.pause;
+      maskMetrics.concat(sparkMetrics).forEach(function (item) {
+        if (item.endMs > totalMs) totalMs = item.endMs;
       });
 
       function revealAllImmediate() {
@@ -447,7 +455,7 @@
           cancelAnimationFrame(rafId);
           rafId = null;
         }
-        metrics.forEach(function (item) {
+        maskMetrics.forEach(function (item) {
           item.el.style.strokeDasharray = item.len;
           item.el.style.strokeDashoffset = '0';
         });
@@ -469,10 +477,12 @@
       }
 
       function resetStrokes() {
-        metrics.forEach(function (item) {
+        maskMetrics.forEach(function (item) {
           item.el.style.strokeDasharray = item.len;
           item.el.style.strokeDashoffset = String(item.len);
         });
+        var fullRevealRect = document.getElementById('xmas-scriptina-full-reveal');
+        if (fullRevealRect) fullRevealRect.setAttribute('opacity', '0');
         if (spark) spark.setAttribute('opacity', '0');
         wrap.classList.remove('is-complete');
       }
@@ -493,19 +503,28 @@
           var elapsed = now - startTime;
           var activePoint = null;
 
-          for (var i = 0; i < metrics.length; i++) {
-            var item = metrics[i];
-            if (elapsed >= item.endMs) {
-              item.el.style.strokeDashoffset = '0';
-            } else if (elapsed > item.startMs) {
-              var progress = (elapsed - item.startMs) / item.duration;
-              var eased = easeInOutSine(Math.min(1, Math.max(0, progress)));
-              item.el.style.strokeDashoffset = String(item.len * (1 - eased));
-              try {
-                activePoint = item.el.getPointAtLength(item.len * eased);
-              } catch (e) {}
+          for (var i = 0; i < maskMetrics.length; i++) {
+            var m = maskMetrics[i];
+            if (elapsed >= m.endMs) {
+              m.el.style.strokeDashoffset = '0';
+            } else if (elapsed > m.startMs) {
+              var mProg = (elapsed - m.startMs) / m.duration;
+              var mEased = easeInOutSine(Math.min(1, Math.max(0, mProg)));
+              m.el.style.strokeDashoffset = String(m.len * (1 - mEased));
             } else {
-              item.el.style.strokeDashoffset = String(item.len);
+              m.el.style.strokeDashoffset = String(m.len);
+            }
+          }
+
+          for (var j = 0; j < sparkMetrics.length; j++) {
+            var s = sparkMetrics[j];
+            if (elapsed > s.startMs && elapsed < s.endMs) {
+              var sProg = (elapsed - s.startMs) / s.duration;
+              var sEased = easeInOutSine(Math.min(1, Math.max(0, sProg)));
+              try {
+                activePoint = s.el.getPointAtLength(s.len * sEased);
+              } catch (e) {}
+              break;
             }
           }
 

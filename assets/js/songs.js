@@ -138,7 +138,7 @@
 
   function buildSongCard(song, lyricsDomId) {
     var card = document.createElement('div');
-    card.className = 'song-card h-100 d-flex flex-column shadow-sm border border-light';
+    card.className = 'song-card h-100 d-flex flex-column shadow-sm';
 
     var numberBadge = '<span class="badge bg-warning-subtle text-dark border border-warning">#' + escapeHTML(song.number || song.id) + '</span>';
     var langBadge = '<span class="badge bg-secondary-subtle text-dark">' + escapeHTML(song.language || 'Song') + '</span>';
