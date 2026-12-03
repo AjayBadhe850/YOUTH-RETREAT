@@ -3,19 +3,20 @@
    Cohesive Christmas Crimson, Emerald Holly & Champagne-Gold Theme
    ========================================================================== */
 
-/* Local Fonts: Scriptina (3s Intro) & Slicey Heallow (Main Headings) */
+/* Local Fonts: Scriptina (3s Intro) & Great Vibes (Main Headings Calligraphy) */
 @font-face {
   font-family: 'Scriptina';
   src: url('../fonts/scriptina.woff') format('woff'),
-       url('../fonts/scriptina.ttf') format('truetype');
+    url('../fonts/scriptina.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Slicey Heallow';
-  src: url('../fonts/slicey-heallow.ttf') format('truetype');
+  font-family: 'Great Vibes';
+  src: url('../fonts/great-vibes-400.woff2') format('woff2'),
+    url('../fonts/great-vibes-400.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -36,13 +37,13 @@
   --xmas-pine: #14532D;
   --xmas-gold: #D4AF37;
 
-  /* Typography Tokens (Times New Roman Body + Slicey Heallow Main Headings) */
+  /* Typography Tokens (Times New Roman Body + Great Vibes Main Headings) */
   --bs-font-sans-serif: 'Times New Roman', Times, serif;
   --bs-body-font-family: 'Times New Roman', Times, serif;
   --bs-font-monospace: 'Times New Roman', Times, serif;
   --wcp-font-times: 'Times New Roman', Times, serif;
   --wcp-font-body: 'Times New Roman', Times, serif;
-  --wcp-font-hero-display: 'Slicey Heallow', Georgia, serif;
+  --wcp-font-hero-display: 'Great Vibes', Georgia, serif;
 
   /* Radii & Shadows */
   --wcp-radius-sm: 8px;
@@ -55,7 +56,9 @@
 /* --------------------------------------------------------------------------
    Base Canvas & Whole-Website Christmas Starlight Theme
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -63,7 +66,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background-color: #4A060B;
@@ -114,7 +118,41 @@ section[id] {
 }
 
 /* Enforce Times New Roman across text/controls without touching Bootstrap Icons or Hero/Intro SVGs */
-body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, ul, ol, small, strong, em, blockquote, code, pre, select, option, table, thead, tbody, tr, th, td, label, input, textarea, button, .badge, .btn, .form-control {
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div,
+li,
+ul,
+ol,
+small,
+strong,
+em,
+blockquote,
+code,
+pre,
+select,
+option,
+table,
+thead,
+tbody,
+tr,
+th,
+td,
+label,
+input,
+textarea,
+button,
+.badge,
+.btn,
+.form-control {
   font-family: 'Times New Roman', Times, serif !important;
 }
 
@@ -158,11 +196,11 @@ h2.xmas-gold-heading,
 .xmas-gold-heading {
   font-family: var(--wcp-font-hero-display) !important;
   font-weight: 400 !important;
-  font-size: clamp(2.35rem, 5vw, 3.35rem) !important;
-  line-height: 1.28;
-  letter-spacing: 1px;
+  font-size: clamp(2.55rem, 5.4vw, 3.6rem) !important;
+  line-height: 1.42;
+  letter-spacing: 0.4px;
   display: inline-block;
-  padding: 6px 18px;
+  padding: 8px 26px;
   color: #FFE796 !important;
   background: linear-gradient(180deg, #FFFDF4 0%, #FFE796 28%, #DF9F1F 56%, #FFF1B2 78%, #9A6608 100%);
   -webkit-background-clip: text;
@@ -336,9 +374,12 @@ h2.xmas-gold-heading,
 }
 
 @keyframes xmasScriptinaShimmer {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: drop-shadow(0 6px 18px rgba(24, 0, 3, 0.65)) drop-shadow(0 0 12px rgba(255, 225, 130, 0.28));
   }
+
   50% {
     filter: drop-shadow(0 6px 20px rgba(24, 0, 3, 0.72)) drop-shadow(0 0 26px rgba(255, 234, 158, 0.55));
   }
@@ -361,8 +402,13 @@ h2.xmas-gold-heading,
 }
 
 @keyframes xmasGentleSnow {
-  from { background-position: 0 0; }
-  to { background-position: 45px 220px; }
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 45px 220px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -498,15 +544,15 @@ h2.xmas-gold-heading,
 }
 
 .xmas-hero-svg-sub {
-  letter-spacing: 2px;
+  letter-spacing: 0.5px;
 }
 
 .xmas-hero-svg-main {
-  letter-spacing: 1px;
+  letter-spacing: 0.2px;
 }
 
 .xmas-hero-svg-year {
-  letter-spacing: 4px;
+  letter-spacing: 3px;
 }
 
 .xmas-hero-svg-trim {
@@ -664,6 +710,7 @@ h2.xmas-gold-heading,
     opacity: 0;
     transform: translateY(16px) scale(0.93);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -675,10 +722,12 @@ h2.xmas-gold-heading,
     opacity: 0;
     transform: translateY(20px) scale(0.91);
   }
+
   70% {
     opacity: 1;
     transform: translateY(-2px) scale(1.018);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -690,10 +739,12 @@ h2.xmas-gold-heading,
     opacity: 0;
     transform: translateY(18px) scale(0.88);
   }
+
   68% {
     opacity: 1;
     transform: translateY(-1px) scale(1.028);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -705,10 +756,12 @@ h2.xmas-gold-heading,
     stroke-dashoffset: 520;
     stroke-opacity: 1;
   }
+
   64% {
     stroke-dashoffset: 0;
     stroke-opacity: 1;
   }
+
   100% {
     stroke-dashoffset: 0;
     stroke-opacity: 0.72;
@@ -719,6 +772,7 @@ h2.xmas-gold-heading,
   0% {
     fill-opacity: 0;
   }
+
   100% {
     fill-opacity: 1;
   }
@@ -728,6 +782,7 @@ h2.xmas-gold-heading,
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 0.92;
   }
@@ -738,6 +793,7 @@ h2.xmas-gold-heading,
     stroke-dashoffset: 140;
     opacity: 0;
   }
+
   100% {
     stroke-dashoffset: 0;
     opacity: 0.85;
@@ -748,6 +804,7 @@ h2.xmas-gold-heading,
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -757,18 +814,23 @@ h2.xmas-gold-heading,
   0% {
     transform: translateX(0);
   }
+
   34% {
     transform: translateX(1260px);
   }
+
   100% {
     transform: translateX(1260px);
   }
 }
 
 @keyframes xmasHeroAuraPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     filter: drop-shadow(0 6px 18px rgba(20, 0, 3, 0.72)) drop-shadow(0 0 10px rgba(255, 226, 130, 0.16));
   }
+
   50% {
     filter: drop-shadow(0 6px 20px rgba(20, 0, 3, 0.78)) drop-shadow(0 0 24px rgba(255, 232, 150, 0.42));
   }
@@ -779,6 +841,7 @@ h2.xmas-gold-heading,
     opacity: 0;
     transform: scaleX(0);
   }
+
   100% {
     opacity: 1;
     transform: scaleX(1);
@@ -790,10 +853,12 @@ h2.xmas-gold-heading,
     opacity: 0;
     transform: scale(0.2) rotate(-72deg);
   }
+
   70% {
     opacity: 1;
     transform: scale(1.18) rotate(10deg);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
@@ -801,10 +866,13 @@ h2.xmas-gold-heading,
 }
 
 @keyframes xmasHeroStarTwinkle {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     filter: drop-shadow(0 0 4px rgba(255, 228, 143, 0.45));
   }
+
   50% {
     transform: scale(1.16);
     filter: drop-shadow(0 0 12px rgba(255, 240, 175, 0.92));
@@ -993,16 +1061,34 @@ h2.xmas-gold-heading,
    Swipeable Christmas Songs Directory
    -------------------------------------------------------------------------- */
 .song-numbers-bar {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px;
+  padding: 12px 14px;
   background-color: rgba(255, 252, 245, 0.96);
   border: 1.5px solid rgba(212, 175, 55, 0.65);
   border-radius: var(--wcp-radius-md);
   box-shadow: 0 8px 26px rgba(30, 0, 4, 0.25);
+}
+
+.xmas-songs-nav-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 920px;
+}
+
+.xmas-santa-point-art {
+  flex: 0 0 auto;
+  width: 78px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(15, 0, 2, 0.55));
 }
 
 .song-num-btn {
@@ -1102,10 +1188,12 @@ h2.xmas-gold-heading,
     box-shadow: 0 0 0 0 rgba(179, 27, 27, 0.45), 0 8px 24px rgba(197, 162, 83, 0.35);
     border-color: var(--xmas-crimson);
   }
+
   70% {
     box-shadow: 0 0 0 8px rgba(179, 27, 27, 0), 0 8px 24px rgba(197, 162, 83, 0.28);
     border-color: var(--wcp-primary-gold);
   }
+
   100% {
     box-shadow: var(--wcp-shadow-sm);
     border-color: var(--wcp-primary-gold);
@@ -1166,7 +1254,7 @@ h2.xmas-gold-heading,
 /* --------------------------------------------------------------------------
    Feedback Form Accents
    -------------------------------------------------------------------------- */
-#feedback .btn-check:checked + .btn {
+#feedback .btn-check:checked+.btn {
   background: linear-gradient(180deg, #9E141D 0%, #6B080F 100%) !important;
   color: #FFF9E8 !important;
   border-color: #E6C875 !important;
@@ -1251,6 +1339,118 @@ h2.xmas-gold-heading,
 }
 
 /* --------------------------------------------------------------------------
+   Transparent PNG Festive Accents (Hero, Verse, Countdown, Schedule & Feedback)
+   -------------------------------------------------------------------------- */
+.xmas-hero-corner-holly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(110px, 14vw, 188px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.94;
+  filter: drop-shadow(0 8px 18px rgba(15, 0, 2, 0.55));
+}
+
+.xmas-verse-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.xmas-ribbon-tree-art {
+  flex: 0 0 auto;
+  width: 82px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 6, 11, 0.2));
+}
+
+.xmas-countdown-card {
+  position: relative;
+  max-width: 370px;
+  overflow: visible !important;
+  margin-top: 22px;
+  padding-top: 30px !important;
+}
+
+.xmas-countdown-poinsettia {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 10px rgba(24, 0, 3, 0.35));
+}
+
+.xmas-invited-box {
+  background-color: #FAF6EC;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.xmas-schedule-stage {
+  max-width: 920px;
+  position: relative;
+}
+
+.xmas-schedule-header {
+  position: relative;
+  padding-top: 10px;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xmas-schedule-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 228, 143, 0.35) 50%, rgba(255, 228, 143, 0.65) 88%, transparent 100%);
+  pointer-events: none;
+}
+
+.xmas-santa-rope-art {
+  position: absolute;
+  top: 0;
+  right: clamp(6px, 2.5vw, 24px);
+  width: 86px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 6px 14px rgba(15, 0, 2, 0.55));
+}
+
+.xmas-feedback-card {
+  overflow: hidden;
+}
+
+.xmas-feedback-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(104px, 16vw, 154px);
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 4px 10px rgba(74, 6, 11, 0.22));
+}
+
+.xmas-feedback-lead-label {
+  padding-right: clamp(64px, 12vw, 108px);
+}
+
+/* --------------------------------------------------------------------------
    Scroll Reveal & Reduced Motion
    -------------------------------------------------------------------------- */
 .reveal-on-scroll {
@@ -1269,11 +1469,13 @@ h2.xmas-gold-heading,
   html {
     scroll-behavior: auto !important;
   }
+
   .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+
   .xmas-hero-snow,
   .xmas-scriptina-wrap.is-complete .xmas-scriptina-svg,
   .xmas-hero-title-svg,
@@ -1282,6 +1484,7 @@ h2.xmas-gold-heading,
     animation: none !important;
     transition: none !important;
   }
+
   .xmas-scriptina-svg,
   .xmas-hero-line,
   .xmas-light-strand-line,
@@ -1289,17 +1492,21 @@ h2.xmas-gold-heading,
     opacity: 1 !important;
     transform: none !important;
   }
+
   .xmas-hero-svg-extrude {
     opacity: 0.92 !important;
   }
+
   .xmas-hero-svg-face {
     fill-opacity: 1 !important;
   }
+
   .xmas-hero-svg-trim,
   .xmas-hero-wing {
     stroke-dashoffset: 0 !important;
     opacity: 0.78 !important;
   }
+
   .wcp-card:hover,
   .song-card:hover,
   .wcp-countdown-box:hover,

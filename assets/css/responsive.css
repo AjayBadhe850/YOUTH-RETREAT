@@ -17,6 +17,47 @@ svg {
     padding-right: 14px;
   }
 
+  .xmas-section-surface {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .xmas-hero-corner-holly {
+    top: 62px;
+    left: -4px;
+    width: clamp(68px, 18vw, 102px);
+    opacity: 0.9;
+  }
+
+  .xmas-verse-tree-row {
+    gap: 10px;
+  }
+
+  .xmas-ribbon-tree-art {
+    width: 62px;
+  }
+
+  .xmas-countdown-card {
+    margin-top: 28px;
+  }
+
+  .xmas-schedule-header {
+    min-height: 72px;
+  }
+
+  .xmas-santa-rope-art {
+    right: 4px;
+    width: 60px;
+  }
+
+  .xmas-feedback-ribbon {
+    width: 96px;
+  }
+
+  .xmas-feedback-lead-label {
+    padding-right: 68px;
+  }
+
   .xmas-top-crest .wcp-brand {
     flex: 1 1 100%;
     gap: 10px;
@@ -107,6 +148,14 @@ svg {
     justify-content: center;
     white-space: normal;
     text-align: center;
+  }
+
+  .xmas-songs-nav-row {
+    gap: 8px;
+  }
+
+  .xmas-santa-point-art {
+    width: 56px;
   }
 
   .song-numbers-bar {
@@ -220,6 +269,11 @@ svg {
 
   .xmas-hero-canvas-stage {
     padding: 12px 0 14px 0;
+  }
+
+  .xmas-hero-corner-holly {
+    top: 56px;
+    width: 62px;
   }
 
   .xmas-hero-title-svg,

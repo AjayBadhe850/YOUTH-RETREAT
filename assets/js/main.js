@@ -73,12 +73,11 @@
         if (isSubmitting) return;
 
         var overallInput = document.getElementById('feedback-overall');
-        var feelingsDetailsInput = document.getElementById('feedback-feelings');
         var testimonyInput = document.getElementById('feedback-testimony');
         var suggestionsInput = document.getElementById('feedback-improvements');
 
         var overall = (overallInput ? overallInput.value : '').trim();
-        var feelingDetails = (feelingsDetailsInput ? feelingsDetailsInput.value : '').trim();
+        var feelingDetails = ''; // Preserved empty string for Apps Script payload compatibility
         var testimony = (testimonyInput ? testimonyInput.value : '').trim();
         var suggestions = (suggestionsInput ? suggestionsInput.value : '').trim();
 
@@ -260,7 +259,7 @@
     // 6. Scroll Reveal Motion Controller (Intersection Observer)
     function initScrollReveal() {
       var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var targets = document.querySelectorAll('.reveal-on-scroll, .wcp-card, .timeline-card, .song-card, .section-tag, .hero-verse-box');
+      var targets = document.querySelectorAll('.reveal-on-scroll, .wcp-card, .song-card, .hero-verse-box');
 
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         targets.forEach(function (el) {
@@ -316,7 +315,7 @@
 
         if (document.fonts && typeof document.fonts.load === 'function') {
           Promise.race([
-            document.fonts.load('400 52px "Slicey Heallow"'),
+            document.fonts.load('400 52px "Great Vibes"'),
             new Promise(function (resolve) { setTimeout(resolve, 180); })
           ]).then(runSequence).catch(runSequence);
         } else {
