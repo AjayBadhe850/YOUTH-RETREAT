@@ -308,8 +308,14 @@ svg {
 
 @media (max-width: 359.98px) {
   .song-numbers-bar {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .song-num-btn {
+    height: 32px;
+    font-size: 0.72rem;
   }
 }
 

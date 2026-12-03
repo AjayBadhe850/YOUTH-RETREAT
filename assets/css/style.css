@@ -1095,8 +1095,8 @@ h2.xmas-gold-heading,
 .song-numbers-bar {
   max-width: 920px;
   display: grid;
-  grid-template-columns: repeat(17, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 5px;
   padding: 12px;
   background-color: rgba(255, 252, 245, 0.96);
   border: 1.5px solid rgba(212, 175, 55, 0.65);

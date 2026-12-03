@@ -1,7 +1,7 @@
 /**
  * CSI • Diocese of Karimnagar • Aler Group
  * Youth Christmas Celebration 2026 — Swipeable Songs Directory
- * Renders all 17 songs from data/songs.json with quick-tap numbers, copy, and inline expand
+ * Renders all 18 songs from data/songs.json with quick-tap numbers, copy, and inline expand
  */
 
 (function () {
