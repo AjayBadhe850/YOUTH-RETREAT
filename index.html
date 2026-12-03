@@ -18,13 +18,13 @@
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Preload Local Scriptina (3s Intro) & Cinzel Decorative (Hero Typography) Fonts -->
+  <!-- Preload Local Scriptina (3s Intro) & Slicey Heallow (Main Headings) Fonts -->
   <link rel="preload" href="assets/fonts/scriptina.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/cinzel-decorative-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/slicey-heallow.ttf" as="font" type="font/ttf" crossorigin>
 
   <!-- Custom Stylesheets -->
-  <link rel="stylesheet" href="assets/css/style.css?v=3.2.0">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=3.2.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=3.4.0">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=3.4.0">
 
   <!-- Favicon (Using Official CSI Logo) -->
   <link rel="icon" type="image/png" href="assets/images/csi-logo.png">
@@ -123,7 +123,7 @@
         </div>
 
         <!-- Hero Centerpiece Sculpted SVG Gold Typography ("ALER GROUP - YOUTH CHRISTMAS 2026") -->
-        <div class="xmas-hero-showcase">
+        <div class="xmas-hero-showcase" id="xmas-hero-showcase" tabindex="0">
           <h1 class="xmas-hero-3d-title mb-2" aria-label="ALER GROUP - YOUTH CHRISTMAS 2026">
             <span class="visually-hidden" data-retreat="title">ALER GROUP - YOUTH CHRISTMAS 2026</span>
             <svg class="xmas-hero-title-svg" id="xmas-hero-title-svg" viewBox="0 0 820 228" width="820" height="228"
@@ -136,47 +136,73 @@
                   <stop offset="78%" stop-color="#FFF1B2" />
                   <stop offset="100%" stop-color="#9A6608" />
                 </linearGradient>
-                <linearGradient id="xmas-hero-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="xmas-hero-stroke-grad" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="700" y2="0">
                   <stop offset="0%" stop-color="#FFE48F" />
                   <stop offset="50%" stop-color="#FFFFFF" />
                   <stop offset="100%" stop-color="#FFE48F" />
                 </linearGradient>
+                <linearGradient id="xmas-hero-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                  <stop offset="36%" stop-color="#FFF7D6" stop-opacity="0.22" />
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.94" />
+                  <stop offset="64%" stop-color="#FFF7D6" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                </linearGradient>
+                <mask id="xmas-hero-sheen-mask">
+                  <rect width="820" height="228" fill="#000000" />
+                  <text x="410" y="54" text-anchor="middle" class="xmas-hero-svg-sub" font-size="48" fill="#FFFFFF">ALER GROUP &ndash;</text>
+                  <text x="410" y="124" text-anchor="middle" class="xmas-hero-svg-main" font-size="72" fill="#FFFFFF">YOUTH CHRISTMAS</text>
+                  <text x="410" y="202" text-anchor="middle" class="xmas-hero-svg-year" font-size="82" fill="#FFFFFF">2026</text>
+                </mask>
               </defs>
-              <!-- 3D Extrude Depth Layer -->
-              <text x="410" y="54" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-sub"
-                font-size="38">ALER GROUP &ndash;</text>
-              <text x="410" y="116" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-main"
-                font-size="52">YOUTH CHRISTMAS</text>
-              <text x="410" y="196" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-year"
-                font-size="74">2026</text>
 
-              <!-- Metallic Champagne-Gold Primary Faces -->
-              <text x="410" y="50" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-sub"
-                font-size="38" fill="url(#xmas-hero-gold-grad)">ALER GROUP &ndash;</text>
-              <text x="410" y="112" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-main"
-                font-size="52" fill="url(#xmas-hero-gold-grad)">YOUTH CHRISTMAS</text>
+              <!-- Line 1: ALER GROUP - -->
+              <g class="xmas-hero-line xmas-hero-line-1">
+                <text x="410" y="58" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-sub"
+                  font-size="48">ALER GROUP &ndash;</text>
+                <text x="410" y="54" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-sub" font-size="48"
+                  fill="url(#xmas-hero-gold-grad)">ALER GROUP &ndash;</text>
+                <text x="410" y="54" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-sub" font-size="48"
+                  fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.2">ALER GROUP &ndash;</text>
+              </g>
 
-              <!-- Flanking Gold Wing Hairlines & Monumental 2026 -->
-              <line x1="150" y1="170" x2="278" y2="170" stroke="url(#xmas-hero-gold-grad)" stroke-width="2"
-                opacity="0.85" />
-              <text x="410" y="192" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-year"
-                font-size="74" fill="url(#xmas-hero-gold-grad)">2026</text>
-              <line x1="542" y1="170" x2="670" y2="170" stroke="url(#xmas-hero-gold-grad)" stroke-width="2"
-                opacity="0.85" />
+              <!-- Line 2: YOUTH CHRISTMAS -->
+              <g class="xmas-hero-line xmas-hero-line-2">
+                <text x="410" y="128" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-main"
+                  font-size="72">YOUTH CHRISTMAS</text>
+                <text x="410" y="124" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-main" font-size="72"
+                  fill="url(#xmas-hero-gold-grad)">YOUTH CHRISTMAS</text>
+                <text x="410" y="124" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-main" font-size="72"
+                  fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.4">YOUTH CHRISTMAS</text>
+              </g>
 
-              <!-- Engraved Gold Outline Trim Sweep -->
-              <text x="410" y="50" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-sub"
-                font-size="38" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="0.9">ALER GROUP &ndash;</text>
-              <text x="410" y="112" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-main"
-                font-size="52" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.15">YOUTH CHRISTMAS</text>
-              <text x="410" y="192" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-year"
-                font-size="74" fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.3">2026</text>
+              <!-- Line 3: Flanking Gold Wing Hairlines & Monumental 2026 -->
+              <g class="xmas-hero-line xmas-hero-line-3">
+                <path class="xmas-hero-wing" d="M 272,178 L 138,178" stroke="url(#xmas-hero-stroke-grad)"
+                  stroke-width="2" stroke-linecap="round" fill="none" />
+                <path class="xmas-hero-wing" d="M 548,178 L 682,178" stroke="url(#xmas-hero-stroke-grad)"
+                  stroke-width="2" stroke-linecap="round" fill="none" />
+                <text x="410" y="206" text-anchor="middle" class="xmas-hero-svg-extrude xmas-hero-svg-year"
+                  font-size="82">2026</text>
+                <text x="410" y="202" text-anchor="middle" class="xmas-hero-svg-face xmas-hero-svg-year" font-size="82"
+                  fill="url(#xmas-hero-gold-grad)">2026</text>
+                <text x="410" y="202" text-anchor="middle" class="xmas-hero-svg-trim xmas-hero-svg-year" font-size="82"
+                  fill="none" stroke="url(#xmas-hero-stroke-grad)" stroke-width="1.5">2026</text>
+              </g>
+
+              <!-- Animated Metallic Specular Sheen Across Letter Silhouettes -->
+              <g mask="url(#xmas-hero-sheen-mask)" class="xmas-hero-sheen-layer" aria-hidden="true">
+                <g transform="skewX(-22)">
+                  <rect class="xmas-hero-sheen-bar" x="-260" y="-40" width="220" height="320"
+                    fill="url(#xmas-hero-sheen-grad)" />
+                </g>
+              </g>
             </svg>
           </h1>
 
           <div class="xmas-bells-flourish mb-0" aria-hidden="true">
             <span class="xmas-light-strand-line"></span>
-            <i class="bi bi-star-fill text-warning fs-5"></i>
+            <i class="bi bi-star-fill text-warning fs-5 xmas-hero-star-icon"></i>
             <span class="xmas-light-strand-line"></span>
           </div>
         </div>
@@ -415,10 +441,6 @@
                 <textarea id="feedback-improvements" name="suggestions" class="form-control" rows="3"
                   placeholder="Suggestions for activities, youth seminars, worship, or fellowship arrangements..."
                   required></textarea>
-                <div class="form-text small text-muted mt-2">
-                  <i class="bi bi-shield-check text-success me-1"></i> 100% Anonymous &bull; Stored securely &bull; No
-                  personal information collected.
-                </div>
               </div>
 
               <div class="text-center pt-2">
@@ -451,7 +473,7 @@
         <a class="nav-link wcp-nav-link" href="#feedback"><i class="bi bi-chat-heart"></i><span>Feedback</span></a>
       </li>
       <li class="nav-item">
-        <a href="https://forms.gle/dRWg68dCh5Z3pyYj7" target="_blank" rel="noopener noreferrer"
+        <a href="https://forms.gle/aiVwybSCbbYr4nyN8" target="_blank" rel="noopener noreferrer"
           class="nav-link xmas-nav-reg-pill">
           <i class="bi bi-pencil-square"></i><span>Registration</span>
         </a>
@@ -465,10 +487,10 @@
     crossorigin="anonymous"></script>
 
   <!-- Application Static JavaScript Modules -->
-  <script src="assets/js/main.js?v=3.2.0"></script>
-  <script src="assets/js/content.js?v=3.2.0"></script>
-  <script src="assets/js/schedule.js?v=3.2.0"></script>
-  <script src="assets/js/songs.js?v=3.2.0"></script>
+  <script src="assets/js/main.js?v=3.4.0"></script>
+  <script src="assets/js/content.js?v=3.4.0"></script>
+  <script src="assets/js/schedule.js?v=3.4.0"></script>
+  <script src="assets/js/songs.js?v=3.4.0"></script>
 </body>
 
 </html>

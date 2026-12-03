@@ -292,12 +292,72 @@
     window.wcpTriggerScrollReveal = initScrollReveal;
     initScrollReveal();
 
-    // 7. 3-Second Handwritten Scriptina Intro Overlay ("Merry Christmas")
+    // 7. Kinetic Typography Choreography for Main Hero ("ALER GROUP - YOUTH CHRISTMAS 2026")
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initHeroTypography() {
+      var heroShowcase = document.getElementById('xmas-hero-showcase');
+      var heroSvg = document.getElementById('xmas-hero-title-svg');
+      if (!heroShowcase && !heroSvg) return function () {};
+
+      var triggered = false;
+      function playAnimation() {
+        triggered = true;
+        var runSequence = function () {
+          if (heroShowcase) heroShowcase.classList.remove('is-lit');
+          if (heroSvg) heroSvg.classList.remove('is-lit');
+
+          requestAnimationFrame(function () {
+            if (heroShowcase) void heroShowcase.offsetWidth;
+            if (heroShowcase) heroShowcase.classList.add('is-lit');
+            if (heroSvg) heroSvg.classList.add('is-lit');
+          });
+        };
+
+        if (document.fonts && typeof document.fonts.load === 'function') {
+          Promise.race([
+            document.fonts.load('400 52px "Slicey Heallow"'),
+            new Promise(function (resolve) { setTimeout(resolve, 180); })
+          ]).then(runSequence).catch(runSequence);
+        } else {
+          runSequence();
+        }
+      }
+
+      if (prefersReducedMotion) {
+        if (heroShowcase) heroShowcase.classList.add('is-lit');
+        if (heroSvg) heroSvg.classList.add('is-lit');
+        return playAnimation;
+      }
+
+      if (heroShowcase) {
+        heroShowcase.classList.add('xmas-hero-armed');
+        heroShowcase.addEventListener('click', playAnimation);
+        heroShowcase.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playAnimation();
+          }
+        });
+      }
+
+      // Safety net so hero typography is never left hidden if intro timer skips
+      setTimeout(function () {
+        if (!triggered) playAnimation();
+      }, 3600);
+
+      return playAnimation;
+    }
+
+    var replayHeroTypography = initHeroTypography();
+
+    // 8. 3-Second Handwritten Scriptina Intro Overlay ("Merry Christmas")
     function initThreeSecondIntro() {
       var intro = document.getElementById('xmas-scriptina-intro');
       var wrap = document.getElementById('xmas-scriptina-greeting');
       if (!intro || !wrap) {
         document.body.classList.remove('xmas-intro-active');
+        replayHeroTypography();
         return;
       }
 
@@ -320,7 +380,7 @@
         }
         intro.classList.add('fade-out');
         document.body.classList.remove('xmas-intro-active');
-        onIntroDismissed();
+        replayHeroTypography();
       }
 
       if (!strokes.length) {
@@ -355,23 +415,8 @@
         });
         if (spark) spark.setAttribute('opacity', '0');
         wrap.classList.add('is-ready', 'is-complete');
-        if (document.body) {
-          // Trigger engraved hero typography shimmer upon reveal
-          var heroSvg = document.getElementById('xmas-hero-title-svg');
-          if (heroSvg) heroSvg.classList.add('is-lit');
-        }
       }
 
-      function onIntroDismissed() {
-        var heroSvg = document.getElementById('xmas-hero-title-svg');
-        if (heroSvg) {
-          heroSvg.classList.remove('is-lit');
-          void heroSvg.offsetWidth;
-          heroSvg.classList.add('is-lit');
-        }
-      }
-
-      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReducedMotion) {
         revealAllImmediate();
         dismissTimer = setTimeout(dismissIntro, 1800);
