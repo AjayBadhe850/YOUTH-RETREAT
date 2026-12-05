@@ -115,16 +115,47 @@
         var testimonyInput = document.getElementById('feedback-testimony');
         var suggestionsInput = document.getElementById('feedback-improvements');
 
+        var FEELING_ID_META = {
+          'feel-blessed': { canonical: 'Blessed & Joyful', label: 'Joyful & Blessed' },
+          'feel-peaceful': { canonical: 'Peaceful & Calm', label: 'Peaceful & Hopeful' },
+          'feel-inspired': { canonical: 'Inspired & Encouraged', label: 'Spiritually Uplifted' },
+          'feel-thankful': { canonical: 'Spiritually Renewed', label: 'Deeply Grateful' },
+          'feel-connected': { canonical: 'Closer to God', label: 'United in Fellowship' }
+        };
+        var FEELING_VALUE_TO_CANONICAL = {
+          'Joyful & Blessed': 'Blessed & Joyful',
+          'Blessed & Joyful': 'Blessed & Joyful',
+          'Peaceful & Hopeful': 'Peaceful & Calm',
+          'Peaceful & Calm': 'Peaceful & Calm',
+          'Spiritually Uplifted': 'Inspired & Encouraged',
+          'Inspired & Encouraged': 'Inspired & Encouraged',
+          'Deeply Grateful': 'Spiritually Renewed',
+          'Spiritually Renewed': 'Spiritually Renewed',
+          'United in Fellowship': 'Closer to God',
+          'Closer to God': 'Closer to God'
+        };
+
         var overall = (overallInput ? overallInput.value : '').trim();
-        var feelingDetails = ''; // Preserved empty string for Apps Script payload compatibility
         var testimony = (testimonyInput ? testimonyInput.value : '').trim();
         var suggestions = (suggestionsInput ? suggestionsInput.value : '').trim();
 
         var selectedFeelings = [];
+        var selectedUiLabels = [];
         var checkedPills = feedbackForm.querySelectorAll('input[name="feelings"]:checked');
         checkedPills.forEach(function (pill) {
-          selectedFeelings.push(pill.value);
+          var meta = FEELING_ID_META[pill.id];
+          var canonical = meta
+            ? meta.canonical
+            : (FEELING_VALUE_TO_CANONICAL[pill.value] || '');
+          if (canonical && selectedFeelings.indexOf(canonical) === -1) {
+            selectedFeelings.push(canonical);
+          }
+          var uiLabel = meta ? meta.label : pill.value;
+          if (uiLabel && selectedUiLabels.indexOf(uiLabel) === -1) {
+            selectedUiLabels.push(uiLabel);
+          }
         });
+        var feelingDetails = selectedUiLabels.join(', ');
 
         var successAlert = document.getElementById('feedback-success-message');
         var errorAlert = document.getElementById('feedback-error-message');
@@ -138,6 +169,12 @@
         if (!overall) {
           showFormError('Please enter your Christmas Greetings & Overall Impression in Question 1.');
           if (overallInput) overallInput.focus();
+          return;
+        }
+        if (selectedFeelings.length === 0) {
+          showFormError('Please select at least one feeling in Question 2.');
+          var firstFeeling = feedbackForm.querySelector('input[name="feelings"]');
+          if (firstFeeling) firstFeeling.focus();
           return;
         }
         if (!testimony) {
