@@ -9,15 +9,29 @@
 
   var allSongs = [];
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var previewContainer = document.getElementById('preview-songs-container');
-    if (!previewContainer) return;
-
-    fetch('data/songs.json')
+  function fetchSongsWithRetry(attempt) {
+    return fetch('data/songs.json')
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
       })
+      .catch(function (err) {
+        if (attempt < 2) {
+          return new Promise(function (resolve) {
+            setTimeout(function () {
+              resolve(fetchSongsWithRetry(attempt + 1));
+            }, 450 * (attempt + 1));
+          });
+        }
+        throw err;
+      });
+  }
+
+  function loadSongs() {
+    var previewContainer = document.getElementById('preview-songs-container');
+    if (!previewContainer) return;
+
+    fetchSongsWithRetry(0)
       .then(function (songs) {
         if (!Array.isArray(songs)) return;
 
@@ -31,8 +45,17 @@
       })
       .catch(function (err) {
         console.warn('Could not load data/songs.json:', err);
+        previewContainer.innerHTML =
+          '<div class="wcp-card text-center py-4 mx-auto" style="max-width: 520px;">' +
+            '<p class="mb-2 text-dark">Could not load Christmas songs right now.</p>' +
+            '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill" id="retry-songs-btn">Tap to Retry</button>' +
+          '</div>';
+        var retryBtn = document.getElementById('retry-songs-btn');
+        if (retryBtn) retryBtn.addEventListener('click', loadSongs);
       });
-  });
+  }
+
+  document.addEventListener('DOMContentLoaded', loadSongs);
 
   function renderHomeSwipeSongs(container, items) {
     var numbersNav = document.getElementById('song-numbers-nav');
@@ -73,7 +96,7 @@
       if (scrollLockTimer) clearTimeout(scrollLockTimer);
       scrollLockTimer = setTimeout(function () {
         isProgrammaticScroll = false;
-      }, 650);
+      }, 800);
 
       var isMobile = window.innerWidth < 768;
       var targetLeft = isMobile
@@ -225,17 +248,24 @@
 
   function attachDragToSwipe(track) {
     var isDown = false;
+    var hasDragged = false;
     var startX = 0;
     var startScrollLeft = 0;
 
     track.addEventListener('mousedown', function (e) {
       if (e.target.closest('button, a, .song-lyrics-container.expanded')) return;
       isDown = true;
+      hasDragged = false;
       startX = e.pageX;
       startScrollLeft = track.scrollLeft;
     });
 
     window.addEventListener('mouseup', function () {
+      isDown = false;
+      setTimeout(function () { hasDragged = false; }, 0);
+    });
+
+    track.addEventListener('mouseleave', function () {
       isDown = false;
     });
 
@@ -243,10 +273,19 @@
       if (!isDown) return;
       var delta = e.pageX - startX;
       if (Math.abs(delta) > 6) {
+        hasDragged = true;
         e.preventDefault();
         track.scrollLeft = startScrollLeft - delta * 1.25;
       }
     });
+
+    track.addEventListener('click', function (e) {
+      if (hasDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasDragged = false;
+      }
+    }, true);
   }
 
   function attachDynamicHandlers(container) {
@@ -283,15 +322,31 @@
   function fallbackCopy(text, btn, originalHTML) {
     var textArea = document.createElement('textarea');
     textArea.value = text;
+    textArea.setAttribute('readonly', '');
     textArea.style.position = 'fixed';
-    textArea.style.left = '-9999px';
+    textArea.style.top = '0';
+    textArea.style.left = '0';
+    textArea.style.width = '2em';
+    textArea.style.height = '2em';
+    textArea.style.padding = '0';
+    textArea.style.border = 'none';
+    textArea.style.outline = 'none';
+    textArea.style.boxShadow = 'none';
+    textArea.style.background = 'transparent';
+    textArea.style.opacity = '0';
+    textArea.style.fontSize = '16px';
     document.body.appendChild(textArea);
-    textArea.focus();
+    textArea.focus({ preventScroll: true });
     textArea.select();
     try {
-      document.execCommand('copy');
-      btn.innerHTML = '<i class="bi bi-check2 text-success" aria-hidden="true"></i><span>Copied!</span>';
-      setTimeout(function () { btn.innerHTML = originalHTML; }, 2000);
+      textArea.setSelectionRange(0, textArea.value.length);
+    } catch (_err) {}
+    try {
+      var copied = document.execCommand('copy');
+      if (copied) {
+        btn.innerHTML = '<i class="bi bi-check2 text-success" aria-hidden="true"></i><span>Copied!</span>';
+        setTimeout(function () { btn.innerHTML = originalHTML; }, 2000);
+      }
     } catch (err) {
       console.warn('Fallback copy failed', err);
     }

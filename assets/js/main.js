@@ -136,17 +136,17 @@
 
         // Front-end validation for required sections
         if (!overall) {
-          showFormError('Please enter your Overall Feedback in Section 1.');
+          showFormError('Please enter your Christmas Greetings & Overall Impression in Question 1.');
           if (overallInput) overallInput.focus();
           return;
         }
         if (!testimony) {
-          showFormError('Please share your Testimony in Section 3.');
+          showFormError('Please share your Testimony or Prayer Request in Question 3.');
           if (testimonyInput) testimonyInput.focus();
           return;
         }
         if (!suggestions) {
-          showFormError('Please share what you would like us to improve in Section 4.');
+          showFormError('Please share your suggestions in Question 4.');
           if (suggestionsInput) suggestionsInput.focus();
           return;
         }
@@ -193,20 +193,49 @@
         params.append('timestamp', timestamp);
         params.append('Timestamp', timestamp);
 
-        fetch(GOOGLE_APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'cors',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-          },
-          body: params.toString()
-        })
-        .then(function (res) {
-          if (!res.ok) {
-            throw new Error('Server returned HTTP ' + res.status);
-          }
-          return res.text();
-        })
+        function postFeedbackWithRetry(attempt) {
+          var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+          var fetchOptions = {
+            method: 'POST',
+            mode: 'cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: params.toString()
+          };
+          if (controller) fetchOptions.signal = controller.signal;
+
+          return fetch(GOOGLE_APPS_SCRIPT_URL, fetchOptions)
+            .then(function (res) {
+              if (timeoutId) clearTimeout(timeoutId);
+              if (res.status === 429 || res.status >= 500) {
+                var retryErr = new Error('Server busy (HTTP ' + res.status + ')');
+                retryErr.retryable = true;
+                throw retryErr;
+              }
+              if (!res.ok) {
+                throw new Error('Server returned HTTP ' + res.status);
+              }
+              return res.text();
+            })
+            .catch(function (err) {
+              if (timeoutId) clearTimeout(timeoutId);
+              var isTimeoutOrNetwork = err && (err.name === 'AbortError' || err instanceof TypeError || err.retryable);
+              if (isTimeoutOrNetwork && attempt < 2) {
+                var jitterMs = 600 + Math.floor(Math.random() * 800) + attempt * 500;
+                return new Promise(function (resolve) {
+                  setTimeout(function () {
+                    resolve(postFeedbackWithRetry(attempt + 1));
+                  }, jitterMs);
+                });
+              }
+              throw err;
+            });
+        }
+
+        postFeedbackWithRetry(0)
         .then(function (text) {
           var trimmed = (text || '').trim();
           if (trimmed === 'Success') {
@@ -228,7 +257,10 @@
         .catch(function (err) {
           console.error('Feedback submission error:', err);
           if (successAlert) successAlert.classList.add('d-none');
-          showFormError('Unable to save feedback to Google Sheets (' + (err.message || 'Network error') + '). Your responses have been kept below. Please check your connection and click Submit again.');
+          var errLabel = (err && err.name === 'AbortError')
+            ? 'Request timed out'
+            : ((err && err.message) || 'Network error');
+          showFormError('Unable to save feedback to Google Sheets (' + errLabel + '). Your responses have been kept below. Please check your connection and click Submit again.');
           // Form is intentionally NOT reset here so the visitor never loses their entered text
         })
         .finally(function () {
@@ -248,6 +280,7 @@
 
       // 5 December 2026, 9:30 AM IST (Asia/Kolkata, UTC+05:30)
       var targetDate = new Date('2026-12-05T09:30:00+05:30').getTime();
+      var countdownTimerId = null;
 
       function updateCountdown() {
         var now = new Date().getTime();
@@ -256,7 +289,11 @@
         if (diff <= 0) {
           setAllCountdown('00', '00', '00', '00');
           var statusEls = document.querySelectorAll('.countdown-status-text');
-          statusEls.forEach(function (el) { el.textContent = 'Youth Christmas Celebration is Live Today! Merry Christmas!'; });
+          statusEls.forEach(function (el) { el.textContent = 'Live Today \u2022 Merry Christmas!'; });
+          if (countdownTimerId) {
+            clearInterval(countdownTimerId);
+            countdownTimerId = null;
+          }
           return;
         }
 
@@ -290,15 +327,19 @@
       }
 
       updateCountdown();
-      setInterval(updateCountdown, 1000);
+      if (targetDate - new Date().getTime() > 0) {
+        countdownTimerId = setInterval(updateCountdown, 1000);
+      }
     }
 
     initCountdown();
 
     // 6. Scroll Reveal Motion Controller (Intersection Observer)
+    var revealObserver = null;
+
     function initScrollReveal() {
       var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var targets = document.querySelectorAll('.reveal-on-scroll, .wcp-card, .song-card, .hero-verse-box');
+      var targets = document.querySelectorAll('.reveal-on-scroll, .wcp-card, .hero-verse-box');
 
       if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         targets.forEach(function (el) {
@@ -307,23 +348,29 @@
         return;
       }
 
-      var observer = new IntersectionObserver(function (entries, obs) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            obs.unobserve(entry.target);
-          }
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: '0px 0px -30px 0px'
         });
-      }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -30px 0px'
-      });
+      }
 
       targets.forEach(function (el) {
+        if (el.classList.contains('revealed') || el.getAttribute('data-reveal-bound') === '1') {
+          return;
+        }
+        el.setAttribute('data-reveal-bound', '1');
         if (!el.classList.contains('reveal-on-scroll')) {
           el.classList.add('reveal-on-scroll');
         }
-        observer.observe(el);
+        revealObserver.observe(el);
       });
     }
 
@@ -404,7 +451,15 @@
       var spark = document.getElementById('xmas-pen-spark');
       var rafId = null;
       var dismissTimer = null;
+      var failsafeTimer = null;
       var dismissed = false;
+
+      function onIntroKeydown(e) {
+        if (!dismissed && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
+          if (e.key === ' ') e.preventDefault();
+          dismissIntro();
+        }
+      }
 
       function dismissIntro() {
         if (dismissed) return;
@@ -417,15 +472,24 @@
           clearTimeout(dismissTimer);
           dismissTimer = null;
         }
+        if (failsafeTimer) {
+          clearTimeout(failsafeTimer);
+          failsafeTimer = null;
+        }
+        document.removeEventListener('keydown', onIntroKeydown);
         intro.classList.add('fade-out');
+        intro.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('xmas-intro-active');
         replayHeroTypography();
       }
 
+      intro.addEventListener('click', dismissIntro);
+      document.addEventListener('keydown', onIntroKeydown);
+      failsafeTimer = setTimeout(dismissIntro, 4500);
+
       if (!maskStrokes.length && !sparkPaths.length) {
         wrap.classList.add('is-ready');
         dismissTimer = setTimeout(dismissIntro, 3000);
-        intro.addEventListener('click', dismissIntro);
         return;
       }
 
@@ -468,7 +532,6 @@
       if (prefersReducedMotion) {
         revealAllImmediate();
         dismissTimer = setTimeout(dismissIntro, 1800);
-        intro.addEventListener('click', dismissIntro);
         return;
       }
 
@@ -566,13 +629,6 @@
       } else {
         setTimeout(launchOnceReady, 80);
       }
-
-      intro.addEventListener('click', dismissIntro);
-      document.addEventListener('keydown', function (e) {
-        if (!dismissed && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
-          dismissIntro();
-        }
-      });
     }
 
     initThreeSecondIntro();

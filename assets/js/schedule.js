@@ -7,15 +7,29 @@
 (function () {
   'use strict';
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var tableBody = document.getElementById('schedule-table-body');
-    if (!tableBody) return;
-
-    fetch('data/schedule.json')
+  function fetchScheduleWithRetry(attempt) {
+    return fetch('data/schedule.json')
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
       })
+      .catch(function (err) {
+        if (attempt < 2) {
+          return new Promise(function (resolve) {
+            setTimeout(function () {
+              resolve(fetchScheduleWithRetry(attempt + 1));
+            }, 450 * (attempt + 1));
+          });
+        }
+        throw err;
+      });
+  }
+
+  function loadSchedule() {
+    var tableBody = document.getElementById('schedule-table-body');
+    if (!tableBody) return;
+
+    fetchScheduleWithRetry(0)
       .then(function (items) {
         if (!Array.isArray(items) || items.length === 0) return;
 
@@ -31,8 +45,17 @@
       })
       .catch(function (err) {
         console.warn('Could not load data/schedule.json:', err);
+        tableBody.innerHTML =
+          '<tr><td colspan="3" class="text-center py-4">' +
+            '<span class="text-muted me-2">Unable to load schedule.</span>' +
+            '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill" id="retry-schedule-btn">Retry</button>' +
+          '</td></tr>';
+        var retryBtn = document.getElementById('retry-schedule-btn');
+        if (retryBtn) retryBtn.addEventListener('click', loadSchedule);
       });
-  });
+  }
+
+  document.addEventListener('DOMContentLoaded', loadSchedule);
 
   function renderScheduleTable(tableBody, items) {
     tableBody.innerHTML = '';

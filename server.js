@@ -1,9 +1,12 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
-const PORT = process.env.PORT || 3001;
-const ROOT_DIR = __dirname;
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || '0.0.0.0';
+const ROOT_DIR = path.resolve(__dirname);
+const REFRESH_CHECK_MS = 5000;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -22,57 +25,372 @@ const MIME_TYPES = {
   '.otf': 'font/otf'
 };
 
-const server = http.createServer((req, res) => {
-  // CORS & caching headers for local development
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg']);
+const MUTABLE_EXTS = new Set(['.html', '.css', '.js', '.json']);
+const PUBLIC_TOP_DIRS = new Set(['assets', 'data', 'pages']);
+const MAX_MISSING_CACHE = 512;
 
-  let safePath = decodeURI(req.url.split('?')[0]);
-  if (safePath === '/' || safePath === '') {
-    safePath = '/index.html';
+const assetCache = new Map();
+const missingCache = new Map();
+
+const ERR_400_BUF = Buffer.from('400 Bad Request');
+const ERR_404_BUF = Buffer.from('404 Not Found');
+const ERR_405_BUF = Buffer.from('405 Method Not Allowed');
+const ERR_500_BUF = Buffer.from('500 Internal Server Error');
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isAllowedPublicPath(resolvedPath) {
+  if (resolvedPath === ROOT_DIR || !resolvedPath.startsWith(ROOT_DIR + path.sep)) {
+    return false;
   }
-
-  // Prevent directory traversal
-  const filePath = path.normalize(path.join(ROOT_DIR, safePath));
-  if (!filePath.startsWith(ROOT_DIR)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain' });
-    return res.end('403 Forbidden');
+  const rel = path.relative(ROOT_DIR, resolvedPath);
+  const parts = rel.split(path.sep);
+  if (parts.some((p) => !p || p.startsWith('.'))) {
+    return false;
   }
+  if (parts.length === 1) {
+    return parts[0] === 'index.html';
+  }
+  return PUBLIC_TOP_DIRS.has(parts[0]);
+}
 
-  fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
-      // Try appending .html
-      const htmlPath = filePath + '.html';
-      if (fs.existsSync(htmlPath)) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
-        return fs.createReadStream(htmlPath).pipe(res);
-      }
+function buildCacheEntry(filePath, stats, rawBuf) {
+  const ext = path.extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const etag = `W/"${stats.size.toString(16)}-${Math.trunc(stats.mtimeMs).toString(16)}"`;
+  let gzip = null;
+  let br = null;
 
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=UTF-8' });
-      return res.end(`
-        <!DOCTYPE html>
-        <html>
-        <head><title>404 Not Found</title></head>
-        <body style="font-family:sans-serif; text-align:center; padding:50px;">
-          <h2>404 - Page Not Found</h2>
-          <p>Requested: <code>${safePath}</code></p>
-          <a href="/">Return to Home</a>
-        </body>
-        </html>
-      `);
+  if (COMPRESSIBLE_EXTS.has(ext) && rawBuf.length >= 256) {
+    gzip = zlib.gzipSync(rawBuf, { level: 6 });
+    if (typeof zlib.brotliCompressSync === 'function') {
+      br = zlib.brotliCompressSync(rawBuf, {
+        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 }
+      });
     }
+  }
 
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  return {
+    filePath,
+    ext,
+    contentType,
+    raw: rawBuf,
+    gzip,
+    br,
+    etag,
+    lastModified: stats.mtime.toUTCString(),
+    mtimeMs: stats.mtimeMs,
+    checkedAt: Date.now(),
+    isMutable: MUTABLE_EXTS.has(ext)
+  };
+}
 
-    res.writeHead(200, { 'Content-Type': contentType });
-    fs.createReadStream(filePath).pipe(res);
+function preloadDirectory(dirPath) {
+  let entries;
+  try {
+    entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  } catch (_err) {
+    return;
+  }
+
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      preloadDirectory(fullPath);
+    } else if (entry.isFile() && isAllowedPublicPath(fullPath)) {
+      try {
+        const stats = fs.statSync(fullPath);
+        const raw = fs.readFileSync(fullPath);
+        assetCache.set(fullPath, buildCacheEntry(fullPath, stats, raw));
+      } catch (_err) {
+        // Ignore transient unreadable files during startup scan
+      }
+    }
+  }
+}
+
+function preloadPublicAssets() {
+  const indexPath = path.join(ROOT_DIR, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    const stats = fs.statSync(indexPath);
+    assetCache.set(indexPath, buildCacheEntry(indexPath, stats, fs.readFileSync(indexPath)));
+  }
+  for (const dir of PUBLIC_TOP_DIRS) {
+    preloadDirectory(path.join(ROOT_DIR, dir));
+  }
+}
+
+const FAVICON_FALLBACK_PATH = path.join(ROOT_DIR, 'assets', 'images', 'csi-logo.png');
+
+function sendTextError(res, method, statusCode, bodyBuf, extraHeaders) {
+  const headers = Object.assign({
+    'Content-Type': 'text/plain; charset=UTF-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Length': bodyBuf.length
+  }, extraHeaders || {});
+  res.writeHead(statusCode, headers);
+  return method === 'HEAD' ? res.end() : res.end(bodyBuf);
+}
+
+function sendNotFoundHtml(res, method, displayPath) {
+  const safeDisplayPath = escapeHtml(displayPath);
+  const body = Buffer.from(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>404 Not Found</title></head>' +
+    '<body style="font-family:sans-serif;text-align:center;padding:50px;">' +
+    '<h2>404 - Page Not Found</h2>' +
+    `<p>Requested: <code>${safeDisplayPath}</code></p>` +
+    '<a href="/">Return to Home</a></body></html>'
+  );
+  res.writeHead(404, {
+    'Content-Type': 'text/html; charset=UTF-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Length': body.length
+  });
+  return method === 'HEAD' ? res.end() : res.end(body);
+}
+
+function getCandidatePaths(urlPath) {
+  if (urlPath === '/favicon.ico' && assetCache.has(FAVICON_FALLBACK_PATH)) {
+    return [FAVICON_FALLBACK_PATH];
+  }
+  const normalized = path.posix.normalize(urlPath);
+  const relPath = normalized.replace(/^\/+/, '');
+  const exactPath = path.resolve(ROOT_DIR, relPath);
+  const candidates = [];
+
+  if (isAllowedPublicPath(exactPath)) {
+    candidates.push(exactPath);
+  }
+  if (!path.extname(exactPath)) {
+    const htmlPath = exactPath + '.html';
+    if (isAllowedPublicPath(htmlPath)) {
+      candidates.push(htmlPath);
+    }
+  }
+  return candidates;
+}
+
+function rememberMissing(key) {
+  if (missingCache.size >= MAX_MISSING_CACHE) {
+    const oldestKey = missingCache.keys().next().value;
+    if (oldestKey !== undefined) missingCache.delete(oldestKey);
+  }
+  missingCache.set(key, Date.now() + REFRESH_CHECK_MS);
+}
+
+function resolveUncachedAsync(candidates, index, callback) {
+  if (index >= candidates.length) {
+    return callback(null, null);
+  }
+  const candidate = candidates[index];
+  const missExpires = missingCache.get(candidate);
+  if (missExpires && missExpires > Date.now()) {
+    return resolveUncachedAsync(candidates, index + 1, callback);
+  }
+
+  fs.stat(candidate, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
+      rememberMissing(candidate);
+      return resolveUncachedAsync(candidates, index + 1, callback);
+    }
+    fs.readFile(candidate, (readErr, rawBuf) => {
+      if (readErr) {
+        return callback(readErr, null);
+      }
+      const entry = buildCacheEntry(candidate, stats, rawBuf);
+      missingCache.delete(candidate);
+      assetCache.set(candidate, entry);
+      callback(null, entry);
+    });
+  });
+}
+
+function getCacheControl(entry, hasVersionQuery) {
+  if (entry.ext === '.woff' || entry.ext === '.woff2' || entry.ext === '.ttf' || entry.ext === '.otf' ||
+      entry.ext === '.png' || entry.ext === '.jpg' || entry.ext === '.jpeg' || entry.ext === '.gif' || entry.ext === '.ico') {
+    return 'public, max-age=86400, stale-while-revalidate=604800';
+  }
+  if ((entry.ext === '.css' || entry.ext === '.js') && hasVersionQuery) {
+    return 'public, max-age=86400, immutable';
+  }
+  if (entry.ext === '.css' || entry.ext === '.js') {
+    return 'public, max-age=300, must-revalidate';
+  }
+  return 'public, max-age=30, must-revalidate';
+}
+
+function refreshEntryIfNeeded(entry, callback) {
+  const now = Date.now();
+  if (!entry.isMutable || (now - entry.checkedAt) < REFRESH_CHECK_MS) {
+    return callback(null, entry);
+  }
+  entry.checkedAt = now;
+
+  fs.stat(entry.filePath, (statErr, stats) => {
+    if (statErr || !stats.isFile()) {
+      assetCache.delete(entry.filePath);
+      return callback(statErr || new Error('Missing file'), null);
+    }
+    if (Math.trunc(stats.mtimeMs) === Math.trunc(entry.mtimeMs) && stats.size === entry.raw.length) {
+      return callback(null, entry);
+    }
+    fs.readFile(entry.filePath, (readErr, rawBuf) => {
+      if (readErr) return callback(null, entry);
+      const updated = buildCacheEntry(entry.filePath, stats, rawBuf);
+      assetCache.set(entry.filePath, updated);
+      callback(null, updated);
+    });
+  });
+}
+
+function sendEntry(req, res, entry, hasVersionQuery) {
+  const headers = {
+    'Content-Type': entry.contentType,
+    'Cache-Control': getCacheControl(entry, hasVersionQuery),
+    'ETag': entry.etag,
+    'Last-Modified': entry.lastModified,
+    'Access-Control-Allow-Origin': '*',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin'
+  };
+
+  if (entry.gzip || entry.br) {
+    headers['Vary'] = 'Accept-Encoding';
+  }
+
+  const ifNoneMatch = req.headers['if-none-match'];
+  if (ifNoneMatch && ifNoneMatch.split(',').some((tag) => tag.trim() === entry.etag)) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  let body = entry.raw;
+  if (entry.br && /\bbr\b/i.test(acceptEncoding)) {
+    body = entry.br;
+    headers['Content-Encoding'] = 'br';
+  } else if (entry.gzip && /\bgzip\b/i.test(acceptEncoding)) {
+    body = entry.gzip;
+    headers['Content-Encoding'] = 'gzip';
+  }
+
+  headers['Content-Length'] = body.length;
+  res.writeHead(200, headers);
+  if (req.method === 'HEAD') {
+    return res.end();
+  }
+  res.end(body);
+}
+
+preloadPublicAssets();
+
+const server = http.createServer((req, res) => {
+  const method = (req.method || 'GET').toUpperCase();
+  if (method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+      'Access-Control-Max-Age': '86400'
+    });
+    return res.end();
+  }
+
+  if (method !== 'GET' && method !== 'HEAD') {
+    return sendTextError(res, method, 405, ERR_405_BUF, { 'Allow': 'GET, HEAD, OPTIONS' });
+  }
+
+  const rawUrl = req.url || '/';
+  const qIndex = rawUrl.indexOf('?');
+  const rawPath = qIndex === -1 ? rawUrl : rawUrl.slice(0, qIndex);
+  const hasVersionQuery = qIndex !== -1 && /[?&]v=/.test(rawUrl.slice(qIndex));
+
+  if (rawPath === '/healthz') {
+    const payload = Buffer.from(JSON.stringify({ status: 'ok', cachedAssets: assetCache.size }));
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': payload.length
+    });
+    return method === 'HEAD' ? res.end() : res.end(payload);
+  }
+
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(rawPath);
+  } catch (_err) {
+    return sendTextError(res, method, 400, ERR_400_BUF);
+  }
+
+  if (decodedPath.includes('\0')) {
+    return sendTextError(res, method, 400, ERR_400_BUF);
+  }
+
+  const cleanPath = (decodedPath === '/' || decodedPath === '') ? '/index.html' : decodedPath;
+  const candidates = getCandidatePaths(cleanPath);
+
+  if (candidates.length === 0) {
+    return sendNotFoundHtml(res, method, cleanPath);
+  }
+
+  // Zero-syscalls hot path: serve directly from preloaded in-memory assetCache
+  for (let i = 0; i < candidates.length; i++) {
+    const cached = assetCache.get(candidates[i]);
+    if (cached) {
+      return refreshEntryIfNeeded(cached, (err, entry) => {
+        if (err || !entry) {
+          return sendTextError(res, method, 404, ERR_404_BUF);
+        }
+        sendEntry(req, res, entry, hasVersionQuery);
+      });
+    }
+  }
+
+  // Asynchronous stat + read fallback with 5s negative cache (prevents blocking 404 floods)
+  resolveUncachedAsync(candidates, 0, (err, entry) => {
+    if (err) {
+      return sendTextError(res, method, 500, ERR_500_BUF);
+    }
+    if (!entry) {
+      return sendNotFoundHtml(res, method, cleanPath);
+    }
+    sendEntry(req, res, entry, hasVersionQuery);
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server started successfully on port ${PORT}`);
-  console.log(`Local access:   http://localhost:${PORT}`);
-  console.log(`IP access:      http://127.0.0.1:${PORT}`);
+// High-concurrency socket configuration for 500+ concurrent event attendees
+// (500 browsers * up to 6 HTTP/1.1 keep-alive connections = 3000 + headroom)
+server.maxConnections = 6000;
+server.keepAliveTimeout = 15000;
+server.headersTimeout = 20000;
+server.requestTimeout = 30000;
+
+server.on('clientError', (err, socket) => {
+  if (err.code === 'ECONNRESET' || !socket.writable) return;
+  socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
 });
 
+function shutdown() {
+  server.close(() => process.exit(0));
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
+if (require.main === module) {
+  server.listen({ port: PORT, host: HOST, backlog: 2048 }, () => {
+    console.log(`Server started successfully on ${HOST}:${PORT} (${assetCache.size} assets cached in memory)`);
+  });
+}
+
+module.exports = { server, assetCache };

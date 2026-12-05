@@ -32,12 +32,26 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    fetch('data/retreat.json')
+  function fetchRetreatWithRetry(attempt) {
+    return fetch('data/retreat.json')
       .then(function (response) {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         return response.json();
       })
+      .catch(function (err) {
+        if (attempt < 2) {
+          return new Promise(function (resolve) {
+            setTimeout(function () {
+              resolve(fetchRetreatWithRetry(attempt + 1));
+            }, 450 * (attempt + 1));
+          });
+        }
+        throw err;
+      });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    fetchRetreatWithRetry(0)
       .then(function (retreat) {
         if (!retreat) return;
         applyContent('[data-retreat="title"]', retreat.title);
