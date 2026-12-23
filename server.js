@@ -449,38 +449,99 @@ async function handleRegistrationPost(req, res) {
     return sendJson(res, 400, { ok: false, error: 'Please check your registration details and try again.' });
   }
 
+  const ALLOWED_RELATIONSHIPS = new Set(['Husband', 'Wife', 'Son', 'Daughter', 'Other']);
+  const ALLOWED_MARITAL_STATUS = new Set(['Married', 'Unmarried']);
+
+  function validateDob(value) {
+    const str = String(value || '').trim();
+    if (!/^\d{2}-\d{2}-\d{4}$/.test(str)) return 'Date of birth must be in DD-MM-YYYY format.';
+    const [dStr, mStr, yStr] = str.split('-');
+    const day = parseInt(dStr, 10);
+    const month = parseInt(mStr, 10);
+    const year = parseInt(yStr, 10);
+    if (year < 1900) return 'Enter a valid year (1900 or later).';
+    if (month < 1 || month > 12) return 'Enter a valid month (01–12).';
+    const candidate = new Date(year, month - 1, day);
+    if (candidate.getFullYear() !== year || candidate.getMonth() !== month - 1 || candidate.getDate() !== day) {
+      return 'Enter a valid calendar date.';
+    }
+    const now = new Date();
+    const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+    const todayNum = ist.getFullYear() * 10000 + (ist.getMonth() + 1) * 100 + ist.getDate();
+    if (year * 10000 + month * 100 + day > todayNum) {
+      return 'Date of birth cannot be in the future.';
+    }
+    return '';
+  }
+
   const submissionId = String(data.submissionId || '').trim().slice(0, 80);
   const fullName = String(data.fullName || '').trim().slice(0, 140);
+  const dob = String(data.dob || '').trim().slice(0, 10);
   const mobile = normalizeIndianMobile(data.mobile);
   const email = String(data.email || '').trim().slice(0, 160);
   const location = String(data.location || '').trim().slice(0, 240);
-  const attendees = parseInt(data.attendees, 10);
-  const notes = String(data.notes || '').trim().slice(0, 600);
+  const maritalStatus = String(data.maritalStatus || '').trim();
 
   if (!fullName) {
     return sendJson(res, 400, { ok: false, error: 'Full Name is required.' });
   }
+  const dobErr = validateDob(dob);
+  if (dobErr) {
+    return sendJson(res, 400, { ok: false, error: dobErr });
+  }
   if (!/^[6-9]\d{9}$/.test(mobile)) {
     return sendJson(res, 400, { ok: false, error: 'Please enter a valid 10-digit Indian mobile number.' });
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email) {
+    return sendJson(res, 400, { ok: false, error: 'Email ID is required.' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return sendJson(res, 400, { ok: false, error: 'Please enter a valid Email ID.' });
   }
   if (!location) {
-    return sendJson(res, 400, { ok: false, error: 'Church / Village / Location is required.' });
+    return sendJson(res, 400, { ok: false, error: 'Location is required.' });
   }
-  if (Number.isNaN(attendees) || attendees < 1 || attendees > 100) {
-    return sendJson(res, 400, { ok: false, error: 'Number of Attendees must be between 1 and 100.' });
+  if (!ALLOWED_MARITAL_STATUS.has(maritalStatus)) {
+    return sendJson(res, 400, { ok: false, error: 'Please select Married or Unmarried.' });
   }
 
+  let familyMembers = [];
+  if (maritalStatus === 'Married' && data.familyMembers) {
+    let parsedMembers = [];
+    try {
+      parsedMembers = typeof data.familyMembers === 'string' ? JSON.parse(data.familyMembers) : data.familyMembers;
+    } catch (_err) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid family members data.' });
+    }
+    if (!Array.isArray(parsedMembers) || parsedMembers.length > 25) {
+      return sendJson(res, 400, { ok: false, error: 'Invalid family members list.' });
+    }
+    for (let i = 0; i < parsedMembers.length; i++) {
+      const m = parsedMembers[i] || {};
+      const mName = String(m.fullName || '').trim().slice(0, 140);
+      const mRel = String(m.relationship || '').trim();
+      const mDob = String(m.dob || '').trim().slice(0, 10);
+      if (!mName) return sendJson(res, 400, { ok: false, error: 'Family member full name is required.' });
+      if (!ALLOWED_RELATIONSHIPS.has(mRel)) return sendJson(res, 400, { ok: false, error: 'Invalid family member relationship.' });
+      const mDobErr = validateDob(mDob);
+      if (mDobErr) return sendJson(res, 400, { ok: false, error: 'Family member date of birth: ' + mDobErr });
+      familyMembers.push({ fullName: mName, relationship: mRel, dob: mDob });
+    }
+  }
+
+  const totalAttendees = 1 + familyMembers.length;
+
   const formParams = new URLSearchParams();
+  formParams.append('type', 'registration');
   formParams.append('submissionId', submissionId);
   formParams.append('fullName', fullName);
+  formParams.append('dob', dob);
   formParams.append('mobile', mobile);
   formParams.append('email', email);
   formParams.append('location', location);
-  formParams.append('attendees', String(attendees));
-  formParams.append('notes', notes);
+  formParams.append('maritalStatus', maritalStatus);
+  formParams.append('totalAttendees', String(totalAttendees));
+  formParams.append('familyMembers', JSON.stringify(familyMembers));
 
   try {
     const upstream = await forwardFormToUrl(scriptUrl, formParams.toString(), 5);
@@ -502,9 +563,7 @@ async function handleRegistrationPost(req, res) {
     if (trimmed === 'Success') {
       return sendJson(res, 200, { ok: true, message: 'Registration saved.' });
     }
-    if (/already registered/i.test(trimmed)) {
-      return sendJson(res, 409, { ok: false, error: trimmed });
-    }
+    // Never reject duplicate mobile numbers; propagate any genuine validation error cleanly
     console.error('[registration] Unexpected upstream response:', trimmed);
     return sendJson(res, 502, {
       ok: false,

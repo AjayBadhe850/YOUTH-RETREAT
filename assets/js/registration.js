@@ -1,13 +1,18 @@
 /**
  * CSI Wesley Church Palliwada — Christmas Celebration 2026
- * Registration Popup Controller (Matches the working Feedback Google Apps Script architecture)
- * Sends type="registration" via URLSearchParams POST (mode: 'cors') with retry & duplicate protection.
+ * Registration Popup Controller
+ * - Compact two-column layout with DOB (DD-MM-YYYY), Marital Status, & dynamic Family Members
+ * - Allows multiple registrations with the same mobile number/email
+ * - Prevents accidental duplicate submissions using a unique Submission ID + in-flight lock
+ * - Sends type="registration" via URLSearchParams POST (mode: 'cors') to unified Google Apps Script
  */
 
 (function () {
   'use strict';
 
   var GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjznCHfJMBRZzRNi41UZVPUJyX3qrH45llen3PNluVEzValH8R9P5d8aZcnmGTJgyNIw/exec';
+  var MAX_FAMILY_MEMBERS = 25;
+  var ALLOWED_RELATIONSHIPS = ['Husband', 'Wife', 'Son', 'Daughter', 'Other'];
 
   /* ---------- Pinevale liquid-edge spline math (exact port of liquidEdge.ts) ---------- */
   var EDGE_K = 213;
@@ -103,6 +108,7 @@
     return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
   }
 
+  /* ---------- Utilities: IDs, Mobile, DOB Formatting & Validation ---------- */
   function createSubmissionId() {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') {
       return 'sub-' + window.crypto.randomUUID();
@@ -118,6 +124,89 @@
       digits = digits.slice(1);
     }
     return digits;
+  }
+
+  function formatDobDigits(rawDigits) {
+    var digits = String(rawDigits || '').replace(/\D/g, '').slice(0, 8);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return digits.slice(0, 2) + '-' + digits.slice(2);
+    return digits.slice(0, 2) + '-' + digits.slice(2, 4) + '-' + digits.slice(4);
+  }
+
+  function getTodayIstParts() {
+    var now = new Date();
+    // Convert current UTC epoch to IST (UTC+05:30)
+    var ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+    return {
+      year: ist.getFullYear(),
+      month: ist.getMonth() + 1,
+      day: ist.getDate()
+    };
+  }
+
+  function validateDob(value) {
+    var str = String(value || '').trim();
+    if (!str) return 'Enter date of birth (DD-MM-YYYY).';
+    if (!/^\d{2}-\d{2}-\d{4}$/.test(str)) {
+      return 'Use DD-MM-YYYY format.';
+    }
+    var parts = str.split('-');
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+
+    if (year < 1900) return 'Enter a valid year (1900 or later).';
+    if (month < 1 || month > 12) return 'Enter a valid month (01–12).';
+
+    var candidate = new Date(year, month - 1, day);
+    if (
+      candidate.getFullYear() !== year ||
+      candidate.getMonth() !== month - 1 ||
+      candidate.getDate() !== day
+    ) {
+      return 'Enter a valid calendar date.';
+    }
+
+    var today = getTodayIstParts();
+    var candidateNum = year * 10000 + month * 100 + day;
+    var todayNum = today.year * 10000 + today.month * 100 + today.day;
+    if (candidateNum > todayNum) {
+      return 'Date of birth cannot be in the future.';
+    }
+    return '';
+  }
+
+  function bindDobInputFormatting(input, onAfterChange) {
+    if (!input) return;
+    var prevValue = input.value || '';
+
+    input.addEventListener('input', function (e) {
+      var raw = String(input.value || '');
+      var isDeleting = e && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward');
+      var digitsOnly = raw.replace(/\D/g, '').slice(0, 8);
+      var formatted;
+
+      // Avoid fighting the user when backspacing across a hyphen
+      if (isDeleting && raw.length < prevValue.length && /^\d{2}$|^\d{2}-\d{2}$/.test(raw)) {
+        formatted = raw;
+      } else {
+        formatted = formatDobDigits(digitsOnly);
+      }
+
+      if (input.value !== formatted) {
+        input.value = formatted;
+      }
+      prevValue = input.value;
+      if (typeof onAfterChange === 'function') onAfterChange();
+    });
+
+    input.addEventListener('blur', function () {
+      var digitsOnly = String(input.value || '').replace(/\D/g, '').slice(0, 8);
+      if (digitsOnly.length === 8) {
+        input.value = formatDobDigits(digitsOnly);
+      }
+      prevValue = input.value;
+    });
   }
 
   function shakeElement(el) {
@@ -164,17 +253,13 @@
     });
   }
 
-  function setFieldError(fieldKey, message) {
-    var wrapper = document.querySelector('[data-pv-field="' + fieldKey + '"]');
-    var errEl = document.getElementById('pv-err-' + fieldKey);
-    var input = wrapper ? wrapper.querySelector('input, textarea') : null;
-
+  function setWrapperError(wrapper, errEl, inputEl, message) {
     if (wrapper) {
       if (message) wrapper.classList.add('pv-field--err');
       else wrapper.classList.remove('pv-field--err');
     }
-    if (input) {
-      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (inputEl) {
+      inputEl.setAttribute('aria-invalid', message ? 'true' : 'false');
     }
     if (errEl) {
       errEl.textContent = message || '';
@@ -184,9 +269,21 @@
     }
   }
 
+  function setFieldError(fieldKey, message) {
+    var wrapper = document.querySelector('[data-pv-field="' + fieldKey + '"]');
+    var errEl = document.getElementById('pv-err-' + fieldKey);
+    var input = wrapper ? wrapper.querySelector('input:not([type="radio"]), select, textarea') : null;
+    setWrapperError(wrapper, errEl, input, message);
+  }
+
   function clearAllErrors() {
-    ['fullName', 'mobile', 'email', 'location', 'attendees', 'notes'].forEach(function (key) {
+    ['fullName', 'dob', 'mobile', 'email', 'location', 'maritalStatus'].forEach(function (key) {
       setFieldError(key, '');
+    });
+    document.querySelectorAll('#pv-family-list .pv-field').forEach(function (wrapper) {
+      var errEl = wrapper.querySelector('.pv-field__err');
+      var input = wrapper.querySelector('input, select');
+      setWrapperError(wrapper, errEl, input, '');
     });
     var alertBox = document.getElementById('registration-error-message');
     if (alertBox) alertBox.classList.add('d-none');
@@ -201,11 +298,18 @@
     initParallax(card);
 
     var nameInput = document.getElementById('reg-full-name');
+    var dobInput = document.getElementById('reg-dob');
     var mobileInput = document.getElementById('reg-mobile');
     var emailInput = document.getElementById('reg-email');
     var locationInput = document.getElementById('reg-location');
-    var attendeesInput = document.getElementById('reg-attendees');
-    var notesInput = document.getElementById('reg-notes');
+    var marriedRadio = document.getElementById('reg-marital-married');
+    var unmarriedRadio = document.getElementById('reg-marital-unmarried');
+    var maritalRadios = form.querySelectorAll('input[name="maritalStatus"]');
+
+    var familySection = document.getElementById('pv-family-section');
+    var familyList = document.getElementById('pv-family-list');
+    var addMemberBtn = document.getElementById('pv-add-member-btn');
+    var totalAttendeesEl = document.getElementById('pv-total-attendees');
 
     var submitBtn = document.getElementById('registration-submit-btn');
     var submitLabel = submitBtn ? submitBtn.querySelector('.pv-btn__label') : null;
@@ -219,11 +323,241 @@
     var closeBtn = document.getElementById('pv-modal-close-btn');
     var widePanelPath = document.getElementById('pv-wide-panel-path');
     var swapOverlayPath = document.getElementById('pv-swap-overlay-path');
+
     var lastFocusedEl = null;
     var isSwapping = false;
+    var isSubmitting = false;
+    var currentSubmissionId = createSubmissionId();
+    var memberSeq = 0;
 
     if (widePanelPath) {
       widePanelPath.setAttribute('d', restPath(0));
+    }
+
+    function getSelectedMaritalStatus() {
+      if (marriedRadio && marriedRadio.checked) return 'Married';
+      if (unmarriedRadio && unmarriedRadio.checked) return 'Unmarried';
+      return '';
+    }
+
+    function updateTotalAttendees() {
+      var status = getSelectedMaritalStatus();
+      var memberCount = (status === 'Married' && familyList)
+        ? familyList.querySelectorAll('.pv-member-card').length
+        : 0;
+      var total = 1 + memberCount;
+      if (totalAttendeesEl) {
+        totalAttendeesEl.textContent = String(total);
+      }
+      if (addMemberBtn) {
+        addMemberBtn.disabled = memberCount >= MAX_FAMILY_MEMBERS;
+      }
+      return total;
+    }
+
+    function renumberFamilyCards() {
+      if (!familyList) return;
+      var cards = familyList.querySelectorAll('.pv-member-card');
+      cards.forEach(function (memberCard, idx) {
+        var lbl = memberCard.querySelector('.pv-member-card__label');
+        if (lbl) lbl.textContent = 'Family Member ' + (idx + 1);
+        var rmBtn = memberCard.querySelector('.pv-remove-member-btn');
+        if (rmBtn) rmBtn.setAttribute('aria-label', 'Remove family member ' + (idx + 1));
+      });
+    }
+
+    function syncMaritalStatusUI() {
+      var status = getSelectedMaritalStatus();
+      var showFamily = status === 'Married';
+      if (familySection) {
+        familySection.classList.toggle('d-none', !showFamily);
+        familySection.setAttribute('aria-hidden', showFamily ? 'false' : 'true');
+      }
+      if (!showFamily && familyList) {
+        familyList.querySelectorAll('.pv-field--err').forEach(function (w) {
+          var errEl = w.querySelector('.pv-field__err');
+          var input = w.querySelector('input, select');
+          setWrapperError(w, errEl, input, '');
+        });
+      }
+      updateTotalAttendees();
+    }
+
+    function addFamilyMemberCard(focusNew) {
+      if (!familyList) return;
+      if (familyList.querySelectorAll('.pv-member-card').length >= MAX_FAMILY_MEMBERS) return;
+
+      memberSeq += 1;
+      var uid = String(memberSeq);
+      var memberCard = document.createElement('div');
+      memberCard.className = 'pv-member-card';
+      memberCard.setAttribute('data-member-uid', uid);
+
+      var head = document.createElement('div');
+      head.className = 'pv-member-card__head';
+
+      var labelSpan = document.createElement('span');
+      labelSpan.className = 'pv-member-card__label';
+      labelSpan.textContent = 'Family Member';
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'pv-remove-member-btn';
+      removeBtn.textContent = 'Remove';
+      removeBtn.addEventListener('click', function () {
+        if (memberCard.parentNode) memberCard.parentNode.removeChild(memberCard);
+        renumberFamilyCards();
+        updateTotalAttendees();
+        if (addMemberBtn) addMemberBtn.focus({ preventScroll: true });
+      });
+
+      head.appendChild(labelSpan);
+      head.appendChild(removeBtn);
+
+      // Row 1: Full Name (full width)
+      var nameId = 'fam-name-' + uid;
+      var nameErrId = 'fam-name-err-' + uid;
+      var nameField = document.createElement('div');
+      nameField.className = 'pv-field';
+      nameField.setAttribute('data-member-field', 'fullName');
+
+      var nameLbl = document.createElement('label');
+      nameLbl.setAttribute('for', nameId);
+      nameLbl.textContent = 'Full Name';
+
+      var nameBox = document.createElement('div');
+      nameBox.className = 'pv-field__box';
+
+      var famNameInput = document.createElement('input');
+      famNameInput.type = 'text';
+      famNameInput.id = nameId;
+      famNameInput.maxLength = 140;
+      famNameInput.placeholder = 'Enter full name';
+      famNameInput.autocomplete = 'off';
+      famNameInput.setAttribute('aria-describedby', nameErrId);
+      famNameInput.required = true;
+
+      var nameErr = document.createElement('p');
+      nameErr.className = 'pv-field__err';
+      nameErr.id = nameErrId;
+      nameErr.setAttribute('role', 'alert');
+
+      famNameInput.addEventListener('input', function () {
+        setWrapperError(nameField, nameErr, famNameInput, '');
+      });
+
+      nameBox.appendChild(famNameInput);
+      nameField.appendChild(nameLbl);
+      nameField.appendChild(nameBox);
+      nameField.appendChild(nameErr);
+
+      // Row 2: Relationship | Date of Birth
+      var row2 = document.createElement('div');
+      row2.className = 'pv-grid-2';
+
+      var relId = 'fam-rel-' + uid;
+      var relErrId = 'fam-rel-err-' + uid;
+      var relField = document.createElement('div');
+      relField.className = 'pv-field';
+      relField.setAttribute('data-member-field', 'relationship');
+
+      var relLbl = document.createElement('label');
+      relLbl.setAttribute('for', relId);
+      relLbl.textContent = 'Relationship';
+
+      var relBox = document.createElement('div');
+      relBox.className = 'pv-field__box';
+
+      var relSelect = document.createElement('select');
+      relSelect.id = relId;
+      relSelect.setAttribute('aria-describedby', relErrId);
+      relSelect.required = true;
+
+      var defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = 'Select';
+      relSelect.appendChild(defaultOpt);
+
+      ALLOWED_RELATIONSHIPS.forEach(function (rel) {
+        var opt = document.createElement('option');
+        opt.value = rel;
+        opt.textContent = rel;
+        relSelect.appendChild(opt);
+      });
+
+      var relErr = document.createElement('p');
+      relErr.className = 'pv-field__err';
+      relErr.id = relErrId;
+      relErr.setAttribute('role', 'alert');
+
+      relSelect.addEventListener('change', function () {
+        setWrapperError(relField, relErr, relSelect, '');
+      });
+
+      relBox.appendChild(relSelect);
+      relField.appendChild(relLbl);
+      relField.appendChild(relBox);
+      relField.appendChild(relErr);
+
+      var dobId = 'fam-dob-' + uid;
+      var dobErrId = 'fam-dob-err-' + uid;
+      var dobField = document.createElement('div');
+      dobField.className = 'pv-field';
+      dobField.setAttribute('data-member-field', 'dob');
+
+      var dobLbl = document.createElement('label');
+      dobLbl.setAttribute('for', dobId);
+      dobLbl.textContent = 'Date of Birth';
+
+      var dobBox = document.createElement('div');
+      dobBox.className = 'pv-field__box';
+
+      var famDobInput = document.createElement('input');
+      famDobInput.type = 'text';
+      famDobInput.id = dobId;
+      famDobInput.inputMode = 'numeric';
+      famDobInput.maxLength = 10;
+      famDobInput.placeholder = 'DD-MM-YYYY';
+      famDobInput.autocomplete = 'off';
+      famDobInput.setAttribute('aria-describedby', dobErrId);
+      famDobInput.required = true;
+
+      var famDobErr = document.createElement('p');
+      famDobErr.className = 'pv-field__err';
+      famDobErr.id = dobErrId;
+      famDobErr.setAttribute('role', 'alert');
+
+      bindDobInputFormatting(famDobInput, function () {
+        setWrapperError(dobField, famDobErr, famDobInput, '');
+      });
+
+      dobBox.appendChild(famDobInput);
+      dobField.appendChild(dobLbl);
+      dobField.appendChild(dobBox);
+      dobField.appendChild(famDobErr);
+
+      row2.appendChild(relField);
+      row2.appendChild(dobField);
+
+      memberCard.appendChild(head);
+      memberCard.appendChild(nameField);
+      memberCard.appendChild(row2);
+
+      familyList.appendChild(memberCard);
+      renumberFamilyCards();
+      updateTotalAttendees();
+
+      if (focusNew) {
+        famNameInput.focus({ preventScroll: false });
+      }
+    }
+
+    function resetFormCompletely() {
+      clearAllErrors();
+      form.reset();
+      if (familyList) familyList.innerHTML = '';
+      syncMaritalStatusUI();
+      currentSubmissionId = createSubmissionId();
     }
 
     function playLiquidSwap(toSuccess, onAfter) {
@@ -328,9 +662,7 @@
         successView.classList.add('d-none');
         if (formView) formView.classList.remove('d-none');
         if (widePanelPath) widePanelPath.setAttribute('d', restPath(0));
-        form.reset();
-        if (attendeesInput) attendeesInput.value = '1';
-        currentSubmissionId = createSubmissionId();
+        resetFormCompletely();
       }
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
@@ -398,11 +730,41 @@
       }
     });
 
+    // Wire DOB auto-hyphenation & field listeners
+    bindDobInputFormatting(dobInput, function () {
+      setFieldError('dob', '');
+    });
+
+    [
+      { el: nameInput, key: 'fullName' },
+      { el: mobileInput, key: 'mobile' },
+      { el: emailInput, key: 'email' },
+      { el: locationInput, key: 'location' }
+    ].forEach(function (pair) {
+      if (!pair.el) return;
+      pair.el.addEventListener('input', function () {
+        setFieldError(pair.key, '');
+      });
+    });
+
+    maritalRadios.forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        setFieldError('maritalStatus', '');
+        syncMaritalStatusUI();
+      });
+    });
+
+    if (addMemberBtn) {
+      addMemberBtn.addEventListener('click', function () {
+        if (getSelectedMaritalStatus() !== 'Married') return;
+        addFamilyMemberCard(true);
+      });
+    }
+
+    syncMaritalStatusUI();
+
     // Open registration popup immediately on initial visit (replaces the 3-second intro)
     openRegistrationModal(null);
-
-    var isSubmitting = false;
-    var currentSubmissionId = createSubmissionId();
 
     function showBannerError(msg) {
       if (errorText) errorText.textContent = msg;
@@ -412,26 +774,9 @@
       }
     }
 
-    // Clear individual field errors as user types
-    [
-      { el: nameInput, key: 'fullName' },
-      { el: mobileInput, key: 'mobile' },
-      { el: emailInput, key: 'email' },
-      { el: locationInput, key: 'location' },
-      { el: attendeesInput, key: 'attendees' }
-    ].forEach(function (pair) {
-      if (!pair.el) return;
-      pair.el.addEventListener('input', function () {
-        setFieldError(pair.key, '');
-      });
-    });
-
     if (regAnotherBtn) {
       regAnotherBtn.addEventListener('click', function () {
-        clearAllErrors();
-        form.reset();
-        if (attendeesInput) attendeesInput.value = '1';
-        currentSubmissionId = createSubmissionId();
+        resetFormCompletely();
         playLiquidSwap(false, function () {
           if (nameInput) nameInput.focus({ preventScroll: true });
         });
@@ -445,11 +790,11 @@
       clearAllErrors();
 
       var fullName = (nameInput ? nameInput.value : '').trim();
+      var dob = (dobInput ? dobInput.value : '').trim();
       var mobile = normalizeIndianMobile(mobileInput ? mobileInput.value : '');
       var email = (emailInput ? emailInput.value : '').trim();
       var location = (locationInput ? locationInput.value : '').trim();
-      var attendees = parseInt(attendeesInput ? attendeesInput.value : '1', 10);
-      var notes = (notesInput ? notesInput.value : '').trim();
+      var maritalStatus = getSelectedMaritalStatus();
 
       var firstInvalid = null;
 
@@ -457,27 +802,80 @@
         setFieldError('fullName', 'Enter your full name.');
         firstInvalid = firstInvalid || nameInput;
       }
+      var dobErr = validateDob(dob);
+      if (dobErr) {
+        setFieldError('dob', dobErr);
+        firstInvalid = firstInvalid || dobInput;
+      }
       if (!/^[6-9]\d{9}$/.test(mobile)) {
         setFieldError('mobile', 'Enter a valid 10-digit mobile number.');
         firstInvalid = firstInvalid || mobileInput;
       }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (!email) {
+        setFieldError('email', 'Enter your email address.');
+        firstInvalid = firstInvalid || emailInput;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         setFieldError('email', 'Enter a valid email address.');
         firstInvalid = firstInvalid || emailInput;
       }
       if (!location) {
-        setFieldError('location', 'Enter your church or location.');
+        setFieldError('location', 'Enter village or city.');
         firstInvalid = firstInvalid || locationInput;
       }
-      if (isNaN(attendees) || attendees < 1 || attendees > 100) {
-        setFieldError('attendees', 'Enter 1–100.');
-        firstInvalid = firstInvalid || attendeesInput;
+      if (!maritalStatus) {
+        setFieldError('maritalStatus', 'Select Married or Unmarried.');
+        firstInvalid = firstInvalid || marriedRadio;
+      }
+
+      // Collect & validate family members ONLY when Married is selected
+      var familyMembers = [];
+      if (maritalStatus === 'Married' && familyList) {
+        var memberCards = familyList.querySelectorAll('.pv-member-card');
+        memberCards.forEach(function (mCard) {
+          var nf = mCard.querySelector('[data-member-field="fullName"]');
+          var nIn = nf ? nf.querySelector('input') : null;
+          var nEr = nf ? nf.querySelector('.pv-field__err') : null;
+
+          var rf = mCard.querySelector('[data-member-field="relationship"]');
+          var rIn = rf ? rf.querySelector('select') : null;
+          var rEr = rf ? rf.querySelector('.pv-field__err') : null;
+
+          var df = mCard.querySelector('[data-member-field="dob"]');
+          var dIn = df ? df.querySelector('input') : null;
+          var dEr = df ? df.querySelector('.pv-field__err') : null;
+
+          var mName = (nIn ? nIn.value : '').trim();
+          var mRel = (rIn ? rIn.value : '').trim();
+          var mDob = (dIn ? dIn.value : '').trim();
+
+          if (!mName) {
+            setWrapperError(nf, nEr, nIn, 'Enter full name.');
+            firstInvalid = firstInvalid || nIn;
+          }
+          if (ALLOWED_RELATIONSHIPS.indexOf(mRel) === -1) {
+            setWrapperError(rf, rEr, rIn, 'Select relationship.');
+            firstInvalid = firstInvalid || rIn;
+          }
+          var mDobErr = validateDob(mDob);
+          if (mDobErr) {
+            setWrapperError(df, dEr, dIn, mDobErr);
+            firstInvalid = firstInvalid || dIn;
+          }
+
+          familyMembers.push({
+            fullName: mName,
+            relationship: mRel,
+            dob: mDob
+          });
+        });
       }
 
       if (firstInvalid) {
         firstInvalid.focus();
         return;
       }
+
+      var totalAttendees = 1 + (maritalStatus === 'Married' ? familyMembers.length : 0);
 
       isSubmitting = true;
       if (submitBtn) {
@@ -502,16 +900,19 @@
       params.append('Timestamp', timestamp);
       params.append('fullName', fullName);
       params.append('Full Name', fullName);
+      params.append('dob', dob);
+      params.append('Date of Birth', dob);
       params.append('mobile', mobile);
       params.append('Mobile Number', mobile);
       params.append('email', email);
-      params.append('Email ID', email);
+      params.append('Email', email);
       params.append('location', location);
-      params.append('Church / Location', location);
-      params.append('attendees', String(attendees));
-      params.append('Attendee Count', String(attendees));
-      params.append('notes', notes);
-      params.append('Notes', notes);
+      params.append('Location', location);
+      params.append('maritalStatus', maritalStatus);
+      params.append('Marital Status', maritalStatus);
+      params.append('totalAttendees', String(totalAttendees));
+      params.append('Total Attendees', String(totalAttendees));
+      params.append('familyMembers', JSON.stringify(maritalStatus === 'Married' ? familyMembers : []));
 
       function postRegistrationWithRetry(attempt) {
         var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -559,10 +960,7 @@
         .then(function (text) {
           var trimmed = (text || '').trim();
           if (trimmed === 'Success') {
-            if (errorAlert) errorAlert.classList.add('d-none');
-            form.reset();
-            if (attendeesInput) attendeesInput.value = '1';
-            currentSubmissionId = createSubmissionId();
+            resetFormCompletely();
             playLiquidSwap(true, function () {
               if (regAnotherBtn) regAnotherBtn.focus({ preventScroll: true });
             });

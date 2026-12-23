@@ -27,7 +27,7 @@
   <!-- Custom Stylesheets -->
   <link rel="stylesheet" href="assets/css/style.css?v=5.8.0">
   <link rel="stylesheet" href="assets/css/responsive.css?v=4.8.0">
-  <link rel="stylesheet" href="assets/css/registration.css?v=5.8.0">
+  <link rel="stylesheet" href="assets/css/registration.css?v=6.1.0">
 
   <!-- Favicon (Using Official CSI Logo) -->
   <link rel="icon" type="image/png" href="assets/images/csi-logo.png">
@@ -578,7 +578,7 @@
             </footer>
           </div>
 
-          <!-- Right Dark Green Side: Registration Form -->
+          <!-- Right Burgundy Red Side: Registration Form -->
           <div class="pv-auth">
             <svg class="pv-panel pv-panel--tall" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 9 C22 -3 40 20 64 9 C80 2 92 4 100 8 L100 20 L0 20 Z" />
@@ -596,62 +596,93 @@
                 </div>
 
                 <form id="christmas-registration-form" novalidate>
-                  <div class="pv-field" data-pv-field="fullName">
-                    <label for="reg-full-name">Full name</label>
-                    <div class="pv-field__box">
-                      <input type="text" id="reg-full-name" name="fullName" maxlength="140"
-                        placeholder="Enter your full name" autocomplete="name" aria-describedby="pv-err-fullName"
-                        required>
-                    </div>
-                    <p class="pv-field__err" id="pv-err-fullName" role="alert"></p>
-                  </div>
-
-                  <div class="pv-field" data-pv-field="mobile">
-                    <label for="reg-mobile">Mobile number</label>
-                    <div class="pv-field__box">
-                      <input type="tel" id="reg-mobile" name="mobile" inputmode="tel" maxlength="16"
-                        placeholder="10-digit mobile number" autocomplete="tel" aria-describedby="pv-err-mobile"
-                        required>
-                    </div>
-                    <p class="pv-field__err" id="pv-err-mobile" role="alert"></p>
-                  </div>
-
-                  <div class="pv-field" data-pv-field="email">
-                    <label for="reg-email">Email <span class="pv-optional">(Optional)</span></label>
-                    <div class="pv-field__box">
-                      <input type="email" id="reg-email" name="email" maxlength="160" placeholder="you@example.com"
-                        autocomplete="email" aria-describedby="pv-err-email">
-                    </div>
-                    <p class="pv-field__err" id="pv-err-email" role="alert"></p>
-                  </div>
-
-                  <div class="pv-row-2">
-                    <div class="pv-field" data-pv-field="location">
-                      <label for="reg-location">Church / Location</label>
+                  <!-- Row 1: Full Name | Date of Birth -->
+                  <div class="pv-grid-2 pv-grid-name-dob">
+                    <div class="pv-field" data-pv-field="fullName">
+                      <label for="reg-full-name">Full Name</label>
                       <div class="pv-field__box">
-                        <input type="text" id="reg-location" name="location" maxlength="240"
-                          placeholder="Village or church name" aria-describedby="pv-err-location" required>
+                        <input type="text" id="reg-full-name" name="fullName" maxlength="140"
+                          placeholder="Enter your full name" autocomplete="name" aria-describedby="pv-err-fullName"
+                          required>
                       </div>
-                      <p class="pv-field__err" id="pv-err-location" role="alert"></p>
+                      <p class="pv-field__err" id="pv-err-fullName" role="alert"></p>
                     </div>
 
-                    <div class="pv-field" data-pv-field="attendees">
-                      <label for="reg-attendees">Attendees</label>
+                    <div class="pv-field" data-pv-field="dob">
+                      <label for="reg-dob">Date of Birth</label>
                       <div class="pv-field__box">
-                        <input type="number" id="reg-attendees" name="attendees" min="1" max="100" value="1"
-                          aria-describedby="pv-err-attendees" required>
+                        <input type="text" id="reg-dob" name="dob" inputmode="numeric" maxlength="10"
+                          placeholder="DD-MM-YYYY" autocomplete="off" aria-describedby="pv-err-dob" required>
                       </div>
-                      <p class="pv-field__err" id="pv-err-attendees" role="alert"></p>
+                      <p class="pv-field__err" id="pv-err-dob" role="alert"></p>
                     </div>
                   </div>
 
-                  <div class="pv-field" data-pv-field="notes">
-                    <label for="reg-notes">Prayer request / Notes <span class="pv-optional">(Optional)</span></label>
-                    <div class="pv-field__box">
-                      <textarea id="reg-notes" name="notes" rows="2" maxlength="600"
-                        placeholder="Share a prayer request or note..."></textarea>
+                  <!-- Row 2: Mobile Number | Email (Optional) -->
+                  <div class="pv-grid-2">
+                    <div class="pv-field" data-pv-field="mobile">
+                      <label for="reg-mobile">Mobile Number</label>
+                      <div class="pv-field__box">
+                        <input type="tel" id="reg-mobile" name="mobile" inputmode="tel" maxlength="16"
+                          placeholder="10-digit mobile number" autocomplete="tel" aria-describedby="pv-err-mobile"
+                          required>
+                      </div>
+                      <p class="pv-field__err" id="pv-err-mobile" role="alert"></p>
                     </div>
-                    <p class="pv-field__err" id="pv-err-notes" role="alert"></p>
+
+                    <div class="pv-field" data-pv-field="email">
+                      <label for="reg-email">Email</label>
+                      <div class="pv-field__box">
+                        <input type="email" id="reg-email" name="email" maxlength="160" placeholder="you@example.com"
+                          autocomplete="email" aria-describedby="pv-err-email" required>
+                      </div>
+                      <p class="pv-field__err" id="pv-err-email" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <!-- Row 3: Location (full width) -->
+                  <div class="pv-field" data-pv-field="location">
+                    <label for="reg-location">Location</label>
+                    <div class="pv-field__box">
+                      <input type="text" id="reg-location" name="location" maxlength="240"
+                        placeholder="Enter village or city" aria-describedby="pv-err-location" required>
+                    </div>
+                    <p class="pv-field__err" id="pv-err-location" role="alert"></p>
+                  </div>
+
+                  <!-- Row 4: Marital Status — Married | Unmarried -->
+                  <div class="pv-field" data-pv-field="maritalStatus">
+                    <fieldset class="pv-fieldset" aria-describedby="pv-err-maritalStatus">
+                      <legend class="pv-legend">Marital Status</legend>
+                      <div class="pv-radio-row">
+                        <label class="pv-radio-pill" for="reg-marital-married">
+                          <input type="radio" id="reg-marital-married" name="maritalStatus" value="Married" required>
+                          <span>Married</span>
+                        </label>
+                        <label class="pv-radio-pill" for="reg-marital-unmarried">
+                          <input type="radio" id="reg-marital-unmarried" name="maritalStatus" value="Unmarried"
+                            required>
+                          <span>Unmarried</span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <p class="pv-field__err" id="pv-err-maritalStatus" role="alert"></p>
+                  </div>
+
+                  <!-- Conditional Family Members Section (shown only when Married is selected) -->
+                  <div id="pv-family-section" class="pv-family-section d-none" aria-hidden="true">
+                    <div class="pv-family-header">
+                      <span class="pv-family-title">Family Members <span class="pv-optional">(Optional)</span></span>
+                      <button type="button" id="pv-add-member-btn" class="pv-add-member-btn"
+                        aria-label="Add a family member">
+                        + Add Family Member
+                      </button>
+                    </div>
+                    <div id="pv-family-list" class="pv-family-list" aria-live="polite"></div>
+                  </div>
+
+                  <div class="pv-total-bar" aria-live="polite">
+                    Total Attendees: <strong id="pv-total-attendees">1</strong>
                   </div>
 
                   <button type="submit" id="registration-submit-btn" class="pv-btn">
@@ -727,7 +758,7 @@
   <script src="assets/js/content.js?v=4.8.0"></script>
   <script src="assets/js/schedule.js?v=4.8.0"></script>
   <script src="assets/js/songs.js?v=5.5.0"></script>
-  <script src="assets/js/registration.js?v=5.5.0"></script>
+  <script src="assets/js/registration.js?v=6.2.0"></script>
 </body>
 
 </html>

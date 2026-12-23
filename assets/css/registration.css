@@ -472,7 +472,7 @@ body.pv-modal-open {
   .pv-card.is-reg .pv-auth {
     grid-column: 1;
     grid-row: 1;
-    padding: 34px 52px 28px 40px;
+    padding: 26px 46px 22px 34px;
   }
 }
 
@@ -810,76 +810,94 @@ body.pv-modal-open {
   opacity: 0.88;
 }
 
-/* ---------- Right Dark Green Side: Registration Form ---------- */
+/* ---------- Right Burgundy Red Side: Registration Form ---------- */
 .pv-auth {
   position: relative;
   z-index: 5;
-  padding: 34px 40px 28px 52px;
+  padding: 26px 34px 22px 46px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   color: var(--pv-cream);
   background: transparent;
+  min-width: 0;
 }
 
 .pv-auth__inner {
   width: 100%;
-  max-width: 420px;
+  max-width: 490px;
   margin: 0 auto;
   position: relative;
   z-index: 6;
+  min-width: 0;
 }
 
 .pv-title {
-  margin: 0 0 6px;
-  font: 600 clamp(32px, 3.8cqi, 46px)/1.02 var(--pv-font-display);
+  margin: 0 0 4px;
+  font: 600 clamp(28px, 3.2cqi, 40px)/1.02 var(--pv-font-display);
   font-variation-settings: "opsz" 144;
   letter-spacing: -0.02em;
   color: var(--pv-cream);
 }
 
 .pv-subtitle {
-  margin: 0 0 20px;
-  font-size: 13.5px;
+  margin: 0 0 14px;
+  font-size: 13px;
   color: var(--pv-muted);
 }
 
 .pv-alert {
-  padding: 10px 16px;
-  border-radius: 14px;
-  font-size: 13px;
-  line-height: 1.4;
-  margin-bottom: 14px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  margin-bottom: 10px;
 }
 
 .pv-alert--err {
-  background: rgba(255, 180, 162, 0.14);
-  border: 1px solid rgba(255, 180, 162, 0.55);
-  color: #ffe3dc;
+  background: rgba(255, 224, 138, 0.14);
+  border: 1px solid rgba(255, 224, 138, 0.6);
+  color: #fff4d6;
 }
 
-.pv-row-2 {
+.pv-grid-2 {
   display: grid;
-  grid-template-columns: 1fr 112px;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+}
+
+.pv-grid-name-dob {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
 }
 
 .pv-field {
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+  min-width: 0;
 }
 
-.pv-field label {
+.pv-field > label,
+.pv-legend {
   display: block;
-  margin: 0 0 5px 4px;
-  font: 600 13px/1.2 var(--pv-font);
+  margin: 0 0 4px 4px;
+  padding: 0;
+  font: 600 12.5px/1.2 var(--pv-font);
   letter-spacing: 0.01em;
   color: var(--pv-cream);
+  float: none;
+  width: auto;
+}
+
+.pv-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
 }
 
 .pv-optional {
   font-weight: 400;
   color: var(--pv-muted);
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .pv-field__box {
@@ -889,8 +907,8 @@ body.pv-modal-open {
 .pv-field__box::after {
   content: "";
   position: absolute;
-  inset: -3px;
-  border-radius: 24px;
+  inset: -2.5px;
+  border-radius: 999px;
   border: 2px solid var(--pv-link);
   opacity: 0;
   transform: scale(0.97);
@@ -905,56 +923,241 @@ body.pv-modal-open {
 
 .pv-field--err .pv-field__box::after {
   border-color: var(--pv-err);
-  opacity: 0.92;
+  opacity: 0.95;
   transform: scale(1);
 }
 
+.pv-field--err .pv-radio-pill {
+  border-color: rgba(255, 224, 138, 0.85);
+}
+
 .pv-field input,
-.pv-field textarea {
+.pv-field select {
   width: 100%;
+  height: 40px;
+  padding: 0 14px;
   border: 0;
+  border-radius: 999px;
   background: var(--pv-input);
   color: var(--pv-cream);
-  font: 400 14.5px/1.4 var(--pv-font);
+  font: 400 13.5px/1.3 var(--pv-font);
   outline: none;
-  transition: background-color 0.25s;
+  transition: background-color 0.2s;
+  min-width: 0;
 }
 
-.pv-field input {
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
+.pv-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #ffe796 50%), linear-gradient(135deg, #ffe796 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+  cursor: pointer;
 }
 
-.pv-field textarea {
-  min-height: 70px;
-  padding: 11px 18px;
-  border-radius: 18px;
-  resize: vertical;
+.pv-field select option {
+  background: #42080d;
+  color: #fff8ec;
 }
 
-.pv-field input::placeholder,
-.pv-field textarea::placeholder {
+.pv-field input::placeholder {
   color: #d7b6ae;
 }
 
 .pv-field input:hover,
 .pv-field input:focus,
-.pv-field textarea:hover,
-.pv-field textarea:focus {
-  background: var(--pv-input-hi);
+.pv-field select:hover,
+.pv-field select:focus {
+  background-color: var(--pv-input-hi);
 }
 
 .pv-field__err {
-  min-height: 17px;
-  margin: 3px 0 0 16px;
+  min-height: 15px;
+  margin: 2px 0 0 12px;
   color: var(--pv-err);
-  font-size: 11.5px;
-  line-height: 1.25;
+  font-size: 11px;
+  line-height: 1.2;
 }
 
 .pv-field__err:empty {
   visibility: hidden;
+}
+
+/* Side-by-side Marital Status Radio Pills */
+.pv-radio-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pv-field .pv-radio-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--pv-input);
+  border: 1.5px solid rgba(230, 200, 117, 0.42);
+  color: var(--pv-cream);
+  font: 600 13.5px/1 var(--pv-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pv-field .pv-radio-pill:hover {
+  background: var(--pv-input-hi);
+  border-color: rgba(255, 231, 150, 0.78);
+}
+
+.pv-field .pv-radio-pill input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  padding: 0;
+  accent-color: #e6c875;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pv-field .pv-radio-pill span {
+  line-height: 1;
+}
+
+.pv-radio-pill:has(input[type="radio"]:checked) {
+  background: rgba(230, 200, 117, 0.2);
+  border-color: #ffe796;
+  color: #fffdf5;
+  box-shadow: 0 0 0 1px rgba(255, 231, 150, 0.4);
+}
+
+.pv-radio-pill:has(input[type="radio"]:focus-visible) {
+  outline: 2px solid #ffe796;
+  outline-offset: 2px;
+}
+
+/* Conditional Family Members Section */
+.pv-family-section {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.pv-family-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pv-family-title {
+  font: 600 12.5px/1.2 var(--pv-font);
+  color: #ffe796;
+  letter-spacing: 0.01em;
+}
+
+.pv-add-member-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #e6c875;
+  background: rgba(230, 200, 117, 0.14);
+  color: #fff8ec;
+  font: 600 12.5px/1 var(--pv-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.pv-add-member-btn:hover:not(:disabled) {
+  background: rgba(230, 200, 117, 0.28);
+  color: #ffffff;
+}
+
+.pv-add-member-btn:focus-visible,
+.pv-remove-member-btn:focus-visible {
+  outline: 2px solid #ffe796;
+  outline-offset: 2px;
+}
+
+.pv-add-member-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pv-family-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pv-member-card {
+  position: relative;
+  padding: 10px 10px 4px;
+  border-radius: 16px;
+  background: rgba(52, 6, 10, 0.65);
+  border: 1px solid rgba(230, 200, 117, 0.35);
+}
+
+.pv-member-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pv-member-card__label {
+  font: 600 11.5px/1.2 var(--pv-font);
+  color: #ffe796;
+  letter-spacing: 0.02em;
+}
+
+.pv-remove-member-btn {
+  border: 1px solid rgba(255, 224, 138, 0.55);
+  background: rgba(110, 13, 22, 0.9);
+  color: #fff4d6;
+  border-radius: 999px;
+  padding: 3px 10px;
+  min-height: 28px;
+  font: 600 11px/1 var(--pv-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s;
+}
+
+.pv-remove-member-btn:hover {
+  background: #8f101c;
+  color: #ffffff;
+}
+
+.pv-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 4px 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(230, 200, 117, 0.12);
+  border: 1px solid rgba(230, 200, 117, 0.32);
+  font: 500 12.5px/1.2 var(--pv-font);
+  color: #fff0cc;
+}
+
+.pv-total-bar strong {
+  color: #ffe796;
+  font-weight: 700;
+  font-size: 13.5px;
 }
 
 /* Submit button with sheen sweep + built-in spinner */
@@ -1224,14 +1427,42 @@ body.pv-modal-open {
     font-size: 36px;
   }
 
-  .pv-field input,
-  .pv-field textarea {
-    font-size: 16px;
+  .pv-field .pv-radio-pill {
+    min-height: 42px;
   }
 
-  .pv-row-2 {
-    grid-template-columns: 1fr;
+  .pv-field > input,
+  .pv-field .pv-field__box input,
+  .pv-field .pv-field__box select {
+    font-size: 16px;
+    height: 42px;
+  }
+
+  .pv-grid-2,
+  .pv-grid-name-dob {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+
+  .pv-member-card {
+    padding: 10px 9px 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pv-grid-2,
+  .pv-grid-name-dob {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .pv-add-member-btn {
+    width: 100%;
+  }
+
+  .pv-remove-member-btn {
+    min-height: 32px;
+    padding: 4px 12px;
   }
 }
 
