@@ -1,6 +1,6 @@
 /**
- * CSI • Diocese of Karimnagar • Aler Group
- * Youth Christmas Celebration 2026 — Schedule Table Loader
+ * CSI Wesley Church Palliwada
+ * Christmas Celebration 2026 — Schedule Table Loader
  * Loads and renders the 8-session table from data/schedule.json
  */
 
@@ -59,21 +59,25 @@
 
   function renderScheduleTable(tableBody, items) {
     tableBody.innerHTML = '';
+    var hasAnyTime = items.some(function (it) {
+      return String(it.start_time || '').trim().length > 0;
+    });
+
     items.forEach(function (item, idx) {
       if (!item.title) return;
       var tr = document.createElement('tr');
       var orderNum = item.display_order || (idx + 1);
       var orderLabel = String(orderNum).padStart(2, '0');
-      var timeText = item.start_time || '';
+      var timeText = String(item.start_time || '').trim();
 
       var timeCell = timeText
-        ? '<span class="xmas-table-time-pill is-primary"><i class="bi bi-clock me-1"></i>' + escapeHTML(timeText) + '</span>'
-        : '<span class="xmas-table-star-dot" aria-hidden="true"><i class="bi bi-star-fill text-gold"></i></span>';
+        ? '<span class="xmas-table-time-pill is-primary"><i class="bi bi-clock me-1" aria-hidden="true"></i>' + escapeHTML(timeText) + '</span>'
+        : '<span class="small text-muted">—</span>';
 
       tr.innerHTML =
         '<td class="py-3 ps-3 ps-md-4 text-center"><span class="xmas-table-order-pill">' + escapeHTML(orderLabel) + '</span></td>' +
         '<td class="py-3"><div class="xmas-table-session-title">' + escapeHTML(item.title) + '</div></td>' +
-        '<td class="py-3 pe-3 pe-md-4 text-end">' + timeCell + '</td>';
+        (hasAnyTime ? '<td class="py-3 pe-3 pe-md-4 text-end">' + timeCell + '</td>' : '');
 
       tableBody.appendChild(tr);
     });

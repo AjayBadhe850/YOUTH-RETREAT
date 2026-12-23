@@ -1,6 +1,6 @@
 /**
- * CSI • Diocese of Karimnagar • Aler Group
- * Youth Christmas Celebration 2026 — Swipeable Songs Directory
+ * CSI Wesley Church Palliwada
+ * Christmas Celebration 2026 — Swipeable Songs Directory
  * Renders all 18 songs from data/songs.json with quick-tap numbers, copy, and inline expand
  */
 
@@ -8,6 +8,9 @@
   'use strict';
 
   var allSongs = [];
+  var activeSongs = [];
+  var currentSongIndex = 0;
+  var currentFontPx = 16;
 
   function fetchSongsWithRetry(attempt) {
     return fetch('data/songs.json')
@@ -41,7 +44,9 @@
           return (a.display_order || 0) - (b.display_order || 0);
         });
 
-        renderHomeSwipeSongs(previewContainer, allSongs);
+        activeSongs = allSongs.slice();
+        initSongToolbar(previewContainer);
+        renderHomeSwipeSongs(previewContainer, activeSongs);
       })
       .catch(function (err) {
         console.warn('Could not load data/songs.json:', err);
@@ -57,9 +62,188 @@
 
   document.addEventListener('DOMContentLoaded', loadSongs);
 
-  function renderHomeSwipeSongs(container, items) {
+  var currentSwipeToIndex = null;
+  var lastFsTrigger = null;
+
+  function applyLyricsFontSize(px) {
+    currentFontPx = Math.max(13, Math.min(30, px));
+    document.documentElement.style.setProperty('--song-lyrics-size', currentFontPx + 'px');
+  }
+
+  function updateSearchMeta(query, count, total, onClear) {
+    var metaEl = document.getElementById('song-search-meta');
+    if (!metaEl) return;
+    metaEl.innerHTML = '';
+    if (!query) return;
+    var text = document.createElement('span');
+    text.textContent = count === 1
+      ? 'Showing 1 of ' + total + ' songs'
+      : 'Showing ' + count + ' of ' + total + ' songs';
+    metaEl.appendChild(text);
+
+    var clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'song-search-clear-btn';
+    clearBtn.textContent = 'Clear';
+    clearBtn.addEventListener('click', onClear);
+    metaEl.appendChild(clearBtn);
+  }
+
+  function openFullscreenSong(index, triggerEl) {
+    var modal = document.getElementById('lyrics-fullscreen-modal');
+    if (!modal || !activeSongs.length) return;
+    if (triggerEl) lastFsTrigger = triggerEl;
+    if (index < 0) index = 0;
+    if (index >= activeSongs.length) index = activeSongs.length - 1;
+    currentSongIndex = index;
+
+    var song = activeSongs[currentSongIndex];
+    var titleEl = document.getElementById('lyrics-fs-title');
+    var bodyEl = document.getElementById('lyrics-fs-body');
+    var prevBtn = document.getElementById('lyrics-fs-prev');
+    var nextBtn = document.getElementById('lyrics-fs-next');
+    var closeBtn = document.getElementById('lyrics-fs-close');
+
+    if (titleEl) titleEl.textContent = '#' + (song.number || song.id) + ' — ' + (song.title || '');
+    if (bodyEl) {
+      bodyEl.textContent = String(song.lyrics || '').trim().replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n');
+      bodyEl.scrollTop = 0;
+    }
+    if (prevBtn) prevBtn.disabled = currentSongIndex <= 0;
+    if (nextBtn) nextBtn.disabled = currentSongIndex >= activeSongs.length - 1;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('pv-modal-open');
+    document.body.classList.add('pv-modal-open');
+    if (closeBtn && triggerEl) setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeFullscreenSong() {
+    var modal = document.getElementById('lyrics-fullscreen-modal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('pv-modal-open');
+    document.body.classList.remove('pv-modal-open');
+    if (lastFsTrigger && typeof lastFsTrigger.focus === 'function') {
+      lastFsTrigger.focus({ preventScroll: true });
+    }
+  }
+
+  function initSongToolbar(previewContainer) {
+    var searchInput = document.getElementById('song-search-input');
+    var prevBtn = document.getElementById('song-prev-btn');
+    var nextBtn = document.getElementById('song-next-btn');
+    var fontDecBtn = document.getElementById('song-font-dec');
+    var fontIncBtn = document.getElementById('song-font-inc');
+    var fullscreenBtn = document.getElementById('song-fullscreen-btn');
+
+    var fsModal = document.getElementById('lyrics-fullscreen-modal');
+    var fsClose = document.getElementById('lyrics-fs-close');
+    var fsPrev = document.getElementById('lyrics-fs-prev');
+    var fsNext = document.getElementById('lyrics-fs-next');
+    var fsDec = document.getElementById('lyrics-fs-dec');
+    var fsInc = document.getElementById('lyrics-fs-inc');
+    var fsCopy = document.getElementById('lyrics-fs-copy');
+
+    applyLyricsFontSize(currentFontPx);
+
+    function clearSearch() {
+      if (searchInput) searchInput.value = '';
+      activeSongs = allSongs.slice();
+      currentSongIndex = 0;
+      updateSearchMeta('', activeSongs.length, allSongs.length, clearSearch);
+      renderHomeSwipeSongs(previewContainer, activeSongs, clearSearch);
+      if (searchInput) searchInput.focus();
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        var q = String(this.value || '').trim().toLowerCase();
+        activeSongs = !q ? allSongs.slice() : allSongs.filter(function (s) {
+          var hay = ((s.number || '') + ' ' + (s.id || '') + ' ' + (s.title || '') + ' ' + (s.alternateTitle || '') + ' ' + (s.lyrics || '')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        currentSongIndex = 0;
+        updateSearchMeta(q, activeSongs.length, allSongs.length, clearSearch);
+        renderHomeSwipeSongs(previewContainer, activeSongs, clearSearch);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (currentSwipeToIndex) currentSwipeToIndex(currentSongIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (currentSwipeToIndex) currentSwipeToIndex(currentSongIndex + 1);
+      });
+    }
+    if (fontDecBtn) fontDecBtn.addEventListener('click', function () { applyLyricsFontSize(currentFontPx - 2); });
+    if (fontIncBtn) fontIncBtn.addEventListener('click', function () { applyLyricsFontSize(currentFontPx + 2); });
+    if (fullscreenBtn) fullscreenBtn.addEventListener('click', function () { openFullscreenSong(currentSongIndex, this); });
+
+    if (fsClose) fsClose.addEventListener('click', closeFullscreenSong);
+    if (fsPrev) fsPrev.addEventListener('click', function () { openFullscreenSong(currentSongIndex - 1); });
+    if (fsNext) fsNext.addEventListener('click', function () { openFullscreenSong(currentSongIndex + 1); });
+    if (fsDec) fsDec.addEventListener('click', function () { applyLyricsFontSize(currentFontPx - 2); });
+    if (fsInc) fsInc.addEventListener('click', function () { applyLyricsFontSize(currentFontPx + 2); });
+    if (fsCopy) {
+      fsCopy.addEventListener('click', function () {
+        var bodyEl = document.getElementById('lyrics-fs-body');
+        if (!bodyEl) return;
+        var textToCopy = bodyEl.textContent.trim();
+        var origHtml = fsCopy.innerHTML;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(function () {
+            fsCopy.innerHTML = '<i class="bi bi-check2 text-warning"></i>';
+            setTimeout(function () { fsCopy.innerHTML = origHtml; }, 1600);
+          }).catch(function () {});
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fsModal && fsModal.classList.contains('is-open')) {
+        closeFullscreenSong();
+      }
+    });
+  }
+
+  function updateToolbarDisabledState(hasResults) {
+    var ids = ['song-prev-btn', 'song-next-btn', 'song-font-dec', 'song-font-inc', 'song-fullscreen-btn'];
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.disabled = !hasResults;
+    });
+  }
+
+  function renderHomeSwipeSongs(container, items, onClearSearch) {
     var numbersNav = document.getElementById('song-numbers-nav');
     container.innerHTML = '';
+
+    if (!items.length) {
+      updateToolbarDisabledState(false);
+      if (numbersNav) {
+        numbersNav.innerHTML = '';
+        numbersNav.classList.add('d-none');
+      }
+      container.innerHTML =
+        '<div class="wcp-card text-center py-4 px-3 mx-auto" style="max-width:480px;">' +
+          '<i class="bi bi-music-note-list fs-3 text-muted d-block mb-2" aria-hidden="true"></i>' +
+          '<p class="mb-3 text-dark fw-semibold">No songs match your search.</p>' +
+          '<button type="button" class="btn btn-sm btn-wcp-primary rounded-pill px-4" id="song-empty-clear-btn" aria-label="Clear search and show all songs">Show All Songs</button>' +
+        '</div>';
+      var emptyClear = document.getElementById('song-empty-clear-btn');
+      if (emptyClear && typeof onClearSearch === 'function') {
+        emptyClear.addEventListener('click', onClearSearch);
+      }
+      return;
+    }
+
+    updateToolbarDisabledState(true);
+    if (numbersNav) numbersNav.classList.remove('d-none');
 
     var track = document.createElement('div');
     track.className = 'song-swipe-track';
@@ -71,7 +255,7 @@
       slide.id = 'home-song-' + song.id;
       slide.setAttribute('data-song-id', song.id);
       slide.setAttribute('data-song-index', String(index));
-      slide.appendChild(buildSongCard(song, 'home-lyrics-' + song.id));
+      slide.appendChild(buildSongCard(song, 'home-lyrics-' + song.id, index));
       track.appendChild(slide);
     });
 
@@ -85,6 +269,7 @@
     function swipeToIndex(index) {
       if (index < 0) index = 0;
       if (index >= items.length) index = items.length - 1;
+      currentSongIndex = index;
 
       var song = items[index];
       var slide = track.querySelector('[data-song-id="' + song.id + '"]');
@@ -112,6 +297,8 @@
       var cardEl = slide.querySelector('.song-card');
       if (cardEl) triggerSpotlight(cardEl);
     }
+
+    currentSwipeToIndex = swipeToIndex;
 
     if (numbersNav) {
       renderNumberButtons(numbersNav, items, function (_song, idx) {
@@ -145,6 +332,7 @@
         });
 
         if (numbersNav && items[closestIdx]) {
+          currentSongIndex = closestIdx;
           setActiveNumberButton(numbersNav, items[closestIdx].id);
         }
       }, 90);
@@ -159,7 +347,7 @@
     }
   }
 
-  function buildSongCard(song, lyricsDomId) {
+  function buildSongCard(song, lyricsDomId, songIndex) {
     var card = document.createElement('div');
     card.className = 'song-card h-100 d-flex flex-column shadow-sm';
 
@@ -175,7 +363,7 @@
     card.innerHTML =
       '<div class="song-card-header">' +
         '<div class="song-card-badges">' + numberBadge + langBadge + '</div>' +
-        '<button type="button" class="btn-copy-lyrics flex-shrink-0" data-copy-id="' + escapeHTML(lyricsDomId) + '" title="Copy lyrics to clipboard">' +
+        '<button type="button" class="btn-copy-lyrics flex-shrink-0" data-copy-id="' + escapeHTML(lyricsDomId) + '" title="Copy lyrics to clipboard" aria-label="Copy lyrics for ' + escapeHTML(song.title || ('song ' + (song.number || song.id))) + '">' +
           '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copy</span>' +
         '</button>' +
       '</div>' +
@@ -184,9 +372,12 @@
       '<div class="song-lyrics-container collapsed flex-grow-1" id="' + escapeHTML(lyricsDomId) + '">' +
         escapeHTML(formattedLyrics) +
       '</div>' +
-      '<div class="song-card-footer">' +
-        '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill btn-toggle-lyrics" data-target-id="' + escapeHTML(lyricsDomId) + '">' +
-          '<i class="bi bi-chevron-down me-1"></i> Read Full Song' +
+      '<div class="song-card-footer d-flex flex-wrap gap-2 justify-content-center">' +
+        '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill btn-toggle-lyrics" data-target-id="' + escapeHTML(lyricsDomId) + '" aria-label="Read full lyrics for ' + escapeHTML(song.title || ('song ' + (song.number || song.id))) + '">' +
+          '<i class="bi bi-chevron-down me-1" aria-hidden="true"></i> Read Full Song' +
+        '</button>' +
+        '<button type="button" class="btn btn-sm btn-wcp-outline rounded-pill btn-open-fullscreen-song" data-song-idx="' + escapeHTML(String(songIndex || 0)) + '" aria-label="Open full-screen lyrics for ' + escapeHTML(song.title || ('song ' + (song.number || song.id))) + '">' +
+          '<i class="bi bi-arrows-fullscreen me-1" aria-hidden="true"></i> Full Screen' +
         '</button>' +
       '</div>';
 
@@ -293,6 +484,13 @@
       btn.addEventListener('click', function () {
         var lyricsEl = document.getElementById(this.getAttribute('data-target-id'));
         if (lyricsEl) toggleLyricsBlock(lyricsEl, this);
+      });
+    });
+
+    container.querySelectorAll('.btn-open-fullscreen-song').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(this.getAttribute('data-song-idx'), 10);
+        if (!isNaN(idx)) openFullscreenSong(idx, this);
       });
     });
 

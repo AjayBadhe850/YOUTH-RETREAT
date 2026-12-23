@@ -1,11 +1,11 @@
 {
-  "name": "youth-christmas-2026",
+  "name": "christmas-celebration-2026",
   "version": "2.0.0",
-  "description": "CSI • Diocese of Karimnagar • Aler Group — Youth Christmas Celebration 2026 Website",
+  "description": "CSI Wesley Church Palliwada — Christmas Celebration 2026 Website",
   "scripts": {
     "start": "node server.js"
   },
-  "keywords": ["csi", "karimnagar-diocese", "aler-group", "youth-christmas-celebration"],
-  "author": "CSI Diocese of Karimnagar - Aler Group Church Council",
+  "keywords": ["csi", "karimnagar-diocese", "wesley-church-palliwada", "christmas-celebration"],
+  "author": "CSI Wesley Church Palliwada",
   "license": "ISC"
 }

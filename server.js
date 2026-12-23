@@ -1,12 +1,38 @@
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+
+function loadEnvFile(filePath) {
+  try {
+    if (!fs.existsSync(filePath)) return;
+    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eqIdx = line.indexOf('=');
+      if (eqIdx === -1) continue;
+      const key = line.slice(0, eqIdx).trim();
+      if (!key || Object.prototype.hasOwnProperty.call(process.env, key)) continue;
+      let val = line.slice(eqIdx + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      process.env[key] = val;
+    }
+  } catch (_err) {
+    // Ignore unreadable .env file softly
+  }
+}
+
+loadEnvFile(path.join(__dirname, '.env'));
 
 const PORT = Number(process.env.PORT) || 3001;
 const HOST = process.env.HOST || '0.0.0.0';
 const ROOT_DIR = path.resolve(__dirname);
 const REFRESH_CHECK_MS = 5000;
+const MAX_REGISTER_BODY_BYTES = 16384;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -16,6 +42,7 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
@@ -218,7 +245,7 @@ function resolveUncachedAsync(candidates, index, callback) {
 
 function getCacheControl(entry, hasVersionQuery) {
   if (entry.ext === '.woff' || entry.ext === '.woff2' || entry.ext === '.ttf' || entry.ext === '.otf' ||
-      entry.ext === '.png' || entry.ext === '.jpg' || entry.ext === '.jpeg' || entry.ext === '.gif' || entry.ext === '.ico') {
+      entry.ext === '.png' || entry.ext === '.jpg' || entry.ext === '.jpeg' || entry.ext === '.webp' || entry.ext === '.gif' || entry.ext === '.ico') {
     return 'public, max-age=86400, stale-while-revalidate=604800';
   }
   if ((entry.ext === '.css' || entry.ext === '.js') && hasVersionQuery) {
@@ -293,27 +320,234 @@ function sendEntry(req, res, entry, hasVersionQuery) {
   res.end(body);
 }
 
+function sendJson(res, statusCode, payloadObj) {
+  const body = Buffer.from(JSON.stringify(payloadObj));
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=UTF-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Content-Length': body.length
+  });
+  res.end(body);
+}
+
+function normalizeIndianMobile(raw) {
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  return digits;
+}
+
+function readRequestBody(req, maxBytes) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on('data', (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        req.destroy();
+        const err = new Error('Request payload too large.');
+        err.statusCode = 413;
+        return reject(err);
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+function forwardFormToUrl(targetUrl, formBody, redirectsLeft) {
+  return new Promise((resolve, reject) => {
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(targetUrl);
+    } catch (_err) {
+      return reject(new Error('Invalid REGISTRATION_APPS_SCRIPT_URL configured on server.'));
+    }
+
+    const transport = parsedUrl.protocol === 'https:' ? https : http;
+    const isRedirectGet = redirectsLeft < 5 && !formBody;
+    const req = transport.request({
+      protocol: parsedUrl.protocol,
+      hostname: parsedUrl.hostname,
+      port: parsedUrl.port || (parsedUrl.protocol === 'https:' ? 443 : 80),
+      path: parsedUrl.pathname + parsedUrl.search,
+      method: isRedirectGet ? 'GET' : 'POST',
+      headers: isRedirectGet
+        ? {}
+        : {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+            'Content-Length': Buffer.byteLength(formBody, 'utf8')
+          }
+    }, (upstreamRes) => {
+      const status = upstreamRes.statusCode || 500;
+      const location = upstreamRes.headers.location;
+      if ([301, 302, 303, 307, 308].includes(status) && location && redirectsLeft > 0) {
+        upstreamRes.resume();
+        const nextUrl = new URL(location, parsedUrl).toString();
+        // Apps Script web apps return 302 to script.googleusercontent.com (follow via GET)
+        const nextBody = (status === 307 || status === 308) ? formBody : null;
+        return forwardFormToUrl(nextUrl, nextBody, redirectsLeft - 1).then(resolve, reject);
+      }
+
+      const chunks = [];
+      upstreamRes.on('data', (chunk) => chunks.push(chunk));
+      upstreamRes.on('end', () => {
+        resolve({
+          statusCode: status,
+          text: Buffer.concat(chunks).toString('utf8')
+        });
+      });
+    });
+
+    req.setTimeout(15000, () => {
+      req.destroy(new Error('Upstream Google Sheets request timed out.'));
+    });
+    req.on('error', reject);
+    if (!isRedirectGet && formBody) {
+      req.write(formBody);
+    }
+    req.end();
+  });
+}
+
+async function handleRegistrationPost(req, res) {
+  const scriptUrl = String(process.env.REGISTRATION_APPS_SCRIPT_URL || '').trim();
+  if (!scriptUrl) {
+    console.error('[registration] REGISTRATION_APPS_SCRIPT_URL is not configured in .env');
+    return sendJson(res, 503, {
+      ok: false,
+      error: 'Registration is temporarily unavailable. Please try again in a few moments.'
+    });
+  }
+
+  let rawBody;
+  try {
+    rawBody = await readRequestBody(req, MAX_REGISTER_BODY_BYTES);
+  } catch (err) {
+    return sendJson(res, err.statusCode || 400, { ok: false, error: err.message || 'Invalid request body.' });
+  }
+
+  let data = {};
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  try {
+    if (contentType.includes('application/x-www-form-urlencoded')) {
+      const sp = new URLSearchParams(rawBody);
+      for (const [k, v] of sp.entries()) data[k] = v;
+    } else if (rawBody && rawBody.trim().startsWith('{')) {
+      data = JSON.parse(rawBody);
+    } else if (rawBody && rawBody.includes('=')) {
+      const sp = new URLSearchParams(rawBody);
+      for (const [k, v] of sp.entries()) data[k] = v;
+    }
+  } catch (err) {
+    console.error('[registration] Malformed request body:', err && err.message ? err.message : err);
+    return sendJson(res, 400, { ok: false, error: 'Please check your registration details and try again.' });
+  }
+
+  const submissionId = String(data.submissionId || '').trim().slice(0, 80);
+  const fullName = String(data.fullName || '').trim().slice(0, 140);
+  const mobile = normalizeIndianMobile(data.mobile);
+  const email = String(data.email || '').trim().slice(0, 160);
+  const location = String(data.location || '').trim().slice(0, 240);
+  const attendees = parseInt(data.attendees, 10);
+  const notes = String(data.notes || '').trim().slice(0, 600);
+
+  if (!fullName) {
+    return sendJson(res, 400, { ok: false, error: 'Full Name is required.' });
+  }
+  if (!/^[6-9]\d{9}$/.test(mobile)) {
+    return sendJson(res, 400, { ok: false, error: 'Please enter a valid 10-digit Indian mobile number.' });
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return sendJson(res, 400, { ok: false, error: 'Please enter a valid Email ID.' });
+  }
+  if (!location) {
+    return sendJson(res, 400, { ok: false, error: 'Church / Village / Location is required.' });
+  }
+  if (Number.isNaN(attendees) || attendees < 1 || attendees > 100) {
+    return sendJson(res, 400, { ok: false, error: 'Number of Attendees must be between 1 and 100.' });
+  }
+
+  const formParams = new URLSearchParams();
+  formParams.append('submissionId', submissionId);
+  formParams.append('fullName', fullName);
+  formParams.append('mobile', mobile);
+  formParams.append('email', email);
+  formParams.append('location', location);
+  formParams.append('attendees', String(attendees));
+  formParams.append('notes', notes);
+
+  try {
+    const upstream = await forwardFormToUrl(scriptUrl, formParams.toString(), 5);
+    const trimmed = String(upstream.text || '').trim();
+    if (upstream.statusCode === 403 || upstream.statusCode === 401) {
+      console.error('[registration] Upstream Apps Script returned HTTP', upstream.statusCode);
+      return sendJson(res, 502, {
+        ok: false,
+        error: 'Unable to save your registration right now. Please try again shortly.'
+      });
+    }
+    if (upstream.statusCode >= 400) {
+      console.error('[registration] Upstream error HTTP', upstream.statusCode, trimmed);
+      return sendJson(res, 502, {
+        ok: false,
+        error: 'Unable to save your registration right now. Please try again shortly.'
+      });
+    }
+    if (trimmed === 'Success') {
+      return sendJson(res, 200, { ok: true, message: 'Registration saved.' });
+    }
+    if (/already registered/i.test(trimmed)) {
+      return sendJson(res, 409, { ok: false, error: trimmed });
+    }
+    console.error('[registration] Unexpected upstream response:', trimmed);
+    return sendJson(res, 502, {
+      ok: false,
+      error: 'Unable to save your registration right now. Please try again shortly.'
+    });
+  } catch (err) {
+    console.error('[registration] Upstream request failed:', err && err.message ? err.message : err);
+    return sendJson(res, 502, {
+      ok: false,
+      error: 'Unable to connect right now. Please check your internet connection and try again.'
+    });
+  }
+}
+
 preloadPublicAssets();
 
 const server = http.createServer((req, res) => {
   const method = (req.method || 'GET').toUpperCase();
+  const rawUrl = req.url || '/';
+  const qIndex = rawUrl.indexOf('?');
+  const rawPath = qIndex === -1 ? rawUrl : rawUrl.slice(0, qIndex);
+  const hasVersionQuery = qIndex !== -1 && /[?&]v=/.test(rawUrl.slice(qIndex));
+
   if (method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+      'Access-Control-Allow-Methods': rawPath === '/api/register' ? 'POST, OPTIONS' : 'GET, HEAD, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
       'Access-Control-Max-Age': '86400'
     });
     return res.end();
   }
 
+  if (rawPath === '/api/register') {
+    if (method !== 'POST') {
+      return sendTextError(res, method, 405, ERR_405_BUF, { 'Allow': 'POST, OPTIONS' });
+    }
+    return handleRegistrationPost(req, res);
+  }
+
   if (method !== 'GET' && method !== 'HEAD') {
     return sendTextError(res, method, 405, ERR_405_BUF, { 'Allow': 'GET, HEAD, OPTIONS' });
   }
-
-  const rawUrl = req.url || '/';
-  const qIndex = rawUrl.indexOf('?');
-  const rawPath = qIndex === -1 ? rawUrl : rawUrl.slice(0, qIndex);
-  const hasVersionQuery = qIndex !== -1 && /[?&]v=/.test(rawUrl.slice(qIndex));
 
   if (rawPath === '/healthz') {
     const payload = Buffer.from(JSON.stringify({ status: 'ok', cachedAssets: assetCache.size }));
@@ -377,6 +611,7 @@ server.requestTimeout = 30000;
 
 server.on('clientError', (err, socket) => {
   if (err.code === 'ECONNRESET' || !socket.writable) return;
+  console.warn('[server] clientError:', err && err.code ? err.code : err.message);
   socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
 });
 

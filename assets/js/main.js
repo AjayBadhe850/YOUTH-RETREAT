@@ -1,30 +1,49 @@
 /**
- * CSI • Diocese of Karimnagar • Aler Group
- * Youth Christmas Celebration 2026 — Main JavaScript
- * Handles 3-Second Scriptina Intro, Bottom Navigation, Form Submission, Countdown & Scroll Reveal
+ * CSI Wesley Church Palliwada
+ * Christmas Celebration 2026 — Main JavaScript
+ * Handles 3-Second Scriptina Intro, Bottom Navigation, Feedback & Registration Forms, Countdown & Scroll Reveal
  */
 
 (function () {
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Single-Page Smooth Navigation & Scroll-Spy Active Pill Highlighting (Bottom Nav)
+    // 1. Single-Page Smooth Navigation, Hash Sync & Scroll-Spy Active Pill Highlighting (Bottom Nav)
     var sectionIds = ['#top', '#schedule', '#songs', '#feedback'];
     var navAnchorLinks = document.querySelectorAll('.wcp-navbar .nav-link[href^="#"]');
     var navClickLockUntil = 0;
+    var lastSyncedHash = '';
 
-    function setActiveNavHref(targetHref) {
+    function syncUrlHash(targetHref) {
+      if (!targetHref || targetHref === lastSyncedHash) return;
+      lastSyncedHash = targetHref;
+      if (window.history && typeof window.history.replaceState === 'function') {
+        var nextHash = targetHref === '#top' ? '' : targetHref;
+        var nextUrl = window.location.pathname + window.location.search + nextHash;
+        if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
+    }
+
+    function setActiveNavHref(targetHref, shouldSyncHash) {
       navAnchorLinks.forEach(function (link) {
         if (link.getAttribute('href') === targetHref) {
           link.classList.add('active');
+          link.setAttribute('aria-current', 'true');
         } else {
           link.classList.remove('active');
+          link.removeAttribute('aria-current');
         }
       });
+      if (shouldSyncHash && sectionIds.indexOf(targetHref) !== -1) {
+        syncUrlHash(targetHref);
+      }
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
       anchor.addEventListener('click', function (e) {
+        if (this.hasAttribute('data-open-registration')) return;
         var href = this.getAttribute('href');
         if (!href || href === '#') return;
         var targetEl = href === '#top' ? document.body : document.querySelector(href);
@@ -34,7 +53,7 @@
         var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (sectionIds.indexOf(href) !== -1) {
           navClickLockUntil = prefersReduced ? 0 : Date.now() + 750;
-          setActiveNavHref(href);
+          setActiveNavHref(href, true);
         }
 
         if (href === '#top') {
@@ -53,12 +72,12 @@
       var docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
 
       if (scrollY <= 72) {
-        setActiveNavHref('#top');
+        setActiveNavHref('#top', true);
         return;
       }
 
       if (viewportH + scrollY >= docHeight - 24) {
-        setActiveNavHref('#feedback');
+        setActiveNavHref('#feedback', true);
         return;
       }
 
@@ -94,7 +113,40 @@
         }
       });
 
-      setActiveNavHref(bestId);
+      setActiveNavHref(bestId, true);
+    }
+
+    // 1B. Share Invitation Button (Uses canonical production HTTPS URL)
+    var PRODUCTION_SHARE_URL = 'https://youth-retreat.onrender.com/';
+    var shareBtn = document.getElementById('btn-share-invitation');
+    var shareToast = document.getElementById('share-invitation-toast');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var shareUrl = PRODUCTION_SHARE_URL;
+        var shareData = {
+          title: 'CSI Wesley Church Palliwada — Christmas Celebration 2026',
+          text: 'You are warmly invited to the Christmas Celebration 2026 at CSI Wesley Church Palliwada (25 December 2026, 9:30 AM).',
+          url: shareUrl
+        };
+
+        function showCopied() {
+          if (!shareToast) return;
+          shareToast.classList.remove('d-none');
+          setTimeout(function () {
+            shareToast.classList.add('d-none');
+          }, 2600);
+        }
+
+        if (navigator.share) {
+          navigator.share(shareData).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareData.text + '\n' + shareUrl)
+            .then(showCopied)
+            .catch(showCopied);
+        } else {
+          showCopied();
+        }
+      });
     }
 
     syncActiveNavOnScroll();
@@ -104,7 +156,7 @@
     // 4. Anonymous Feedback Form Handler (Connected to Google Sheets Web App)
     var feedbackForm = document.getElementById('anonymous-feedback-form');
     if (feedbackForm) {
-      var GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtlf_64x9DkSoiq5BZU8KMzrinM6r6XDGnabwmZPx4gAWVNGL7A2oIRdDwnLycTzxMbg/exec';
+      var GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjznCHfJMBRZzRNi41UZVPUJyX3qrH45llen3PNluVEzValH8R9P5d8aZcnmGTJgyNIw/exec';
       var isSubmitting = false;
 
       feedbackForm.addEventListener('submit', function (e) {
@@ -177,16 +229,9 @@
           if (firstFeeling) firstFeeling.focus();
           return;
         }
-        if (!testimony) {
-          showFormError('Please share your Testimony or Prayer Request in Question 3.');
-          if (testimonyInput) testimonyInput.focus();
-          return;
-        }
-        if (!suggestions) {
-          showFormError('Please share your suggestions in Question 4.');
-          if (suggestionsInput) suggestionsInput.focus();
-          return;
-        }
+        // Testimony, prayer requests, and suggestions are optional
+        var testimonyToSend = testimony || '-';
+        var suggestionsToSend = suggestions || '-';
 
         function showFormError(msg) {
           if (errorAlert) {
@@ -217,16 +262,17 @@
 
         // Build URLSearchParams with both lowerCamelCase and title casing
         var params = new URLSearchParams();
+        params.append('type', 'feedback');
         params.append('overall', overall);
         params.append('Overall Feedback', overall);
         params.append('feelings', JSON.stringify(selectedFeelings));
         params.append('Selected Feelings', selectedFeelings.join(', '));
         params.append('feelingDetails', feelingDetails);
         params.append('Feeling Details', feelingDetails);
-        params.append('testimony', testimony);
-        params.append('Testimony', testimony);
-        params.append('suggestions', suggestions);
-        params.append('Improvement Suggestions', suggestions);
+        params.append('testimony', testimonyToSend);
+        params.append('Testimony', testimonyToSend);
+        params.append('suggestions', suggestionsToSend);
+        params.append('Improvement Suggestions', suggestionsToSend);
         params.append('timestamp', timestamp);
         params.append('Timestamp', timestamp);
 
@@ -310,13 +356,13 @@
       });
     }
 
-    // 5. Event Countdown Timer (Target: 5 December 2026, 9:30 AM Asia/Kolkata)
+    // 5. Event Countdown Timer (Target: 25 December 2026, 12:00 AM IST / Asia/Kolkata)
     function initCountdown() {
       var countdownExists = document.getElementById('countdown-days') || document.querySelector('[data-countdown="days"]');
       if (!countdownExists) return;
 
-      // 5 December 2026, 9:30 AM IST (Asia/Kolkata, UTC+05:30)
-      var targetDate = new Date('2026-12-05T09:30:00+05:30').getTime();
+      // 25 December 2026, 12:00 AM IST (Asia/Kolkata, UTC+05:30)
+      var targetDate = new Date('2026-12-25T00:00:00+05:30').getTime();
       var countdownTimerId = null;
 
       function updateCountdown() {
@@ -326,7 +372,11 @@
         if (diff <= 0) {
           setAllCountdown('00', '00', '00', '00');
           var statusEls = document.querySelectorAll('.countdown-status-text');
-          statusEls.forEach(function (el) { el.textContent = 'Live Today \u2022 Merry Christmas!'; });
+          statusEls.forEach(function (el) { el.textContent = 'Merry Christmas!'; });
+          var endedBanner = document.getElementById('countdown-ended-banner');
+          if (endedBanner) endedBanner.classList.remove('d-none');
+          var timerGrid = document.getElementById('countdown-timer-grid');
+          if (timerGrid) timerGrid.classList.add('d-none');
           if (countdownTimerId) {
             clearInterval(countdownTimerId);
             countdownTimerId = null;
@@ -414,7 +464,7 @@
     window.wcpTriggerScrollReveal = initScrollReveal;
     initScrollReveal();
 
-    // 7. Kinetic Typography Choreography for Main Hero ("ALER GROUP - YOUTH CHRISTMAS 2026")
+    // 7. Kinetic Typography Choreography for Main Hero ("MERRY CHRISTMAS 2026")
     var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function initHeroTypography() {
@@ -520,13 +570,20 @@
         replayHeroTypography();
       }
 
+      var skipIntroBtn = document.getElementById('xmas-skip-intro-btn');
+      if (skipIntroBtn) {
+        skipIntroBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          dismissIntro();
+        });
+      }
       intro.addEventListener('click', dismissIntro);
       document.addEventListener('keydown', onIntroKeydown);
-      failsafeTimer = setTimeout(dismissIntro, 4500);
+      failsafeTimer = setTimeout(dismissIntro, 3000);
 
       if (!maskStrokes.length && !sparkPaths.length) {
         wrap.classList.add('is-ready');
-        dismissTimer = setTimeout(dismissIntro, 3000);
+        dismissTimer = setTimeout(dismissIntro, 2200);
         return;
       }
 
@@ -646,7 +703,7 @@
         }
 
         rafId = requestAnimationFrame(frame);
-        dismissTimer = setTimeout(dismissIntro, 3000);
+        dismissTimer = setTimeout(dismissIntro, 2200);
       }
 
       resetStrokes();

@@ -1,55 +1,13 @@
 {
-  "title": "ALER GROUP - YOUTH CHRISTMAS 2026",
+  "title": "MERRY CHRISTMAS 2026",
   "theme": "\"FOR UNTO US A CHILD IS BORN, UNTO US A SON IS GIVEN\"",
   "bible_verse": "Isaiah 9:6",
   "scripture_verse": "\"For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.\" — Isaiah 9:6",
-  "date": "5 December 2026 (Saturday)",
-  "venue": "CSI Aler Group Church Council, Diocese of Karimnagar",
+  "date": "25 December 2026 (Friday) • 9:30 AM",
+  "venue": "CSI Wesley Church Palliwada, Palliwada, Ramannapeta, Yadadri Bhuvanagiri, Telangana – 508113.",
   "organisation": "Church of South India (CSI)",
   "diocese": "Diocese of Karimnagar",
-  "group": "Aler Group Church Council",
-  "guest_speaker": {
-    "name": "Dr. B. Kalakumar",
-    "designation": "Guest Speaker – Hyderabad"
-  },
-  "invited_by": [
-    {
-      "name": "Rev. P. Amrutha Rao",
-      "designation": "AGCC Group Chairman"
-    },
-    {
-      "name": "Rev. A. Uday Kumar",
-      "designation": "Diocese Youth Convenor"
-    },
-    {
-      "name": "Dr. B. Kalakumar",
-      "designation": "Guest Speaker – Hyderabad"
-    },
-    {
-      "name": "Ch. Dayakar",
-      "designation": "AGCC Group Secretary"
-    },
-    {
-      "name": "J. Gnanananda Keerthy",
-      "designation": "AGCC Group Youth Secretary"
-    },
-    {
-      "name": "Rev. Ch. Raja Rathnam",
-      "designation": "Mothkur Pastorate Chairman"
-    },
-    {
-      "name": "G.Mani Rathnam",
-      "designation": "Evangelist"
-    }
-  ],
-  "organising_church": {
-    "church_name": "CSI Wesley Church, PalliWada",
-    "location": "CSI Wesley Church, PalliWada",
-    "organised_by": [
-      "Committee Members",
-      "Youth",
-      "Congregation"
-    ]
-  },
-  "countdown_target": "2026-12-05T09:30:00+05:30"
+  "church_name": "CSI Wesley Church Palliwada",
+  "location": "Palliwada, Ramannapeta, Yadadri Bhuvanagiri, Telangana – 508113.",
+  "countdown_target": "2026-12-25T00:00:00+05:30"
 }
