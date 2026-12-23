@@ -223,8 +223,8 @@ body.pv-modal-open {
 }
 
 .xmas-cta-btn--ghost {
-  background: rgba(255, 248, 236, 0.92);
-  color: #4A060B;
+  background: #FFFFFF !important;
+  color: #4A060B !important;
   border: 1.5px solid rgba(212, 175, 55, 0.85);
 }
 
