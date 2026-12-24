@@ -1,5 +1,6 @@
 const http = require('http');
 const https = require('https');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -27,6 +28,15 @@ function loadEnvFile(filePath) {
 }
 
 loadEnvFile(path.join(__dirname, '.env'));
+
+const maintenanceConfig = require('./maintenance-config');
+const MAINTENANCE_HTML_PATH = path.join(__dirname, 'maintenance.html');
+const PREVIEW_COOKIE_NAME = 'wcp_dev_preview';
+const MAINTENANCE_ALLOWED_PATHS = new Set([
+  '/assets/images/wesley-palliwada-logo.jpg',
+  '/assets/images/csi-logo.png',
+  '/favicon.ico'
+]);
 
 const PORT = Number(process.env.PORT) || 3001;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -580,12 +590,156 @@ async function handleRegistrationPost(req, res) {
 
 preloadPublicAssets();
 
+let maintenanceEntry = null;
+function getMaintenanceEntry() {
+  try {
+    const stats = fs.statSync(MAINTENANCE_HTML_PATH);
+    if (!maintenanceEntry || Math.trunc(stats.mtimeMs) !== Math.trunc(maintenanceEntry.mtimeMs) || stats.size !== maintenanceEntry.raw.length) {
+      maintenanceEntry = buildCacheEntry(MAINTENANCE_HTML_PATH, stats, fs.readFileSync(MAINTENANCE_HTML_PATH));
+    }
+    return maintenanceEntry;
+  } catch (_err) {
+    return maintenanceEntry;
+  }
+}
+getMaintenanceEntry();
+
+function timingSafeEqualStr(a, b) {
+  const bufA = Buffer.from(String(a || ''), 'utf8');
+  const bufB = Buffer.from(String(b || ''), 'utf8');
+  if (!bufA.length || bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function getPreviewTokenFromExpectedKey(key) {
+  return crypto.createHash('sha256').update('wcp-preview:' + key).digest('hex');
+}
+
+function parseCookies(headerVal) {
+  const out = {};
+  if (!headerVal) return out;
+  const pairs = String(headerVal).split(';');
+  for (const pair of pairs) {
+    const idx = pair.indexOf('=');
+    if (idx === -1) continue;
+    const k = pair.slice(0, idx).trim();
+    const v = pair.slice(idx + 1).trim();
+    if (k) out[k] = decodeURIComponent(v);
+  }
+  return out;
+}
+
+function isPreviewAuthorized(req) {
+  const key = maintenanceConfig.getPreviewKey();
+  if (!key) return false;
+  const cookies = parseCookies(req.headers.cookie);
+  const cookieToken = cookies[PREVIEW_COOKIE_NAME] || '';
+  const expectedToken = getPreviewTokenFromExpectedKey(key);
+  return timingSafeEqualStr(cookieToken, expectedToken);
+}
+
+function sendMaintenancePage(req, res) {
+  const entry = getMaintenanceEntry();
+  const fallback = Buffer.from(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Under Maintenance</title></head>' +
+    '<body><h1>Praise the Lord!</h1><p>Our website is temporarily under maintenance. Please visit again after some time.</p>' +
+    '<p><strong>God bless you!</strong> — CSI Wesley Church, Palliwada</p></body></html>'
+  );
+  const raw = entry ? entry.raw : fallback;
+  const headers = {
+    'Content-Type': 'text/html; charset=UTF-8',
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Retry-After': '3600',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'X-Robots-Tag': 'noindex, nofollow'
+  };
+
+  let body = raw;
+  if (entry && (entry.gzip || entry.br)) {
+    headers['Vary'] = 'Accept-Encoding';
+    const ae = String(req.headers['accept-encoding'] || '');
+    if (entry.br && /\bbr\b/i.test(ae)) {
+      body = entry.br;
+      headers['Content-Encoding'] = 'br';
+    } else if (entry.gzip && /\bgzip\b/i.test(ae)) {
+      body = entry.gzip;
+      headers['Content-Encoding'] = 'gzip';
+    }
+  }
+  headers['Content-Length'] = body.length;
+  res.writeHead(503, headers);
+  return req.method === 'HEAD' ? res.end() : res.end(body);
+}
+
 const server = http.createServer((req, res) => {
   const method = (req.method || 'GET').toUpperCase();
   const rawUrl = req.url || '/';
   const qIndex = rawUrl.indexOf('?');
   const rawPath = qIndex === -1 ? rawUrl : rawUrl.slice(0, qIndex);
+  const rawQuery = qIndex === -1 ? '' : rawUrl.slice(qIndex + 1);
   const hasVersionQuery = qIndex !== -1 && /[?&]v=/.test(rawUrl.slice(qIndex));
+
+  if (rawPath === '/healthz' && (method === 'GET' || method === 'HEAD')) {
+    const payload = Buffer.from(JSON.stringify({
+      status: 'ok',
+      maintenanceMode: maintenanceConfig.isMaintenanceModeEnabled(),
+      cachedAssets: assetCache.size
+    }));
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': payload.length
+    });
+    return method === 'HEAD' ? res.end() : res.end(payload);
+  }
+
+  // Maintenance Mode Gate (centralized in maintenance-config.js; zero changes to existing pages/data)
+  if (maintenanceConfig.isMaintenanceModeEnabled()) {
+    const previewKey = maintenanceConfig.getPreviewKey();
+    if (rawQuery && (method === 'GET' || method === 'HEAD')) {
+      const qs = new URLSearchParams(rawQuery);
+      if (qs.has('preview')) {
+        const supplied = String(qs.get('preview') || '').trim();
+        if (supplied.toLowerCase() === 'off') {
+          res.writeHead(302, {
+            'Set-Cookie': `${PREVIEW_COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`,
+            'Location': rawPath || '/',
+            'Cache-Control': 'no-store'
+          });
+          return res.end();
+        }
+        if (previewKey && timingSafeEqualStr(supplied, previewKey)) {
+          const token = getPreviewTokenFromExpectedKey(previewKey);
+          const isHttps = String(req.headers['x-forwarded-proto'] || '').toLowerCase() === 'https' || Boolean(req.socket && req.socket.encrypted);
+          const secureFlag = isHttps ? '; Secure' : '';
+          res.writeHead(302, {
+            'Set-Cookie': `${PREVIEW_COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200${secureFlag}`,
+            'Location': rawPath || '/',
+            'Cache-Control': 'no-store'
+          });
+          return res.end();
+        }
+      }
+    }
+
+    const authorizedDev = isPreviewAuthorized(req);
+    if (!authorizedDev) {
+      if (rawPath === '/api/register') {
+        return sendJson(res, 503, {
+          ok: false,
+          maintenance: true,
+          error: 'Website is temporarily under maintenance. Please visit again after some time.'
+        });
+      }
+      if (method !== 'GET' && method !== 'HEAD') {
+        return sendMaintenancePage(req, res);
+      }
+      if (!MAINTENANCE_ALLOWED_PATHS.has(rawPath)) {
+        return sendMaintenancePage(req, res);
+      }
+    }
+  }
 
   if (method === 'OPTIONS') {
     res.writeHead(204, {
@@ -606,16 +760,6 @@ const server = http.createServer((req, res) => {
 
   if (method !== 'GET' && method !== 'HEAD') {
     return sendTextError(res, method, 405, ERR_405_BUF, { 'Allow': 'GET, HEAD, OPTIONS' });
-  }
-
-  if (rawPath === '/healthz') {
-    const payload = Buffer.from(JSON.stringify({ status: 'ok', cachedAssets: assetCache.size }));
-    res.writeHead(200, {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'Cache-Control': 'no-store',
-      'Content-Length': payload.length
-    });
-    return method === 'HEAD' ? res.end() : res.end(payload);
   }
 
   let decodedPath;
