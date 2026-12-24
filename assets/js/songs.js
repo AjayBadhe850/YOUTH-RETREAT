@@ -31,6 +31,7 @@
   }
 
   function loadSongs() {
+    if (window.__WCP_MAINTENANCE__) return;
     var previewContainer = document.getElementById('preview-songs-container');
     if (!previewContainer) return;
 

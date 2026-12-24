@@ -290,6 +290,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (window.__WCP_MAINTENANCE__) return;
     var modal = document.getElementById('registration-modal');
     var card = document.getElementById('pv-registration-card');
     var form = document.getElementById('christmas-registration-form');

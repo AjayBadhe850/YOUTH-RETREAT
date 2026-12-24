@@ -94,7 +94,7 @@ function isAllowedPublicPath(resolvedPath) {
     return false;
   }
   if (parts.length === 1) {
-    return parts[0] === 'index.html';
+    return parts[0] === 'index.html' || parts[0] === 'maintenance-config.js';
   }
   return PUBLIC_TOP_DIRS.has(parts[0]);
 }
@@ -689,6 +689,19 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {
       'Content-Type': 'application/json; charset=UTF-8',
       'Cache-Control': 'no-store',
+      'Content-Length': payload.length
+    });
+    return method === 'HEAD' ? res.end() : res.end(payload);
+  }
+
+  if (rawPath === '/maintenance-config.js' && (method === 'GET' || method === 'HEAD')) {
+    const devOverride = maintenanceConfig.isMaintenanceModeEnabled() && isPreviewAuthorized(req);
+    const activeVal = devOverride ? 'false' : (maintenanceConfig.isMaintenanceModeEnabled() ? 'true' : 'false');
+    const payload = Buffer.from(`window.MAINTENANCE_MODE = ${activeVal};\n`);
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=UTF-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       'Content-Length': payload.length
     });
     return method === 'HEAD' ? res.end() : res.end(payload);

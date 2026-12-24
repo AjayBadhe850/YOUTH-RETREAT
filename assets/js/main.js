@@ -8,6 +8,7 @@
   'use strict';
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (window.__WCP_MAINTENANCE__) return;
     // 1. Single-Page Smooth Navigation, Hash Sync & Scroll-Spy Active Pill Highlighting (Bottom Nav)
     var sectionIds = ['#top', '#schedule', '#songs', '#feedback'];
     var navAnchorLinks = document.querySelectorAll('.wcp-navbar .nav-link[href^="#"]');

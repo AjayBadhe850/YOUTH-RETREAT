@@ -26,6 +26,7 @@
   }
 
   function loadSchedule() {
+    if (window.__WCP_MAINTENANCE__) return;
     var tableBody = document.getElementById('schedule-table-body');
     if (!tableBody) return;
 

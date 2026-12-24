@@ -33,6 +33,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (window.__WCP_MAINTENANCE__) return;
     fetchRetreatWithRetry(0)
       .then(function (retreat) {
         if (!retreat) return;
